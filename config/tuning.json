@@ -38,66 +38,6 @@
       ]
     },
     {
-      "id": "gameplay.pickup.duration_multiplier",
-      "category": "Gameplay",
-      "type": "number",
-      "default": 1,
-      "min": 0.5,
-      "max": 2,
-      "step": 0.1,
-      "decimals": 1,
-      "unit_key": "unit.multiplier",
-      "apply_mode": "NEXT_ACTION",
-      "integrity": "GAMEPLAY",
-      "label_key": "tuning.gameplay.pickup_duration",
-      "description_key": "tuning.gameplay.pickup_duration.description",
-      "tags": [
-        "pickup",
-        "powerup",
-        "duration"
-      ]
-    },
-    {
-      "id": "gameplay.respawn.invulnerability",
-      "category": "Gameplay",
-      "type": "number",
-      "default": 1.2,
-      "min": 0.4,
-      "max": 3,
-      "step": 0.1,
-      "decimals": 1,
-      "unit_key": "unit.seconds",
-      "apply_mode": "NEXT_ACTION",
-      "integrity": "GAMEPLAY",
-      "label_key": "tuning.gameplay.invulnerability",
-      "description_key": "tuning.gameplay.invulnerability.description",
-      "tags": [
-        "respawn",
-        "damage",
-        "safety"
-      ]
-    },
-    {
-      "id": "gameplay.stage.transition_delay",
-      "category": "Gameplay",
-      "type": "number",
-      "default": 1,
-      "min": 0.4,
-      "max": 2.5,
-      "step": 0.1,
-      "decimals": 1,
-      "unit_key": "unit.seconds",
-      "apply_mode": "NEXT_STAGE",
-      "integrity": "GAMEPLAY",
-      "label_key": "tuning.gameplay.transition_delay",
-      "description_key": "tuning.gameplay.transition_delay.description",
-      "tags": [
-        "stage",
-        "transition",
-        "timing"
-      ]
-    },
-    {
       "id": "audio.master.volume_db",
       "category": "Audio",
       "type": "number",
@@ -204,189 +144,89 @@
       "decimals": 0,
       "unit_key": "unit.px_per_second",
       "apply_mode": "LIVE",
-      "integrity": "GAMEPLAY",
+      "integrity": "COSMETIC",
       "label_key": "tuning.player.speed",
       "description_key": "tuning.player.speed.description",
       "tags": [
-        "movement",
-        "speed",
-        "runner"
+        "preview",
+        "hero",
+        "speed"
       ]
     },
     {
-      "id": "player.lives",
-      "category": "Player",
+      "id": "gameplay.jam.hours",
+      "category": "Gameplay",
       "type": "number",
-      "default": 3,
-      "min": 1,
-      "max": 6,
-      "step": 1,
+      "default": 48,
+      "min": 36,
+      "max": 72,
+      "step": 4,
       "decimals": 0,
       "unit_key": "unit.count",
       "apply_mode": "NEXT_RUN",
       "integrity": "GAMEPLAY",
-      "label_key": "tuning.player.lives",
-      "description_key": "tuning.player.lives.description",
+      "label_key": "tuning.gameplay.jam_hours",
+      "description_key": "tuning.gameplay.jam_hours.description",
       "tags": [
-        "lives",
-        "difficulty",
-        "run"
+        "jam",
+        "balance"
       ]
     },
     {
-      "id": "player.visual.scale",
-      "category": "Player",
+      "id": "gameplay.energy.start",
+      "category": "Gameplay",
       "type": "number",
-      "default": 1,
-      "min": 0.8,
-      "max": 1.25,
-      "step": 0.05,
-      "decimals": 2,
-      "unit_key": "unit.multiplier",
-      "apply_mode": "LIVE",
-      "integrity": "COSMETIC",
-      "label_key": "tuning.player.scale",
-      "description_key": "tuning.player.scale.description",
-      "tags": [
-        "character",
-        "scale",
-        "visibility"
-      ]
-    },
-    {
-      "id": "enemies.move.speed_multiplier",
-      "category": "Enemies",
-      "type": "number",
-      "default": 1,
-      "min": 0.55,
-      "max": 1.65,
-      "step": 0.05,
-      "decimals": 2,
-      "unit_key": "unit.multiplier",
-      "apply_mode": "LIVE",
+      "default": 100,
+      "min": 60,
+      "max": 140,
+      "step": 10,
+      "decimals": 0,
+      "unit_key": "unit.count",
+      "apply_mode": "NEXT_RUN",
       "integrity": "GAMEPLAY",
-      "label_key": "tuning.enemies.speed",
-      "description_key": "tuning.enemies.speed.description",
+      "label_key": "tuning.gameplay.energy_start",
+      "description_key": "tuning.gameplay.energy_start.description",
       "tags": [
-        "enemy",
-        "speed",
-        "difficulty"
+        "jam",
+        "balance"
       ]
     },
     {
-      "id": "enemies.ai.aggression",
-      "category": "Enemies",
+      "id": "gameplay.bugs.rate",
+      "category": "Gameplay",
       "type": "number",
-      "default": 1,
+      "default": 1.0,
       "min": 0.5,
-      "max": 1.5,
+      "max": 2.0,
       "step": 0.1,
       "decimals": 1,
       "unit_key": "unit.multiplier",
-      "apply_mode": "NEXT_STAGE",
+      "apply_mode": "NEXT_RUN",
       "integrity": "GAMEPLAY",
-      "label_key": "tuning.enemies.aggression",
-      "description_key": "tuning.enemies.aggression.description",
+      "label_key": "tuning.gameplay.bug_rate",
+      "description_key": "tuning.gameplay.bug_rate.description",
       "tags": [
-        "ai",
-        "chase",
-        "difficulty"
+        "jam",
+        "balance"
       ]
     },
     {
-      "id": "enemies.visual.scale",
-      "category": "Enemies",
+      "id": "gameplay.events.chance",
+      "category": "Gameplay",
       "type": "number",
-      "default": 1,
-      "min": 0.8,
-      "max": 1.25,
-      "step": 0.05,
-      "decimals": 2,
-      "unit_key": "unit.multiplier",
-      "apply_mode": "LIVE",
-      "integrity": "COSMETIC",
-      "label_key": "tuning.enemies.scale",
-      "description_key": "tuning.enemies.scale.description",
-      "tags": [
-        "enemy",
-        "scale",
-        "visibility"
-      ]
-    },
-    {
-      "id": "environment.filter.enabled",
-      "category": "Environment",
-      "type": "boolean",
-      "default": true,
-      "unit_key": "unit.none",
-      "apply_mode": "LIVE",
-      "integrity": "COSMETIC",
-      "label_key": "tuning.environment.filter",
-      "description_key": "tuning.environment.filter.description",
-      "tags": [
-        "filter",
-        "post process",
-        "visual"
-      ]
-    },
-    {
-      "id": "environment.filter.intensity",
-      "category": "Environment",
-      "type": "number",
-      "default": 0.18,
-      "min": 0,
+      "default": 0.3,
+      "min": 0.0,
       "max": 0.8,
-      "step": 0.02,
-      "decimals": 2,
-      "unit_key": "unit.none",
-      "apply_mode": "LIVE",
-      "integrity": "COSMETIC",
-      "label_key": "tuning.environment.filter_intensity",
-      "description_key": "tuning.environment.filter_intensity.description",
-      "tags": [
-        "filter",
-        "shader",
-        "strength"
-      ]
-    },
-    {
-      "id": "environment.particles.density",
-      "category": "Environment",
-      "type": "number",
-      "default": 0.4,
-      "min": 0,
-      "max": 2,
-      "step": 0.1,
-      "decimals": 1,
-      "unit_key": "unit.multiplier",
-      "apply_mode": "LIVE",
-      "integrity": "COSMETIC",
-      "label_key": "tuning.environment.particles",
-      "description_key": "tuning.environment.particles.description",
-      "tags": [
-        "particles",
-        "ambient",
-        "effects"
-      ]
-    },
-    {
-      "id": "environment.camera.zoom",
-      "category": "Environment",
-      "type": "number",
-      "default": 1,
-      "min": 0.85,
-      "max": 1.15,
       "step": 0.05,
       "decimals": 2,
-      "unit_key": "unit.multiplier",
-      "apply_mode": "LIVE",
-      "integrity": "COSMETIC",
-      "label_key": "tuning.environment.zoom",
-      "description_key": "tuning.environment.zoom.description",
+      "unit_key": "unit.none",
+      "apply_mode": "NEXT_RUN",
+      "integrity": "GAMEPLAY",
+      "label_key": "tuning.gameplay.event_chance",
+      "description_key": "tuning.gameplay.event_chance.description",
       "tags": [
-        "camera",
-        "zoom",
-        "layout"
+        "jam",
+        "balance"
       ]
     }
   ]

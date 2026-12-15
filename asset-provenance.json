@@ -1,33 +1,3715 @@
 {
   "assets": {
+    "assets/art/buddy/artist_grumpy.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:ae7d22b1c1ffa7fa3ae7d099feb1a5cfc96ec450590f47b6a07adada5b043c7a",
+      "shipped": true,
+      "size": 85014,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/art/buddy/artist_happy.png": {
+      "declaredUseEvidence": [
+        "scripts/devloop/buddy_cam.gd"
+      ],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "external",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:b633611e542497c39433fb156f0696fccaad1a8a487c4fc95244f0950a8eb975",
+      "shipped": true,
+      "size": 79916,
+      "source": {
+        "author": "Manus AI",
+        "name": "Manus Game Dev Game showcase source"
+      },
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json",
+        "scripts/devloop/buddy_cam.gd"
+      ],
+      "used": true,
+      "usedBy": [
+        "scripts/devloop/buddy_cam.gd"
+      ]
+    },
+    "assets/art/buddy/composer_grumpy.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:dc9947a5efbc4694e51184df95f8149648b04e12bbe24d3b8814403aa2ca8eba",
+      "shipped": true,
+      "size": 95020,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/art/buddy/composer_happy.png": {
+      "declaredUseEvidence": [
+        "scripts/devloop/buddy_cam.gd"
+      ],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "external",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:6b5435728c72d2c6bfbf9a4946bd96af167057a564be8951c0db7a86d8562dab",
+      "shipped": true,
+      "size": 96266,
+      "source": {
+        "author": "Manus AI",
+        "name": "Manus Game Dev Game showcase source"
+      },
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json",
+        "scripts/devloop/buddy_cam.gd"
+      ],
+      "used": true,
+      "usedBy": [
+        "scripts/devloop/buddy_cam.gd"
+      ]
+    },
+    "assets/art/buddy/tester_grumpy.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:1d77c551dd05b5e26b4ab3066b7435f2151b45f1197b053f916bba48da6274f9",
+      "shipped": true,
+      "size": 74461,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/art/buddy/tester_happy.png": {
+      "declaredUseEvidence": [
+        "scripts/devloop/buddy_cam.gd"
+      ],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "external",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:a8d0cd8be0d5bb399d7c6727f5b657f15f226d9a12c636abe825371c29101263",
+      "shipped": true,
+      "size": 71704,
+      "source": {
+        "author": "Manus AI",
+        "name": "Manus Game Dev Game showcase source"
+      },
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json",
+        "scripts/devloop/buddy_cam.gd"
+      ],
+      "used": true,
+      "usedBy": [
+        "scripts/devloop/buddy_cam.gd"
+      ]
+    },
+    "assets/art/character/artist_exhausted.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:f412890bbd272864e8d43953d44580b12ec9d1fe5a0e7933b6e7dcefe0b00980",
+      "shipped": true,
+      "size": 437226,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/art/character/artist_focused.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:7f9a2ce22db1eda088ce06fcdacd4d69ed7d742ae6a407c990ba1372fd90215d",
+      "shipped": true,
+      "size": 448702,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/art/character/artist_happy.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [],
+      "regions": [],
+      "sha256": "sha256:6f6d717855d8fa69da95717c769389a881648d2ce4f035631823ba0b08065ece",
+      "shipped": true,
+      "size": 398060,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [],
+      "used": false,
+      "usedBy": []
+    },
+    "assets/art/character/artist_stressed.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:d3f3d9c339d0fe7547a184ea2acd5138f3ae8e4b257c5807f2e2230e12c989d0",
+      "shipped": true,
+      "size": 410381,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/art/character/designer_exhausted.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:7cb191ae04eb388c60759416c3f03ffb9ebf2d6234a7a34d0bcb6d9900c06f53",
+      "shipped": true,
+      "size": 352228,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/art/character/designer_focused.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:2887bf2fdb98e35916afa7272c91098bded8e55a3ca2209e1ced12a7ff131a9f",
+      "shipped": true,
+      "size": 425746,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/art/character/designer_happy.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [],
+      "regions": [],
+      "sha256": "sha256:a22ae50d2bad71cbabd49c60acdd5eff394fde5a745532e322a0cd722fc7abc8",
+      "shipped": true,
+      "size": 372227,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [],
+      "used": false,
+      "usedBy": []
+    },
+    "assets/art/character/designer_stressed.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:60ee6f47885caa9e402afe82c3d712efbf78f14176e48b9ba47598fafb1c72fc",
+      "shipped": true,
+      "size": 379725,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/art/character/dev_celebrate.png": {
+      "declaredUseEvidence": [
+        "scripts/devloop/results_screen.gd"
+      ],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "external",
+      "referenceEvidence": [
+        "config/segments.json",
+        "scripts/devloop/results_screen.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:f90fe8425f65a74eebdfd105156b41702f015b62dac54d3c28c9cc17c68ddbdf",
+      "shipped": true,
+      "size": 430295,
+      "source": {
+        "author": "Manus AI",
+        "name": "Manus Game Dev Game showcase source"
+      },
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json",
+        "scripts/devloop/results_screen.gd"
+      ],
+      "used": true,
+      "usedBy": [
+        "scripts/devloop/results_screen.gd"
+      ]
+    },
+    "assets/art/character/dev_exhausted.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:602108f1a21b43868c55b3c03a0c6e30f81d0ed4bf992be2cd9f6fdaae77678d",
+      "shipped": true,
+      "size": 358267,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/art/character/dev_focused.png": {
+      "declaredUseEvidence": [
+        "scripts/main.gd"
+      ],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "external",
+      "referenceEvidence": [
+        "config/segments.json",
+        "scripts/main.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:7be6737045d94b18e568bc0dd11b1bbbf5bfe078b2862ac1ed121e84ec329dc3",
+      "shipped": true,
+      "size": 373357,
+      "source": {
+        "author": "Manus AI",
+        "name": "Manus Game Dev Game showcase source"
+      },
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json",
+        "scripts/main.gd"
+      ],
+      "used": true,
+      "usedBy": [
+        "scripts/main.gd"
+      ]
+    },
+    "assets/art/character/dev_happy.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [],
+      "regions": [],
+      "sha256": "sha256:6bccd1c5e1886310db296dbf0a1e3523cf7b7a1d7af08d288ddccbac413633d4",
+      "shipped": true,
+      "size": 347071,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [],
+      "used": false,
+      "usedBy": []
+    },
+    "assets/art/character/dev_stressed.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:31209026b0cf2713f80b5ad4a6e8272e7ff413e7465fb4e283bef65c81c82989",
+      "shipped": true,
+      "size": 364543,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/art/character/hacker_exhausted.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:2f3d8f366f732da0c2542603a47a3c2c3e92874ab9655569137c29400a9bd13f",
+      "shipped": true,
+      "size": 363073,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/art/character/hacker_focused.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:924def0fccfe29844ca123b55851d519032320257129d5f7d7a3ed2354c321a6",
+      "shipped": true,
+      "size": 396978,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/art/character/hacker_happy.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [],
+      "regions": [],
+      "sha256": "sha256:44f5aa28fe7f264182370a6b3114111495dfe651bc254b65dc40c1ed01163604",
+      "shipped": true,
+      "size": 333355,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [],
+      "used": false,
+      "usedBy": []
+    },
+    "assets/art/character/hacker_stressed.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:ed7a0c81abffa71b4f65fdf168331c053e73749332f3b9f199a56a57606c0ca5",
+      "shipped": true,
+      "size": 401614,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/art/critics/critic_cat.png": {
+      "declaredUseEvidence": [
+        "scripts/devloop/results_screen.gd"
+      ],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "external",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:072eaa6124f0af7ed227af441b2b36d15fe8f36068e83021e9726649511c43f0",
+      "shipped": true,
+      "size": 151682,
+      "source": {
+        "author": "Manus AI",
+        "name": "Manus Game Dev Game showcase source"
+      },
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json",
+        "scripts/devloop/results_screen.gd"
+      ],
+      "used": true,
+      "usedBy": [
+        "scripts/devloop/results_screen.gd"
+      ]
+    },
+    "assets/art/critics/critic_punk.png": {
+      "declaredUseEvidence": [
+        "scripts/devloop/results_screen.gd"
+      ],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "external",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:7c35dcb3ffeee04d0886cea8fddbc935e95fdf868949c806df45ab2d3b27d366",
+      "shipped": true,
+      "size": 135900,
+      "source": {
+        "author": "Manus AI",
+        "name": "Manus Game Dev Game showcase source"
+      },
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json",
+        "scripts/devloop/results_screen.gd"
+      ],
+      "used": true,
+      "usedBy": [
+        "scripts/devloop/results_screen.gd"
+      ]
+    },
+    "assets/art/critics/critic_robot.png": {
+      "declaredUseEvidence": [
+        "scripts/devloop/results_screen.gd"
+      ],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "external",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:7bc1df11cc9215e8b1d1569f02c6a4ca04fe270b5557ac8af062db9b2ab708dd",
+      "shipped": true,
+      "size": 145395,
+      "source": {
+        "author": "Manus AI",
+        "name": "Manus Game Dev Game showcase source"
+      },
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json",
+        "scripts/devloop/results_screen.gd"
+      ],
+      "used": true,
+      "usedBy": [
+        "scripts/devloop/results_screen.gd"
+      ]
+    },
+    "assets/art/critics/critic_wizard.png": {
+      "declaredUseEvidence": [
+        "scripts/devloop/results_screen.gd"
+      ],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "external",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:fab6a14ada87d05d23cd38e47539051b3772cf15b89950f70ceaf806a93e998e",
+      "shipped": true,
+      "size": 135171,
+      "source": {
+        "author": "Manus AI",
+        "name": "Manus Game Dev Game showcase source"
+      },
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json",
+        "scripts/devloop/results_screen.gd"
+      ],
+      "used": true,
+      "usedBy": [
+        "scripts/devloop/results_screen.gd"
+      ]
+    },
+    "assets/art/events/ev_cat.jpg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:e6fad9177add0f53396d1f742257dd26644e3cd863f6955f3b8714b1f0c9ce69",
+      "shipped": true,
+      "size": 410350,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/art/events/ev_crash.jpg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:94647e1e5ee6e16b7edbcc0a3ccaa35fd810258d03bc37f481d07d39b4e66901",
+      "shipped": true,
+      "size": 326446,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/art/events/ev_doom.jpg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:a4399b4f1b68b142439f783f5544c10c3d30b1c578d488983562b6971b8f9af8",
+      "shipped": true,
+      "size": 409584,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/art/events/ev_duck.jpg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:bec1335e6d073b5b14758cce05f08f9dbe4482e6174b44d5cb57db4defa053fd",
+      "shipped": true,
+      "size": 370309,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/art/events/ev_flow.jpg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:fa3a335a7f09f14c517aa68a4bc97907dc854f77c9cba1f7d0c62b9f31ca6316",
+      "shipped": true,
+      "size": 462413,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/art/events/ev_friend.jpg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:d9f22a83c859a4b6a24a33c809ff32cf7e54b9d4213df9631511f07be8991579",
+      "shipped": true,
+      "size": 413402,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/art/events/ev_idea.jpg": {
+      "declaredUseEvidence": [
+        "scripts/devloop/dev_content.gd"
+      ],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "external",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:bedbaf931cfbf2d1d10f26d6a17e77d37191b3a5f70b4c348d4aabc1f77cc3bb",
+      "shipped": true,
+      "size": 418721,
+      "source": {
+        "author": "Manus AI",
+        "name": "Manus Game Dev Game showcase source"
+      },
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json",
+        "scripts/devloop/dev_content.gd"
+      ],
+      "used": true,
+      "usedBy": [
+        "scripts/devloop/dev_content.gd"
+      ]
+    },
+    "assets/art/events/ev_merge.jpg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:0d9465b2a56ceec2a4cb95bffc94d5ce97d342ee8be22dcd8c26eb02ca5f2748",
+      "shipped": true,
+      "size": 324526,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/art/events/ev_outage.jpg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:6b6166291a907912c5199a985c77a664b5e2c2a8481e6e7472571f22ebd055c3",
+      "shipped": true,
+      "size": 308970,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/art/events/ev_pizza.jpg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:053b9d3287e44d182fd968de453e19d1b44d8403f8baca3d4102c0265cc3242d",
+      "shipped": true,
+      "size": 400443,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/art/events/ev_rival.jpg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:56d084c693431d0af6ddac14fc9095e8de775d9377fd34cae492290f66fee2a8",
+      "shipped": true,
+      "size": 364423,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/art/events/ev_sale.jpg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:5cd6ff6b340a349832da05fe7d504725a048afd8148b47be960adbcfa08ebf6d",
+      "shipped": true,
+      "size": 419765,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/art/events/ev_scope.jpg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:8e18274f412990a99f08624ddfe42b8b4bcb8177a1c9cdace02dbb02ab0cc658",
+      "shipped": true,
+      "size": 430036,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/art/events/ev_stream.jpg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:095425676e4cfb27f1abf0b742eed2f1badc9a47845cc64eabfa165d8a2fd14a",
+      "shipped": true,
+      "size": 387801,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/art/events/ev_update.jpg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:1d5cec4d7e03b97676f160beb7e260140eb5a804dfcada14956597366a24302a",
+      "shipped": true,
+      "size": 312390,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/art/icons/act_code.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [],
+      "regions": [],
+      "sha256": "sha256:a34025e3939216572ff14a2ddb224afb9bdf58762551e5488d04ca61a9e6e048",
+      "shipped": true,
+      "size": 55180,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [],
+      "used": false,
+      "usedBy": []
+    },
+    "assets/art/icons/act_coffee.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:ec8826192da533771e1151da7891d2ae51b798bc49ebe562eb596e6cbe166521",
+      "shipped": true,
+      "size": 44863,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/art/icons/act_debug.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [],
+      "regions": [],
+      "sha256": "sha256:d7526af7865f6bf2fe9ec791a49bdb8d0fc9564dd9e83b9506da99610742bc30",
+      "shipped": true,
+      "size": 54667,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [],
+      "used": false,
+      "usedBy": []
+    },
+    "assets/art/icons/act_nap.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:3373659b7c85bdd9bb1af22c6b744376f7b25c5b927cfd169de06907a650f6b4",
+      "shipped": true,
+      "size": 55409,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/art/icons/act_playtest.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:6daf1b7db1805fb78c1731d15af201dba875f041360dec9d94deb53c334e3751",
+      "shipped": true,
+      "size": 45956,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/art/icons/act_polish.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [],
+      "regions": [],
+      "sha256": "sha256:d193dde04fa7183de236ab7341a49bc3250015da86145737be0cfbb2f9fd368f",
+      "shipped": true,
+      "size": 47938,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [],
+      "used": false,
+      "usedBy": []
+    },
+    "assets/art/icons/act_post.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:aac5492de9c2b659f46a735168584ea916c7f3c91a8a73e1206b0e9d7a710d7f",
+      "shipped": true,
+      "size": 68205,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/art/icons/act_ship.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [],
+      "regions": [],
+      "sha256": "sha256:743f9aa5d55775599348d16f0a34a8b94a873a788edd1aa27158ca7dcaaa5ab0",
+      "shipped": true,
+      "size": 51734,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [],
+      "used": false,
+      "usedBy": []
+    },
+    "assets/art/icons/stat_chat.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "config/segments.json",
+        "scripts/devloop/live_chat.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:05e93cf8ff5081b840f8dc70a5646e1c0e6b2365223bbc74d887ea5ca209350a",
+      "shipped": true,
+      "size": 32768,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json",
+        "scripts/devloop/live_chat.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/art/icons/stat_clock.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/devloop/loading_gate.gd",
+        "scripts/devloop/modal_host.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:ec3c0c86c10e60a7ce66666a27e7bfa4da0cf4a122ad8878d9f08a97e5b46a2a",
+      "shipped": true,
+      "size": 57087,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/devloop/loading_gate.gd",
+        "scripts/devloop/modal_host.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/art/icons/stat_energy.png": {
+      "declaredUseEvidence": [
+        "scripts/devloop/modal_host.gd"
+      ],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "external",
+      "referenceEvidence": [],
+      "regions": [],
+      "sha256": "sha256:0b23403a5dc423ca5c6afa5d75c73440cb67875f94996600e94a080f76bc2595",
+      "shipped": true,
+      "size": 40375,
+      "source": {
+        "author": "Manus AI",
+        "name": "Manus Game Dev Game showcase source"
+      },
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/devloop/modal_host.gd"
+      ],
+      "used": true,
+      "usedBy": [
+        "scripts/devloop/modal_host.gd"
+      ]
+    },
+    "assets/art/icons/stat_hype.png": {
+      "declaredUseEvidence": [
+        "scripts/devloop/modal_host.gd"
+      ],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "external",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:b91d7f551cebbe2e5ba5f78f16746c63cbde063ba4fe3171a188783d102a6290",
+      "shipped": true,
+      "size": 47544,
+      "source": {
+        "author": "Manus AI",
+        "name": "Manus Game Dev Game showcase source"
+      },
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json",
+        "scripts/devloop/modal_host.gd"
+      ],
+      "used": true,
+      "usedBy": [
+        "scripts/devloop/modal_host.gd"
+      ]
+    },
+    "assets/art/icons/tool_drink.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:e79cc47da25d8116582fa1261b22252367f0fbcd5c8f5b162651565746073f9c",
+      "shipped": true,
+      "size": 43872,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/art/icons/tool_duck.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:77ed005d4b7eafb48f64c7dda35ed1fe0c74e7f7c6bcb00e53af58c441853fac",
+      "shipped": true,
+      "size": 48092,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/art/icons/tool_git.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:e2bc75d4c85a3cff0650f9f77721bb25c1d6d759933c49ffc3a97a1fa33aa0ea",
+      "shipped": true,
+      "size": 44479,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/art/icons/tool_headphones.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:316780b9bc7a9a1333ef5b26a2fbdd8a8ac73218d1df31e4a372c7aaf498f452",
+      "shipped": true,
+      "size": 62629,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/art/icons/tool_luckycat.png": {
+      "declaredUseEvidence": [
+        "scripts/devloop/dev_content.gd"
+      ],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "external",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:d674efb7d1f40e1b1a4ae00e5fa2cc43c183bf0f49468149476c29dc324f2814",
+      "shipped": true,
+      "size": 57009,
+      "source": {
+        "author": "Manus AI",
+        "name": "Manus Game Dev Game showcase source"
+      },
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json",
+        "scripts/devloop/dev_content.gd"
+      ],
+      "used": true,
+      "usedBy": [
+        "scripts/devloop/dev_content.gd"
+      ]
+    },
+    "assets/art/icons/tool_monitor.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:11f2c8a8182adc41d3f8aa06330c9d56f0836adbf1adc675bdf376ee487ef9d0",
+      "shipped": true,
+      "size": 47520,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/art/icons/tool_tests.png": {
+      "declaredUseEvidence": [
+        "scripts/devloop/dev_content.gd"
+      ],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "external",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:2345055a467a084fec8825a6b00e5ac2477e29aaa9491cbe942145bc182bb154",
+      "shipped": true,
+      "size": 45461,
+      "source": {
+        "author": "Manus AI",
+        "name": "Manus Game Dev Game showcase source"
+      },
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json",
+        "scripts/devloop/dev_content.gd"
+      ],
+      "used": true,
+      "usedBy": [
+        "scripts/devloop/dev_content.gd"
+      ]
+    },
+    "assets/art/icons/tool_webcam.png": {
+      "declaredUseEvidence": [
+        "scripts/devloop/dev_content.gd"
+      ],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "external",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:7f6235fbb46e238a3a3e324ce6240fa6a16b530a6a92efd893139460d9aa3354",
+      "shipped": true,
+      "size": 48461,
+      "source": {
+        "author": "Manus AI",
+        "name": "Manus Game Dev Game showcase source"
+      },
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json",
+        "scripts/devloop/dev_content.gd"
+      ],
+      "used": true,
+      "usedBy": [
+        "scripts/devloop/dev_content.gd"
+      ]
+    },
+    "assets/art/rivals/bea.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:35464bd241c18d0a93ddb05633dbfab12b4b54c54dd4c7c5ee46347235ec9646",
+      "shipped": true,
+      "size": 53961,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/art/rivals/gus.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:78b54a86953fd3bf245d24e6ecf47e39af5576fa8274b7c2c40ff24c13fdc9de",
+      "shipped": true,
+      "size": 61228,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/art/rivals/luna.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:ac87412ebffdbd76055a3bcbd0a8efc2915625bc84c2e17a87b4a42eac1edbc8",
+      "shipped": true,
+      "size": 75664,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/art/rivals/otto.png": {
+      "declaredUseEvidence": [
+        "scripts/devloop/rival_strip.gd"
+      ],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "external",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:53973f2c285ea2a9a8bee82551b6692f241a898f10adb99365ab445c04394b30",
+      "shipped": true,
+      "size": 55675,
+      "source": {
+        "author": "Manus AI",
+        "name": "Manus Game Dev Game showcase source"
+      },
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json",
+        "scripts/devloop/rival_strip.gd"
+      ],
+      "used": true,
+      "usedBy": [
+        "scripts/devloop/rival_strip.gd"
+      ]
+    },
+    "assets/art/rivals/pete.png": {
+      "declaredUseEvidence": [
+        "scripts/devloop/rival_strip.gd"
+      ],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "external",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:98cc40a3fb5f2155845ee7ce8b7efdc5751a59d688596caf76a060749e7e7f57",
+      "shipped": true,
+      "size": 57356,
+      "source": {
+        "author": "Manus AI",
+        "name": "Manus Game Dev Game showcase source"
+      },
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json",
+        "scripts/devloop/rival_strip.gd"
+      ],
+      "used": true,
+      "usedBy": [
+        "scripts/devloop/rival_strip.gd"
+      ]
+    },
+    "assets/art/rivals/ronin.png": {
+      "declaredUseEvidence": [
+        "scripts/devloop/rival_strip.gd"
+      ],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "external",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:31c4637b72f7d6aa84815c9e20f3023f19b92c7b95c56c2b91c15c2f8d222d2a",
+      "shipped": true,
+      "size": 50759,
+      "source": {
+        "author": "Manus AI",
+        "name": "Manus Game Dev Game showcase source"
+      },
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json",
+        "scripts/devloop/rival_strip.gd"
+      ],
+      "used": true,
+      "usedBy": [
+        "scripts/devloop/rival_strip.gd"
+      ]
+    },
+    "assets/art/rules/rule_buggy.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [],
+      "regions": [],
+      "sha256": "sha256:e1c8e1433d73e9cdc1979049f1602425b6faf51fef1f1d31808122a59727c9c4",
+      "shipped": true,
+      "size": 33679,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [],
+      "used": false,
+      "usedBy": []
+    },
+    "assets/art/rules/rule_decaf.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [],
+      "regions": [],
+      "sha256": "sha256:ee39c12a3028ff70dc980bbcafa5265fb3f1c639e99e62ac4e488708de39af4c",
+      "shipped": true,
+      "size": 31252,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [],
+      "used": false,
+      "usedBy": []
+    },
+    "assets/art/rules/rule_grumpy.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [],
+      "regions": [],
+      "sha256": "sha256:120b93cb56212faee422109ef94e476fb2dc24c37e40f2776eadba94b29ef6d9",
+      "shipped": true,
+      "size": 33999,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [],
+      "used": false,
+      "usedBy": []
+    },
+    "assets/art/rules/rule_short_jam.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [],
+      "regions": [],
+      "sha256": "sha256:990d1dec006d14654249d1498d3ab87bab76f150aa6f8d7deccab1d9783776a3",
+      "shipped": true,
+      "size": 33112,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [],
+      "used": false,
+      "usedBy": []
+    },
+    "assets/art/rules/rule_tiny_laptop.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [],
+      "regions": [],
+      "sha256": "sha256:50d0de4d7669de18a38a3e9ef0a8e0e2df68ff3763f9b91d58e7411c19100a49",
+      "shipped": true,
+      "size": 32781,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [],
+      "used": false,
+      "usedBy": []
+    },
+    "assets/art/scene/corkboard.jpg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "config/segments.json",
+        "scripts/main.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:4d8cbbbd4ec9e8c043b1675d047f9d56dbe3edf3465dbc3eea2f7b8de271a0d5",
+      "shipped": true,
+      "size": 415451,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json",
+        "scripts/main.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/art/scene/results_stage.jpg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "config/segments.json",
+        "scripts/devloop/results_screen.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:0d9dbbf31bb70135b72d4dc3c492998b2301cd5e68252229b18a577a447125c4",
+      "shipped": true,
+      "size": 738424,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json",
+        "scripts/devloop/results_screen.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/art/scene/title_bg.jpg": {
+      "declaredUseEvidence": [
+        "scripts/devloop/title_screen.gd"
+      ],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "external",
+      "referenceEvidence": [
+        "scripts/devloop/title_screen.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:53c356188542e01f1f859ec66f20724af701a63d3356df447946dc27dc38bbe2",
+      "shipped": true,
+      "size": 952593,
+      "source": {
+        "author": "Manus AI",
+        "name": "Manus Game Dev Game showcase source"
+      },
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/devloop/title_screen.gd"
+      ],
+      "used": true,
+      "usedBy": [
+        "scripts/devloop/title_screen.gd"
+      ]
+    },
+    "assets/art/scene/workstation_bg.jpg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "config/segments.json",
+        "scripts/main.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:b7769089b4863a2dc69d9d668bc65ca08111439e1444580140f51aa6239b9e29",
+      "shipped": true,
+      "size": 904886,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json",
+        "scripts/main.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/art/ui/alarm_clock.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:ac6055959394b1a0a82bf01afdfdf467d9535fcf9d6100ea52d9f771ff841a79",
+      "shipped": true,
+      "size": 43225,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/art/ui/bug_critter.png": {
+      "declaredUseEvidence": [
+        "scripts/main.gd"
+      ],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "external",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:2f01604e756fac12ce96625ec0dfab8f205c0b8041566296b19bf2a863b51393",
+      "shipped": true,
+      "size": 26842,
+      "source": {
+        "author": "Manus AI",
+        "name": "Manus Game Dev Game showcase source"
+      },
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json",
+        "scripts/main.gd"
+      ],
+      "used": true,
+      "usedBy": [
+        "scripts/main.gd"
+      ]
+    },
+    "assets/art/ui/bug_jar.png": {
+      "declaredUseEvidence": [
+        "scripts/main.gd"
+      ],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "external",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:be6d38b60c9db2a925be0651c58c0762c3f7e1f402c11edcdb7343d8169c2033",
+      "shipped": true,
+      "size": 44570,
+      "source": {
+        "author": "Manus AI",
+        "name": "Manus Game Dev Game showcase source"
+      },
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json",
+        "scripts/main.gd"
+      ],
+      "used": true,
+      "usedBy": [
+        "scripts/main.gd"
+      ]
+    },
+    "assets/art/ui/card_base.png": {
+      "declaredUseEvidence": [
+        "scripts/devloop/modal_host.gd"
+      ],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "external",
+      "referenceEvidence": [
+        "config/segments.json",
+        "scripts/devloop/modal_host.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:3caeb2c322bbca79c9e9e33d9741633faab92f43e28bea0fbd8b67142d9b9511",
+      "shipped": true,
+      "size": 153766,
+      "source": {
+        "author": "Manus AI",
+        "name": "Manus Game Dev Game showcase source"
+      },
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json",
+        "scripts/devloop/modal_host.gd"
+      ],
+      "used": true,
+      "usedBy": [
+        "scripts/devloop/modal_host.gd"
+      ]
+    },
+    "assets/art/ui/crt_bezel.png": {
+      "declaredUseEvidence": [
+        "scripts/main.gd"
+      ],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "external",
+      "referenceEvidence": [
+        "config/segments.json",
+        "scripts/devloop/results_screen.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:4c6732955c89e55ec0f3d11b2c7417e05280f6fa9f69601307b7c8f2ee16902f",
+      "shipped": true,
+      "size": 341212,
+      "source": {
+        "author": "Manus AI",
+        "name": "Manus Game Dev Game showcase source"
+      },
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json",
+        "scripts/devloop/results_screen.gd",
+        "scripts/main.gd"
+      ],
+      "used": true,
+      "usedBy": [
+        "scripts/main.gd"
+      ]
+    },
+    "assets/art/ui/gear_slot.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:d79ff09e389e72cbda8ca2fae4005eade6ac4b3e1fea9bdef79642be0660d2ef",
+      "shipped": true,
+      "size": 27658,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/art/ui/glitch_bug.png": {
+      "declaredUseEvidence": [
+        "scripts/main.gd"
+      ],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "external",
+      "referenceEvidence": [
+        "config/segments.json",
+        "scripts/devloop/bug_bash.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:e51508feea9174013252dd137713dd168657dcd1e9951927f3d0631761310519",
+      "shipped": true,
+      "size": 28589,
+      "source": {
+        "author": "Manus AI",
+        "name": "Manus Game Dev Game showcase source"
+      },
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json",
+        "scripts/devloop/bug_bash.gd",
+        "scripts/main.gd"
+      ],
+      "used": true,
+      "usedBy": [
+        "scripts/main.gd"
+      ]
+    },
+    "assets/art/ui/glossy_pill.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/devloop/results_screen.gd",
+        "scripts/devloop/title_screen.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:06f759bfd41c97baecdeeb6a1e774201a90985513327226524bc356cf53e0a4f",
+      "shipped": true,
+      "size": 45216,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/devloop/results_screen.gd",
+        "scripts/devloop/title_screen.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/art/ui/heart.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "config/segments.json",
+        "scripts/devloop/buddy_cam.gd",
+        "scripts/devloop/live_chat.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:f3e1e8a2a3f11f666a8b9c61f831e1f2a1c0a51f43facb37b8251201223c7649",
+      "shipped": true,
+      "size": 8705,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json",
+        "scripts/devloop/buddy_cam.gd",
+        "scripts/devloop/live_chat.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/art/ui/holo_sticker.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:9fc176966ff20110bc92bf7de4b27737159dded466aa1c31765da972f5f98256",
+      "shipped": true,
+      "size": 171393,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/art/ui/keycap_base.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:6ab0486e565a9f90ef98881238c0899b3184e7ebf5499f73f64cda79a6ff5dae",
+      "shipped": true,
+      "size": 24193,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/art/ui/logo_devloop.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/devloop/title_screen.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:eb3e85c6fdfadc2c5db72f7c47235f37dfca7e0b016a20d8b8cd6586ae2fa040",
+      "shipped": true,
+      "size": 515923,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/devloop/title_screen.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/art/ui/push_pin.png": {
+      "declaredUseEvidence": [
+        "scripts/main.gd"
+      ],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "external",
+      "referenceEvidence": [
+        "config/segments.json",
+        "scripts/devloop/rival_strip.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:3eb6d5d3898dc58ee4b7748edd99983ddc13e1a9fa38a49bcc66233e83161548",
+      "shipped": true,
+      "size": 7853,
+      "source": {
+        "author": "Manus AI",
+        "name": "Manus Game Dev Game showcase source"
+      },
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json",
+        "scripts/devloop/rival_strip.gd",
+        "scripts/main.gd"
+      ],
+      "used": true,
+      "usedBy": [
+        "scripts/main.gd"
+      ]
+    },
+    "assets/art/ui/rank_stamp_white.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "config/segments.json",
+        "scripts/devloop/results_screen.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:66cf7e7516ad25bc39d1e88fd2a92c8b7caec729d8ef67dcab8852125ab63eed",
+      "shipped": true,
+      "size": 83439,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json",
+        "scripts/devloop/results_screen.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/art/ui/rocket.png": {
+      "declaredUseEvidence": [
+        "scripts/main.gd"
+      ],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "external",
+      "referenceEvidence": [
+        "scripts/devloop/title_screen.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:8beca056f531c6d9ee0d06273e35fd0ae5fd87e7c40122cc40e390e2b568e27d",
+      "shipped": true,
+      "size": 64852,
+      "source": {
+        "author": "Manus AI",
+        "name": "Manus Game Dev Game showcase source"
+      },
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/devloop/title_screen.gd",
+        "scripts/main.gd"
+      ],
+      "used": true,
+      "usedBy": [
+        "scripts/main.gd"
+      ]
+    },
+    "assets/art/ui/ship_button.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:e095a5fa53bc9dfad6a81974d76a8ff17c422f3aca95cf646043c3474861fed2",
+      "shipped": true,
+      "size": 107990,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/art/ui/sign_jam_review.png": {
+      "declaredUseEvidence": [
+        "scripts/devloop/results_screen.gd"
+      ],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "external",
+      "referenceEvidence": [
+        "config/segments.json",
+        "scripts/devloop/results_screen.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:ad588b62187e624fbf7e58a7866c6598f735f1bb4bda9c437bca2dad69a7dca8",
+      "shipped": true,
+      "size": 441500,
+      "source": {
+        "author": "Manus AI",
+        "name": "Manus Game Dev Game showcase source"
+      },
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json",
+        "scripts/devloop/results_screen.gd"
+      ],
+      "used": true,
+      "usedBy": [
+        "scripts/devloop/results_screen.gd"
+      ]
+    },
+    "assets/art/ui/sign_jam_review_zh.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "config/segments.json",
+        "scripts/devloop/results_screen.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:da3d7bf31ed2ca53be182f3a852da70552970af91a5b43b31bb1d9cb5d25301a",
+      "shipped": true,
+      "size": 455523,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json",
+        "scripts/devloop/results_screen.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/art/ui/sticky_note.png": {
+      "declaredUseEvidence": [
+        "scripts/main.gd"
+      ],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "external",
+      "referenceEvidence": [
+        "config/segments.json",
+        "scripts/devloop/rival_strip.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:ede8fc63e316830bcbfb77f0d82d100fa8a315ff30c1775423c9939ba9c36137",
+      "shipped": true,
+      "size": 38245,
+      "source": {
+        "author": "Manus AI",
+        "name": "Manus Game Dev Game showcase source"
+      },
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json",
+        "scripts/devloop/rival_strip.gd",
+        "scripts/main.gd"
+      ],
+      "used": true,
+      "usedBy": [
+        "scripts/main.gd"
+      ]
+    },
+    "assets/art/ui/tape_strip.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:5901d0d6236e74840dfb2c40b7aebf5f07acb550013d01d746baccd46a3482ed",
+      "shipped": true,
+      "size": 17180,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/audio/gen/bubble_pop.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:a4aa869311f3eed37a20c2cdade18655ce69c1c5e1fcf14517dcdab3366eb5a7",
+      "shipped": true,
+      "size": 7399,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/audio/gen/bug_found.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:751c1f991d8ec7dcfed0044da21bde500b5e9373ca4a1b8a4434fbebc0259b5c",
+      "shipped": true,
+      "size": 9341,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/audio/gen/bug_spawn.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:fac6a4ce2fc6b117d188992ffee1f2b09e3f2f54a2849ada9788293b3a673095",
+      "shipped": true,
+      "size": 13590,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/audio/gen/bug_squash.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:e156846e9260d93397869a58483c5b31a75a05666844c9e363a44c75621ef09e",
+      "shipped": true,
+      "size": 9947,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/audio/gen/card_deal.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:63ec2e2e329e4f324a9bfb946643faacc124eea88f043847a499630064e280d7",
+      "shipped": true,
+      "size": 8880,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/audio/gen/card_pick.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:88f706906ce640914e3f0718cd89b2abfdbb2cb266ef49b2f5bdbda463605f2e",
+      "shipped": true,
+      "size": 13381,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/audio/gen/clock_tick.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:6bdd628cb4b367284d5af63c3ed3ac37aea269dea9c84e95d112974022125abc",
+      "shipped": true,
+      "size": 5487,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/audio/gen/coffee.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:d0f78a3c210b5b7c47fc56572e79b21a1b5e3165dec1cbc2a1e082c5f78ef242",
+      "shipped": true,
+      "size": 14596,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/audio/gen/crash_glitch.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:1f57e91e5bdeb6ec62534c738a96f5b846c70f754cb78e4024b10d1b00fdeb97",
+      "shipped": true,
+      "size": 16983,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/audio/gen/critic_reveal.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "autoload/audio_director.gd",
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:8d3a6fbd7816ad3e17820c60dcd57214919a2f2161c387205b514a95d3816de9",
+      "shipped": true,
+      "size": 12035,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "autoload/audio_director.gd",
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/audio/gen/crowd_aww.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "autoload/audio_director.gd",
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:f2b1a8875eb477dd996c848ee922be49d035b5996809385ca512d590ea41b19b",
+      "shipped": true,
+      "size": 20860,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "autoload/audio_director.gd",
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/audio/gen/crowd_cheer.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "autoload/audio_director.gd",
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:862615adbfd469dad3cde5e14f7619262c11e4e670d6c30853e1af5536f53c75",
+      "shipped": true,
+      "size": 53424,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "autoload/audio_director.gd",
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/audio/gen/crunch_alarm.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:c16989a0a2405344493fd75b636055ac8db05644d3c68bfce3e93b7910ed30ae",
+      "shipped": true,
+      "size": 27412,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/audio/gen/debug_fix.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:627c8e9b403c587461b93c9ac5db0d638f8303886be5d75b55edd69d4d1fb516",
+      "shipped": true,
+      "size": 10340,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/audio/gen/drumroll.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "autoload/audio_director.gd",
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:c5f7bf6bcc74eed9b9ec77db2f7fcaa3db8a9a1c7e0af11d685b084dea7e939d",
+      "shipped": true,
+      "size": 38738,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "autoload/audio_director.gd",
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/audio/gen/event_popup.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:c5f74dc6489171257f47e5c786adacd6b674f3a30d161ed38bbbd1444cb18d40",
+      "shipped": true,
+      "size": 10402,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/audio/gen/fail_stinger.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "autoload/audio_director.gd",
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:6ac06cb9dd82a809d6bede6908007234029ab1994ed525ae30b1cd3d79fca292",
+      "shipped": true,
+      "size": 28685,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "autoload/audio_director.gd",
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/audio/gen/feature_complete.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:ff1423de17f0f1bd47fe9330668585bee5bd927c0b8d8c147e773464b416e984",
+      "shipped": true,
+      "size": 27928,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/audio/gen/hype_up.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:78a8b7ff365418dc9b25f5de901fd0b6963c7e78b81472b1724c432f476b16a0",
+      "shipped": true,
+      "size": 16213,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/audio/gen/key_clack.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:f25b06ceb7a92ae64d7f2aef7d9c137f692a64dac73810568fb2af1a9e91107d",
+      "shipped": true,
+      "size": 7403,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/audio/gen/mult_hit.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "autoload/audio_director.gd",
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:3a6f4d9d559296c5299ff63ffc73a6256da7c2f97c356975b395baa9e9fc8229",
+      "shipped": true,
+      "size": 16469,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "autoload/audio_director.gd",
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/audio/gen/nap.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:333a24f7a015b1ad10aa8137d0dc61ff3d8c6e4cd686f55a5831cd8768de46ff",
+      "shipped": true,
+      "size": 32967,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/audio/gen/passout.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:34e1151ce6bd5e38a8b9d054aed8e62a427c050e2d428cbfe97017f3d78e3739",
+      "shipped": true,
+      "size": 14558,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/audio/gen/playtest_sweep.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:9e0cae9353437bc8b18af7e581d209710d0cfb59c786cadb53a63d872dbd3e04",
+      "shipped": true,
+      "size": 11190,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/audio/gen/polish.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:9f6f1fa84d18dec4744bb730d4b45a82be620c6a10ae7a8fdfacfdd657485a57",
+      "shipped": true,
+      "size": 15663,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/audio/gen/score_tick.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "autoload/audio_director.gd",
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:74f9d1415844e0f0cb63d863325ac2da515a576500dc049beb48605e9e87baab",
+      "shipped": true,
+      "size": 15267,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "autoload/audio_director.gd",
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/audio/gen/ship_launch.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:5d9fb73828315989337464d47fa8719b4f19619f80ed7b13ec888467058e95cf",
+      "shipped": true,
+      "size": 41704,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/audio/gen/sleep.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:33f0162ed30de062d081e1b747e620552ae1859475b0e9a0b7b841ca17d696f0",
+      "shipped": true,
+      "size": 26485,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/audio/gen/stamp_slam.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "autoload/audio_director.gd",
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:0391f3f32d07c5d53ce96c614885c05d545391632a6cd5c45e1d840fe5f94725",
+      "shipped": true,
+      "size": 10131,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "autoload/audio_director.gd",
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/audio/gen/streak_break.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:6af1fd711714e135e8695f38b6983a20ac63d6d0e046796276e9817b77c581c8",
+      "shipped": true,
+      "size": 11181,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/audio/gen/streak_up.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:7442b5bfc824eea5efad5352042d8837b949967d892b3490acf6a7cf6c2b2c61",
+      "shipped": true,
+      "size": 8993,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/audio/gen/synergy.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:e0b42b20c775b331a1d1b3fb21ccf6071aabc1a5efee27cf1e94bd1d626b1302",
+      "shipped": true,
+      "size": 18091,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/audio/gen/tool_get.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:2240e263c607fa6baa529cc8467a883d528bdc0b57450907f905d11d0c8d91bb",
+      "shipped": true,
+      "size": 21835,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/audio/gen/typing_burst.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:223ae2ebb6b2391e6d2ec5084242eaf98814462932fea80fb9972baf33984cce",
+      "shipped": true,
+      "size": 24073,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/audio/gen/ui_back.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:912799a9eabb069913d47045342de564db2cd1db7e1fe6178ce2c61000734fac",
+      "shipped": true,
+      "size": 9631,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/audio/gen/ui_error.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:d74eabaea68180299d3485358cc33f40f7a237179152540edbc6c9637f5a7946",
+      "shipped": true,
+      "size": 6676,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/audio/gen/ui_hover.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:40bac508b924d240091c750982436238da24b8b325783537230722205a54c7c2",
+      "shipped": true,
+      "size": 5979,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/audio/gen/win_stinger.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "autoload/audio_director.gd",
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:e22b98811c8e18441ceae2281140ae34fe1fe05d4ea58d2ed08c02490766e058",
+      "shipped": true,
+      "size": 112739,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "autoload/audio_director.gd",
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/audio/music/crunch.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "autoload/audio_director.gd",
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:580a246e211535888ec207ec5de3a14d349110277e9c95ffd9af6699362579fd",
+      "shipped": true,
+      "size": 1414661,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "autoload/audio_director.gd",
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/audio/music/jam.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "autoload/audio_director.gd",
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:ca00c45f6ddaeb9c044c27fefe76c5d051afc77c3794e087e45e4688bc10381a",
+      "shipped": true,
+      "size": 2185536,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "autoload/audio_director.gd",
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/audio/music/results.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "autoload/audio_director.gd",
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:0fba5bb5b71149a26b09a3f5996de1347ac0d9fd956f16c74d7805371da8fc56",
+      "shipped": true,
+      "size": 1184778,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "autoload/audio_director.gd",
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/audio/music/title.ogg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "autoload/audio_director.gd",
+        "config/segments.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:daceaacbf0e1673b3e97fc27611f8bc4d1167c22e246aad4fdf63bffd04b6235",
+      "shipped": true,
+      "size": 1299798,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "autoload/audio_director.gd",
+        "config/segments.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/catalog/kenney-pixel-platformer/Tilemap/tilemap-backgrounds_packed.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/devloop/build_preview.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:0cc742dcd410a0671eeb963a474ab7db6971c388957ed532d2a52aa007c5ade2",
+      "shipped": true,
+      "size": 941,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/devloop/build_preview.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/catalog/kenney-pixel-platformer/Tilemap/tilemap-characters_packed.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/devloop/build_preview.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:6d07582eb892c94dd1fe29ab3a6060e1b1b55536fc2acebdc314d1d91a2ae6a7",
+      "shipped": true,
+      "size": 4780,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/devloop/build_preview.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/catalog/kenney-pixel-platformer/Tilemap/tilemap_packed.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/devloop/build_preview.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:a55e7d71e65afc35c95249ffe4ce5011a17918137bada11730b8efb8452ae065",
+      "shipped": true,
+      "size": 13066,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/devloop/build_preview.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fonts/NotoSansSC-VF.boot.woff2": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "assets/template/fonts/noto_sans_sc_bold.tres",
+        "assets/template/fonts/noto_sans_sc_medium.tres",
+        "assets/template/fonts/noto_sans_sc_regular.tres"
+      ],
+      "regions": [],
+      "sha256": "sha256:a48876ef0578b407187b45cfd1ab91d458a9709bc51acf684a60ca83d3c58512",
+      "shipped": true,
+      "size": 59228,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "assets/template/fonts/noto_sans_sc_bold.tres",
+        "assets/template/fonts/noto_sans_sc_medium.tres",
+        "assets/template/fonts/noto_sans_sc_regular.tres"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/fx/circle_05.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [],
+      "regions": [],
+      "sha256": "sha256:7203d3c8af0a549d63d0f017aed9b8a18d16387a3dc728da486daed679b9a982",
+      "shipped": true,
+      "size": 5865,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [],
+      "used": false,
+      "usedBy": []
+    },
+    "assets/fx/dirt_02.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [],
+      "regions": [],
+      "sha256": "sha256:6930f3f677b5dd26eaec12f1d549fa0271b4d337da58cab2cb685cd18fe9d4c0",
+      "shipped": true,
+      "size": 11179,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [],
+      "used": false,
+      "usedBy": []
+    },
+    "assets/fx/flame_03.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [],
+      "regions": [],
+      "sha256": "sha256:2781df6e293ced4784592cda47b1ad47550d29c6f9ac49a4c8b1bdeba77fb939",
+      "shipped": true,
+      "size": 6617,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [],
+      "used": false,
+      "usedBy": []
+    },
+    "assets/fx/flare_01.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [],
+      "regions": [],
+      "sha256": "sha256:28e260b6cc506f9dc24350687ebde682ecd1365d5232bc03201235a5e45c1f05",
+      "shipped": true,
+      "size": 4125,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [],
+      "used": false,
+      "usedBy": []
+    },
+    "assets/fx/light_01.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [],
+      "regions": [],
+      "sha256": "sha256:f3a8aaf7dbd8031f6c3928e141d37563205e76cf81d83447315ab6088eebe937",
+      "shipped": true,
+      "size": 10844,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [],
+      "used": false,
+      "usedBy": []
+    },
+    "assets/fx/magic_02.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [],
+      "regions": [],
+      "sha256": "sha256:2273f760108c7deba31189320afde04c12b99989581a6bb8ab31403d7638dcd6",
+      "shipped": true,
+      "size": 11086,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [],
+      "used": false,
+      "usedBy": []
+    },
+    "assets/fx/smoke_04.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [],
+      "regions": [],
+      "sha256": "sha256:24436ae7e371973c1acfbe0d5dcf60416441209241cf30a8d9a655142fc47a06",
+      "shipped": true,
+      "size": 11047,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [],
+      "used": false,
+      "usedBy": []
+    },
+    "assets/fx/smoke_07.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [],
+      "regions": [],
+      "sha256": "sha256:2abd1a8ff9eac40644e7c6ec7fcf4c463a914ce22556cb22347101a1c8dfe415",
+      "shipped": true,
+      "size": 9251,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [],
+      "used": false,
+      "usedBy": []
+    },
+    "assets/fx/spark_01.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [],
+      "regions": [],
+      "sha256": "sha256:39c3e46e71a9d03361809b34dd8288cac00a8418acd08d05a86a5d6f6474a0ae",
+      "shipped": true,
+      "size": 10586,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [],
+      "used": false,
+      "usedBy": []
+    },
+    "assets/fx/spark_04.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [],
+      "regions": [],
+      "sha256": "sha256:01674f5f3277dba2dd1d8e33940f2798685f5f6744b35c0c0618dea7d21d525a",
+      "shipped": true,
+      "size": 8149,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [],
+      "used": false,
+      "usedBy": []
+    },
+    "assets/fx/star_01.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [],
+      "regions": [],
+      "sha256": "sha256:9c18dfa90fe02481dd004ea2b31ef244bfe48a47ca313834dfe3fe27feadbad7",
+      "shipped": true,
+      "size": 5288,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [],
+      "used": false,
+      "usedBy": []
+    },
+    "assets/fx/star_04.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [],
+      "regions": [],
+      "sha256": "sha256:c4b8d789667066b06f813634626d6dea4c826a25453ff6ea1875708e50150265",
+      "shipped": true,
+      "size": 3804,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [],
+      "used": false,
+      "usedBy": []
+    },
+    "assets/fx/star_06.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [],
+      "regions": [],
+      "sha256": "sha256:083d264dd264f152b2ff944073a1d0d98965afecf3466c8a232341e418012a48",
+      "shipped": true,
+      "size": 4749,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [],
+      "used": false,
+      "usedBy": []
+    },
+    "assets/fx/symbol_01.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [],
+      "regions": [],
+      "sha256": "sha256:359f38eaed1506047c1050b095af1b4b021b6298bcfa5c181128a9a699e7f3bc",
+      "shipped": true,
+      "size": 2531,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [],
+      "used": false,
+      "usedBy": []
+    },
+    "assets/fx/twirl_02.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [],
+      "regions": [],
+      "sha256": "sha256:4725e56def5992b1c3cbd28556f2e3ba7534c79a8352559770bd7c4259b06502",
+      "shipped": true,
+      "size": 8125,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [],
+      "used": false,
+      "usedBy": []
+    },
+    "assets/share/favicon.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "game-sharing.json",
+        "project.godot"
+      ],
+      "regions": [],
+      "sha256": "sha256:73c4fd0f41cb41212e67deb60eb3fd6303089c58d752d61f19065afaf325587b",
+      "shipped": true,
+      "size": 286929,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "game-sharing.json",
+        "project.godot"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/share/og.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "game-sharing.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:e44fc3fb89a71f557c248a383b52adb9fe54e3258d5505133ad18490525bfc89",
+      "shipped": true,
+      "size": 989554,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "game-sharing.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
     "assets/template/characters/runner.png": {
       "declaredUseEvidence": [],
       "generator": {},
       "inputs": [],
       "license": {},
       "origin": "template",
-      "referenceEvidence": [
-        "project.godot",
-        "scripts/entities/runner.gd",
-        "scripts/main.gd",
-        "scripts/ui/title_art.gd"
-      ],
+      "referenceEvidence": [],
       "regions": [],
       "sha256": "sha256:c88485773d6ff9361e036f37d8ac76fb77b8c3f7c041c3f52c8dd222adc8cc21",
-      "shipped": null,
+      "shipped": true,
       "size": 68885,
       "source": {
         "starterId": "game-generic-v58"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
-      "useEvidence": [
-        "project.godot",
-        "scripts/entities/runner.gd",
-        "scripts/main.gd",
-        "scripts/ui/title_art.gd"
-      ],
-      "used": true,
+      "useEvidence": [],
+      "used": false,
       "usedBy": []
     },
     "assets/template/characters/sentinel.png": {
@@ -36,24 +3718,18 @@
       "inputs": [],
       "license": {},
       "origin": "template",
-      "referenceEvidence": [
-        "scripts/entities/sentinel.gd",
-        "scripts/ui/title_art.gd"
-      ],
+      "referenceEvidence": [],
       "regions": [],
       "sha256": "sha256:0d9fb751bca5507ba14f7090573e6605a94753390a9e7c53bf2f590f0a24918d",
-      "shipped": null,
+      "shipped": true,
       "size": 64998,
       "source": {
         "starterId": "game-generic-v58"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
-      "useEvidence": [
-        "scripts/entities/sentinel.gd",
-        "scripts/ui/title_art.gd"
-      ],
-      "used": true,
+      "useEvidence": [],
+      "used": false,
       "usedBy": []
     },
     "assets/template/environment/backdrop.png": {
@@ -62,22 +3738,18 @@
       "inputs": [],
       "license": {},
       "origin": "template",
-      "referenceEvidence": [
-        "scripts/main.gd"
-      ],
+      "referenceEvidence": [],
       "regions": [],
       "sha256": "sha256:ec4ab7867e60fb483dd438459f587b478aac4c1e71ec4fe509ce74a18de34216",
-      "shipped": null,
+      "shipped": true,
       "size": 971282,
       "source": {
         "starterId": "game-generic-v58"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
-      "useEvidence": [
-        "scripts/main.gd"
-      ],
-      "used": true,
+      "useEvidence": [],
+      "used": false,
       "usedBy": []
     },
     "assets/template/environment/foreground.png": {
@@ -86,22 +3758,18 @@
       "inputs": [],
       "license": {},
       "origin": "template",
-      "referenceEvidence": [
-        "scripts/main.gd"
-      ],
+      "referenceEvidence": [],
       "regions": [],
       "sha256": "sha256:4b6916024c69961fbfa7cdc929c68f547fea4561e61ebdb3405b3aba0efbd94d",
-      "shipped": null,
+      "shipped": true,
       "size": 58603,
       "source": {
         "starterId": "game-generic-v58"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
-      "useEvidence": [
-        "scripts/main.gd"
-      ],
-      "used": true,
+      "useEvidence": [],
+      "used": false,
       "usedBy": []
     },
     "assets/template/fonts/Figtree-VF.subset.woff2": {
@@ -117,12 +3785,12 @@
       ],
       "regions": [],
       "sha256": "sha256:b3976c5969c8b1afd81dc3e314b61d8ffe3f3f58cf40906443105d330e6e0bdf",
-      "shipped": null,
+      "shipped": true,
       "size": 23660,
       "source": {
         "starterId": "game-generic-v58"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
       "useEvidence": [
         "assets/template/fonts/ui_bold.tres",
@@ -142,13 +3810,12 @@
       },
       "origin": "template",
       "referenceEvidence": [
-        "assets/template/fonts/noto_sans_sc_bold.tres",
-        "assets/template/fonts/noto_sans_sc_medium.tres",
-        "assets/template/fonts/noto_sans_sc_regular.tres"
+        "autoload/content_stream.gd",
+        "config/segments.json"
       ],
       "regions": [],
       "sha256": "sha256:38f4c5f927f746b3dfa4c3a5d7edf0b7a3e828e27438418fa54f9e1565289412",
-      "shipped": null,
+      "shipped": true,
       "size": 1869368,
       "source": {
         "name": "NotoSansSC-VF.subset.woff2",
@@ -157,9 +3824,8 @@
       "status": "present",
       "transformations": [],
       "useEvidence": [
-        "assets/template/fonts/noto_sans_sc_bold.tres",
-        "assets/template/fonts/noto_sans_sc_medium.tres",
-        "assets/template/fonts/noto_sans_sc_regular.tres"
+        "autoload/content_stream.gd",
+        "config/segments.json"
       ],
       "used": true,
       "usedBy": []
@@ -171,24 +3837,20 @@
       "license": {},
       "origin": "template",
       "referenceEvidence": [
-        "assets/template/fonts/display/generic_eyebrow.tres",
         "assets/template/fonts/display/generic_heading.tres",
-        "assets/template/fonts/display/generic_menu.tres",
         "assets/template/fonts/display/generic_title.tres"
       ],
       "regions": [],
       "sha256": "sha256:438fbf4582548e76b266a738f2c11bcbd5137978f2d2e2f3aaabd49df69186f2",
-      "shipped": null,
+      "shipped": true,
       "size": 41696,
       "source": {
         "starterId": "game-generic-v58"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
       "useEvidence": [
-        "assets/template/fonts/display/generic_eyebrow.tres",
         "assets/template/fonts/display/generic_heading.tres",
-        "assets/template/fonts/display/generic_menu.tres",
         "assets/template/fonts/display/generic_title.tres"
       ],
       "used": true,
@@ -200,26 +3862,18 @@
       "inputs": [],
       "license": {},
       "origin": "template",
-      "referenceEvidence": [
-        "scripts/game/maze_world.gd",
-        "scripts/main.gd",
-        "scripts/ui/title_art.gd"
-      ],
+      "referenceEvidence": [],
       "regions": [],
       "sha256": "sha256:ffd7906f240f928e785d7c19a9e7a7b5dfab0d7483be5205dda3e4ba17ebe06a",
-      "shipped": null,
+      "shipped": true,
       "size": 50950,
       "source": {
         "starterId": "game-generic-v58"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
-      "useEvidence": [
-        "scripts/game/maze_world.gd",
-        "scripts/main.gd",
-        "scripts/ui/title_art.gd"
-      ],
-      "used": true,
+      "useEvidence": [],
+      "used": false,
       "usedBy": []
     },
     "assets/template/powerups/magnet.png": {
@@ -228,22 +3882,18 @@
       "inputs": [],
       "license": {},
       "origin": "template",
-      "referenceEvidence": [
-        "scripts/game/maze_world.gd"
-      ],
+      "referenceEvidence": [],
       "regions": [],
       "sha256": "sha256:6e7354aa6510a462717218b09b9d784bb161b87878bff62ef4f2a9d03c053de7",
-      "shipped": null,
+      "shipped": true,
       "size": 53724,
       "source": {
         "starterId": "game-generic-v58"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
-      "useEvidence": [
-        "scripts/game/maze_world.gd"
-      ],
-      "used": true,
+      "useEvidence": [],
+      "used": false,
       "usedBy": []
     },
     "assets/template/powerups/overdrive.png": {
@@ -252,24 +3902,18 @@
       "inputs": [],
       "license": {},
       "origin": "template",
-      "referenceEvidence": [
-        "scripts/game/maze_world.gd",
-        "scripts/ui/title_art.gd"
-      ],
+      "referenceEvidence": [],
       "regions": [],
       "sha256": "sha256:6a48a85886c0551c1af0df576b0225f0ec3ae86b326fd84fc614083fbfe2908b",
-      "shipped": null,
+      "shipped": true,
       "size": 37238,
       "source": {
         "starterId": "game-generic-v58"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
-      "useEvidence": [
-        "scripts/game/maze_world.gd",
-        "scripts/ui/title_art.gd"
-      ],
-      "used": true,
+      "useEvidence": [],
+      "used": false,
       "usedBy": []
     },
     "assets/template/powerups/shield.png": {
@@ -278,24 +3922,18 @@
       "inputs": [],
       "license": {},
       "origin": "template",
-      "referenceEvidence": [
-        "scripts/game/maze_world.gd",
-        "scripts/ui/title_art.gd"
-      ],
+      "referenceEvidence": [],
       "regions": [],
       "sha256": "sha256:8cebf0cf730ca35c8c8697192ef78121c926442328a0725e0bd3e31701d64f13",
-      "shipped": null,
+      "shipped": true,
       "size": 39659,
       "source": {
         "starterId": "game-generic-v58"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
-      "useEvidence": [
-        "scripts/game/maze_world.gd",
-        "scripts/ui/title_art.gd"
-      ],
-      "used": true,
+      "useEvidence": [],
+      "used": false,
       "usedBy": []
     },
     "assets/template/powerups/slow_field.png": {
@@ -304,22 +3942,18 @@
       "inputs": [],
       "license": {},
       "origin": "template",
-      "referenceEvidence": [
-        "scripts/game/maze_world.gd"
-      ],
+      "referenceEvidence": [],
       "regions": [],
       "sha256": "sha256:96874c000866b2e7503b40da73888afb918ae36e462f51488415157da52a8637",
-      "shipped": null,
+      "shipped": true,
       "size": 49145,
       "source": {
         "starterId": "game-generic-v58"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
-      "useEvidence": [
-        "scripts/game/maze_world.gd"
-      ],
-      "used": true,
+      "useEvidence": [],
+      "used": false,
       "usedBy": []
     },
     "assets/template/ui/loading-background.png": {
@@ -328,22 +3962,18 @@
       "inputs": [],
       "license": {},
       "origin": "template",
-      "referenceEvidence": [
-        "project.godot"
-      ],
+      "referenceEvidence": [],
       "regions": [],
       "sha256": "sha256:16dde3061f4e60802f8f0d1a6b875e72b6add05192237b03fef1fd313968a13a",
-      "shipped": null,
+      "shipped": true,
       "size": 473356,
       "source": {
         "starterId": "game-generic-v58"
       },
       "status": "present",
       "transformations": [],
-      "useEvidence": [
-        "project.godot"
-      ],
-      "used": true,
+      "useEvidence": [],
+      "used": false,
       "usedBy": []
     },
     "assets/template/ui/pause_glass.png": {
@@ -352,22 +3982,18 @@
       "inputs": [],
       "license": {},
       "origin": "template",
-      "referenceEvidence": [
-        "scripts/main.gd"
-      ],
+      "referenceEvidence": [],
       "regions": [],
       "sha256": "sha256:c88a4725838df85e72c7270865848f275b62c525c5679a2a8b7ecefb1af82d4b",
-      "shipped": null,
+      "shipped": true,
       "size": 115691,
       "source": {
         "starterId": "game-generic-v58"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
-      "useEvidence": [
-        "scripts/main.gd"
-      ],
-      "used": true,
+      "useEvidence": [],
+      "used": false,
       "usedBy": []
     },
     "assets/template/ui/title_glass.png": {
@@ -376,99 +4002,146 @@
       "inputs": [],
       "license": {},
       "origin": "template",
-      "referenceEvidence": [
-        "scripts/main.gd"
-      ],
+      "referenceEvidence": [],
       "regions": [],
       "sha256": "sha256:8860db07768f093d4effea10b51431f76a1552d4bc7fd4e57757f189c51f0429",
-      "shipped": null,
+      "shipped": true,
       "size": 155592,
       "source": {
         "starterId": "game-generic-v58"
       },
-      "status": "awaiting-restoration",
+      "status": "present",
       "transformations": [],
-      "useEvidence": [
-        "scripts/main.gd"
-      ],
-      "used": true,
+      "useEvidence": [],
+      "used": false,
       "usedBy": []
     }
   },
   "discoveries": {},
   "downloads": {},
+  "export": {
+    "coverage": "verified",
+    "hostMedia": [
+      {
+        "contentMatches": [],
+        "path": "index.apple-touch-icon.png",
+        "sha256": "sha256:9d05b6e52072dbfcbf5fe204d7dc87950dc0326c0c7a8f5f6478e346fccf5d2f",
+        "size": 48161,
+        "sourcePaths": []
+      },
+      {
+        "contentMatches": [],
+        "path": "index.icon.png",
+        "sha256": "sha256:f9011f1f043641d49505a2ddabc4675b31550f3f09f113e10a8454f4fb92e089",
+        "size": 297863,
+        "sourcePaths": []
+      },
+      {
+        "contentMatches": [],
+        "path": "index.png",
+        "sha256": "sha256:3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e",
+        "size": 21443,
+        "sourcePaths": []
+      },
+      {
+        "contentMatches": [],
+        "path": "share/73c4fd0f41cb41212e67deb60eb3fd6303089c58d752d61f19065afaf325587b.png",
+        "sha256": "sha256:73c4fd0f41cb41212e67deb60eb3fd6303089c58d752d61f19065afaf325587b",
+        "size": 286929,
+        "sourcePaths": [
+          "assets/share/favicon.png"
+        ]
+      },
+      {
+        "contentMatches": [],
+        "path": "share/e44fc3fb89a71f557c248a383b52adb9fe54e3258d5505133ad18490525bfc89.png",
+        "sha256": "sha256:e44fc3fb89a71f557c248a383b52adb9fe54e3258d5505133ad18490525bfc89",
+        "size": 989554,
+        "sourcePaths": [
+          "assets/share/og.png"
+        ]
+      }
+    ],
+    "pckSha256": "sha256:20d728c3acd0ec830b6152980f037352ae726dbb455fc894be16c7d61f72d084",
+    "profile": "release",
+    "sourceFingerprint": "sha256:b5f8f0e07e130a9d891826d7d1a4d44db24445fe809c7b168cbf6daae3b30bb2"
+  },
   "procedures": {},
   "summary": {
     "ancestry": {
       "ai": {
         "retained": 0,
-        "shipped": null,
+        "shipped": 0,
         "used": 0
       },
       "catalog": {
         "retained": 0,
-        "shipped": null,
+        "shipped": 0,
         "used": 0
       },
       "procedural": {
         "retained": 0,
-        "shipped": null,
+        "shipped": 0,
         "used": 0
       }
     },
     "derivatives": {
       "retained": 0,
-      "shipped": null,
+      "shipped": 0,
       "used": 0
     },
-    "exportedHostMedia": null,
+    "exportedHostMedia": {
+      "paths": 5,
+      "uniqueHashes": 5,
+      "unmatchedSourcePaths": 3
+    },
     "files": {
       "downloaded": 0,
-      "retained": 15,
-      "shipped": null,
-      "used": 15
+      "retained": 175,
+      "shipped": 175,
+      "used": 135
     },
     "origins": {
       "ai": {
         "retained": 0,
-        "shipped": null,
+        "shipped": 0,
         "used": 0
       },
       "catalog": {
         "retained": 0,
-        "shipped": null,
+        "shipped": 0,
         "used": 0
       },
       "derivative": {
         "retained": 0,
-        "shipped": null,
+        "shipped": 0,
         "used": 0
       },
       "external": {
-        "retained": 0,
-        "shipped": null,
-        "used": 0
+        "retained": 28,
+        "shipped": 28,
+        "used": 28
       },
       "procedural": {
         "retained": 0,
-        "shipped": null,
+        "shipped": 0,
         "used": 0
       },
       "template": {
         "retained": 15,
-        "shipped": null,
-        "used": 15
+        "shipped": 15,
+        "used": 3
       },
       "unknown": {
-        "retained": 0,
-        "shipped": null,
-        "used": 0
+        "retained": 132,
+        "shipped": 132,
+        "used": 104
       }
     },
     "packs": {
       "discovered": 0,
       "downloaded": 0,
-      "shipped": null,
+      "shipped": 0,
       "used": 0
     },
     "proceduralSystems": {
@@ -477,9 +4150,500 @@
     },
     "spriteRegions": {
       "retained": 0,
-      "shipped": null,
+      "shipped": 0,
       "used": 0
+    },
+    "visualCoverage": {
+      "approvedRevision": 3,
+      "blueprintId": "gbp_ba2120ba16acfb93ea794f26",
+      "committedRoles": 8,
+      "expectedDigest": "b4f8abb674dbbcd32e604f2e3c4298e4d901b738b2318f55f8101381d4a60e14",
+      "fulfilledRoles": 8,
+      "roles": [
+        {
+          "id": "jam-management-ui",
+          "reasons": [],
+          "status": "evidence_recorded"
+        },
+        {
+          "id": "feature-backlog-cards",
+          "reasons": [],
+          "status": "evidence_recorded"
+        },
+        {
+          "id": "developer-cast",
+          "reasons": [],
+          "status": "evidence_recorded"
+        },
+        {
+          "id": "bug-bash-targets",
+          "reasons": [],
+          "status": "evidence_recorded"
+        },
+        {
+          "id": "rivals-and-critics",
+          "reasons": [],
+          "status": "evidence_recorded"
+        },
+        {
+          "id": "events-and-gear",
+          "reasons": [],
+          "status": "evidence_recorded"
+        },
+        {
+          "id": "shipping-results",
+          "reasons": [],
+          "status": "evidence_recorded"
+        },
+        {
+          "id": "title-and-selection",
+          "reasons": [],
+          "status": "evidence_recorded"
+        }
+      ],
+      "search": {
+        "checkedPages": 0,
+        "outcomes": 0,
+        "overflowEvents": 0,
+        "requests": 0
+      },
+      "selectedButUnusedAssets": [],
+      "staleRenderedEvidence": [],
+      "status": "evidence_recorded",
+      "unexplainedFallbacks": [],
+      "unresolvedRoles": [],
+      "visualQuality": "requires_agent_review"
     }
   },
-  "version": 1
+  "version": 1,
+  "visualCoverage": {
+    "attempts": {},
+    "expected": {
+      "approvedRevision": 3,
+      "blueprintId": "gbp_ba2120ba16acfb93ea794f26",
+      "digest": "b4f8abb674dbbcd32e604f2e3c4298e4d901b738b2318f55f8101381d4a60e14",
+      "roles": [
+        {
+          "description": "Preserve your supplied illustrated 2D panels, buttons, meters, clock, bug jar, live chat, corkboard and established UI styling so the 48-hour turn-based state remains readable on desktop and mobile browsers.",
+          "id": "jam-management-ui",
+          "label": "Your jam management interface"
+        },
+        {
+          "description": "Reuse your supplied 2D card presentation for themes, pitches and all 24 tagged features, with clear states for required, selected, on-theme, work hours, bug risk, progress, polish and cut scope.",
+          "id": "feature-backlog-cards",
+          "label": "Your feature and backlog cards"
+        },
+        {
+          "description": "Keep your supplied illustrated 2D character art for the four developer archetypes and the morale-driven Jam Buddy, including existing locked, unlocked, selected and status treatments.",
+          "id": "developer-cast",
+          "label": "Your developers and Jam Buddy"
+        },
+        {
+          "description": "Reuse your supplied 2D bug visuals and interaction states for known and hidden bugs, the bug jar, playtesting, debugging and the click-the-bugs Bug Bash minigame without introducing replacement art.",
+          "id": "bug-bash-targets",
+          "label": "Your Bug Bash targets"
+        },
+        {
+          "description": "Preserve your supplied illustrated 2D identities for the three rival jammers and the four critics—Whiskers, Byte, Merlin and Riot—so progress tracking and final scoring remain immediately distinguishable.",
+          "id": "rivals-and-critics",
+          "label": "Your rivals and specialist critics"
+        },
+        {
+          "description": "Reuse your supplied illustrated 2D event and gear imagery for random jam events and timed unlocks, retaining the established visual language and avoiding any new or replacement presentation assets.",
+          "id": "events-and-gear",
+          "label": "Your events and gear"
+        },
+        {
+          "description": "Keep your supplied 2D results presentation for crashes, early shipping, critic scores, S–D ranks, Hall of Fame entries, unlocks and subsequent Jam Rules progression.",
+          "id": "shipping-results",
+          "label": "Your shipping and results screens"
+        },
+        {
+          "description": "Retain your supplied menu, archetype selection and Jam Rules styling while changing the displayed title to “Crunch & Ship,” preserving English-first UI, Chinese localization and the supplied fonts.",
+          "id": "title-and-selection",
+          "label": "Your title and run setup screens"
+        }
+      ]
+    },
+    "overflowEvents": 0,
+    "resolutions": {
+      "bug-bash-targets": {
+        "assetIds": [
+          "assets/art/ui/bug_critter.png",
+          "assets/art/ui/bug_jar.png",
+          "assets/art/ui/glitch_bug.png"
+        ],
+        "attemptIds": [],
+        "decision": "existing",
+        "expectedDigest": "b4f8abb674dbbcd32e604f2e3c4298e4d901b738b2318f55f8101381d4a60e14",
+        "procedureIds": [],
+        "renderedEvidence": {
+          "inputs": [
+            {
+              "path": "assets/art/ui/bug_critter.png",
+              "sha256": "sha256:2f01604e756fac12ce96625ec0dfab8f205c0b8041566296b19bf2a863b51393"
+            },
+            {
+              "path": "assets/art/ui/bug_jar.png",
+              "sha256": "sha256:be6d38b60c9db2a925be0651c58c0762c3f7e1f402c11edcdb7343d8169c2033"
+            },
+            {
+              "path": "assets/art/ui/glitch_bug.png",
+              "sha256": "sha256:e51508feea9174013252dd137713dd168657dcd1e9951927f3d0631761310519"
+            },
+            {
+              "path": "config/segments.json",
+              "sha256": "sha256:8bec0143f02e76193c8b0177fa4a4763a1d8caab3bb77e2e1fdc533616c99fa2"
+            },
+            {
+              "path": "scripts/devloop/bug_bash.gd",
+              "sha256": "sha256:80ab7e1f8fccca92d8dd931fbb8f796f94f4e04deaf88df8937cc9c661891ede"
+            },
+            {
+              "path": "scripts/main.gd",
+              "sha256": "sha256:f9ac97981ab73b2cd50f1e691cc491a5493201bb825ebab8240c332cdf9e4b78"
+            }
+          ],
+          "paths": [
+            {
+              "path": "captures/roles/bug_bash_targets.png",
+              "sha256": "sha256:f03e5fa17ab1e4c6d4971e4a9dde48cf7f2cd22b4cc87b4fb871a8be5ba5f0ff"
+            }
+          ]
+        }
+      },
+      "developer-cast": {
+        "assetIds": [
+          "assets/art/buddy/artist_happy.png",
+          "assets/art/buddy/composer_happy.png",
+          "assets/art/buddy/tester_happy.png"
+        ],
+        "attemptIds": [],
+        "decision": "existing",
+        "expectedDigest": "b4f8abb674dbbcd32e604f2e3c4298e4d901b738b2318f55f8101381d4a60e14",
+        "procedureIds": [],
+        "renderedEvidence": {
+          "inputs": [
+            {
+              "path": "assets/art/buddy/artist_happy.png",
+              "sha256": "sha256:b633611e542497c39433fb156f0696fccaad1a8a487c4fc95244f0950a8eb975"
+            },
+            {
+              "path": "assets/art/buddy/composer_happy.png",
+              "sha256": "sha256:6b5435728c72d2c6bfbf9a4946bd96af167057a564be8951c0db7a86d8562dab"
+            },
+            {
+              "path": "assets/art/buddy/tester_happy.png",
+              "sha256": "sha256:a8d0cd8be0d5bb399d7c6727f5b657f15f226d9a12c636abe825371c29101263"
+            },
+            {
+              "path": "config/segments.json",
+              "sha256": "sha256:8bec0143f02e76193c8b0177fa4a4763a1d8caab3bb77e2e1fdc533616c99fa2"
+            },
+            {
+              "path": "scripts/devloop/buddy_cam.gd",
+              "sha256": "sha256:c4e44acb0f44770a1c3fe47059423dcd39597716200b1114c36b42c76845ca6f"
+            }
+          ],
+          "paths": [
+            {
+              "path": "captures/roles/developer_cast.png",
+              "sha256": "sha256:8c8a064d3d036f83fd4f22a0c0be0cb6f391832befccf8da78fdb59c3ddee3fd"
+            }
+          ]
+        }
+      },
+      "events-and-gear": {
+        "assetIds": [
+          "assets/art/events/ev_idea.jpg",
+          "assets/art/icons/tool_luckycat.png",
+          "assets/art/icons/tool_tests.png",
+          "assets/art/icons/tool_webcam.png"
+        ],
+        "attemptIds": [],
+        "decision": "existing",
+        "expectedDigest": "b4f8abb674dbbcd32e604f2e3c4298e4d901b738b2318f55f8101381d4a60e14",
+        "procedureIds": [],
+        "renderedEvidence": {
+          "inputs": [
+            {
+              "path": "assets/art/events/ev_idea.jpg",
+              "sha256": "sha256:bedbaf931cfbf2d1d10f26d6a17e77d37191b3a5f70b4c348d4aabc1f77cc3bb"
+            },
+            {
+              "path": "assets/art/icons/tool_luckycat.png",
+              "sha256": "sha256:d674efb7d1f40e1b1a4ae00e5fa2cc43c183bf0f49468149476c29dc324f2814"
+            },
+            {
+              "path": "assets/art/icons/tool_tests.png",
+              "sha256": "sha256:2345055a467a084fec8825a6b00e5ac2477e29aaa9491cbe942145bc182bb154"
+            },
+            {
+              "path": "assets/art/icons/tool_webcam.png",
+              "sha256": "sha256:7f6235fbb46e238a3a3e324ce6240fa6a16b530a6a92efd893139460d9aa3354"
+            },
+            {
+              "path": "config/segments.json",
+              "sha256": "sha256:8bec0143f02e76193c8b0177fa4a4763a1d8caab3bb77e2e1fdc533616c99fa2"
+            },
+            {
+              "path": "scripts/devloop/dev_content.gd",
+              "sha256": "sha256:3b3299fc119174e998e479896ceb06c9a66c9ff44d900c9e878fdf4eeb1603ef"
+            }
+          ],
+          "paths": [
+            {
+              "path": "captures/roles/events_and_gear.png",
+              "sha256": "sha256:ce851958a316c85e1091aed9a35696f13f5fbb526e296212c11ac9a0c57ce76f"
+            }
+          ]
+        }
+      },
+      "feature-backlog-cards": {
+        "assetIds": [
+          "assets/art/ui/card_base.png",
+          "assets/art/ui/push_pin.png",
+          "assets/art/ui/sticky_note.png"
+        ],
+        "attemptIds": [],
+        "decision": "existing",
+        "expectedDigest": "b4f8abb674dbbcd32e604f2e3c4298e4d901b738b2318f55f8101381d4a60e14",
+        "procedureIds": [],
+        "renderedEvidence": {
+          "inputs": [
+            {
+              "path": "assets/art/ui/card_base.png",
+              "sha256": "sha256:3caeb2c322bbca79c9e9e33d9741633faab92f43e28bea0fbd8b67142d9b9511"
+            },
+            {
+              "path": "assets/art/ui/push_pin.png",
+              "sha256": "sha256:3eb6d5d3898dc58ee4b7748edd99983ddc13e1a9fa38a49bcc66233e83161548"
+            },
+            {
+              "path": "assets/art/ui/sticky_note.png",
+              "sha256": "sha256:ede8fc63e316830bcbfb77f0d82d100fa8a315ff30c1775423c9939ba9c36137"
+            },
+            {
+              "path": "config/segments.json",
+              "sha256": "sha256:8bec0143f02e76193c8b0177fa4a4763a1d8caab3bb77e2e1fdc533616c99fa2"
+            },
+            {
+              "path": "scripts/devloop/modal_host.gd",
+              "sha256": "sha256:505839565a7f486d88ac7530542db083e8d2476a0ded8d9b868ca41dcd795cfd"
+            },
+            {
+              "path": "scripts/devloop/rival_strip.gd",
+              "sha256": "sha256:86ca5b1f72db8788e3d2419f9b4ba144a3f40a0e46f65347d7c9aa3195c63469"
+            },
+            {
+              "path": "scripts/main.gd",
+              "sha256": "sha256:f9ac97981ab73b2cd50f1e691cc491a5493201bb825ebab8240c332cdf9e4b78"
+            }
+          ],
+          "paths": [
+            {
+              "path": "captures/roles/feature_backlog_cards.png",
+              "sha256": "sha256:d5244186714b3b2c6e8d21e50aa23dfe1ddc991c31d793e42e1cd15c12086f55"
+            }
+          ]
+        }
+      },
+      "jam-management-ui": {
+        "assetIds": [
+          "assets/art/character/dev_focused.png",
+          "assets/art/icons/stat_energy.png",
+          "assets/art/icons/stat_hype.png",
+          "assets/art/ui/crt_bezel.png"
+        ],
+        "attemptIds": [],
+        "decision": "existing",
+        "expectedDigest": "b4f8abb674dbbcd32e604f2e3c4298e4d901b738b2318f55f8101381d4a60e14",
+        "procedureIds": [],
+        "renderedEvidence": {
+          "inputs": [
+            {
+              "path": "assets/art/character/dev_focused.png",
+              "sha256": "sha256:7be6737045d94b18e568bc0dd11b1bbbf5bfe078b2862ac1ed121e84ec329dc3"
+            },
+            {
+              "path": "assets/art/icons/stat_energy.png",
+              "sha256": "sha256:0b23403a5dc423ca5c6afa5d75c73440cb67875f94996600e94a080f76bc2595"
+            },
+            {
+              "path": "assets/art/icons/stat_hype.png",
+              "sha256": "sha256:b91d7f551cebbe2e5ba5f78f16746c63cbde063ba4fe3171a188783d102a6290"
+            },
+            {
+              "path": "assets/art/ui/crt_bezel.png",
+              "sha256": "sha256:4c6732955c89e55ec0f3d11b2c7417e05280f6fa9f69601307b7c8f2ee16902f"
+            },
+            {
+              "path": "config/segments.json",
+              "sha256": "sha256:8bec0143f02e76193c8b0177fa4a4763a1d8caab3bb77e2e1fdc533616c99fa2"
+            },
+            {
+              "path": "scripts/devloop/modal_host.gd",
+              "sha256": "sha256:505839565a7f486d88ac7530542db083e8d2476a0ded8d9b868ca41dcd795cfd"
+            },
+            {
+              "path": "scripts/devloop/results_screen.gd",
+              "sha256": "sha256:59c1fef7b542db3f53ba94ed3cc7e139397b3f9c3602f0cfab37b8074dd869fe"
+            },
+            {
+              "path": "scripts/main.gd",
+              "sha256": "sha256:f9ac97981ab73b2cd50f1e691cc491a5493201bb825ebab8240c332cdf9e4b78"
+            }
+          ],
+          "paths": [
+            {
+              "path": "captures/roles/jam_management_ui.png",
+              "sha256": "sha256:65f58811c41ad5f082f580b7daf45dff7b186b89acfaa3128dbd51b8322e3036"
+            }
+          ]
+        }
+      },
+      "rivals-and-critics": {
+        "assetIds": [
+          "assets/art/critics/critic_cat.png",
+          "assets/art/critics/critic_punk.png",
+          "assets/art/critics/critic_robot.png",
+          "assets/art/critics/critic_wizard.png",
+          "assets/art/rivals/otto.png",
+          "assets/art/rivals/pete.png",
+          "assets/art/rivals/ronin.png"
+        ],
+        "attemptIds": [],
+        "decision": "existing",
+        "expectedDigest": "b4f8abb674dbbcd32e604f2e3c4298e4d901b738b2318f55f8101381d4a60e14",
+        "procedureIds": [],
+        "renderedEvidence": {
+          "inputs": [
+            {
+              "path": "assets/art/critics/critic_cat.png",
+              "sha256": "sha256:072eaa6124f0af7ed227af441b2b36d15fe8f36068e83021e9726649511c43f0"
+            },
+            {
+              "path": "assets/art/critics/critic_punk.png",
+              "sha256": "sha256:7c35dcb3ffeee04d0886cea8fddbc935e95fdf868949c806df45ab2d3b27d366"
+            },
+            {
+              "path": "assets/art/critics/critic_robot.png",
+              "sha256": "sha256:7bc1df11cc9215e8b1d1569f02c6a4ca04fe270b5557ac8af062db9b2ab708dd"
+            },
+            {
+              "path": "assets/art/critics/critic_wizard.png",
+              "sha256": "sha256:fab6a14ada87d05d23cd38e47539051b3772cf15b89950f70ceaf806a93e998e"
+            },
+            {
+              "path": "assets/art/rivals/otto.png",
+              "sha256": "sha256:53973f2c285ea2a9a8bee82551b6692f241a898f10adb99365ab445c04394b30"
+            },
+            {
+              "path": "assets/art/rivals/pete.png",
+              "sha256": "sha256:98cc40a3fb5f2155845ee7ce8b7efdc5751a59d688596caf76a060749e7e7f57"
+            },
+            {
+              "path": "assets/art/rivals/ronin.png",
+              "sha256": "sha256:31c4637b72f7d6aa84815c9e20f3023f19b92c7b95c56c2b91c15c2f8d222d2a"
+            },
+            {
+              "path": "config/segments.json",
+              "sha256": "sha256:8bec0143f02e76193c8b0177fa4a4763a1d8caab3bb77e2e1fdc533616c99fa2"
+            },
+            {
+              "path": "scripts/devloop/results_screen.gd",
+              "sha256": "sha256:59c1fef7b542db3f53ba94ed3cc7e139397b3f9c3602f0cfab37b8074dd869fe"
+            },
+            {
+              "path": "scripts/devloop/rival_strip.gd",
+              "sha256": "sha256:86ca5b1f72db8788e3d2419f9b4ba144a3f40a0e46f65347d7c9aa3195c63469"
+            }
+          ],
+          "paths": [
+            {
+              "path": "captures/roles/rivals_and_critics.png",
+              "sha256": "sha256:5b42aeb528eba786fc00f77e5da28a9c1cfca3dc9576c6cf14da8a46dc0071b6"
+            }
+          ]
+        }
+      },
+      "shipping-results": {
+        "assetIds": [
+          "assets/art/character/dev_celebrate.png",
+          "assets/art/ui/rocket.png",
+          "assets/art/ui/sign_jam_review.png"
+        ],
+        "attemptIds": [],
+        "decision": "existing",
+        "expectedDigest": "b4f8abb674dbbcd32e604f2e3c4298e4d901b738b2318f55f8101381d4a60e14",
+        "procedureIds": [],
+        "renderedEvidence": {
+          "inputs": [
+            {
+              "path": "assets/art/character/dev_celebrate.png",
+              "sha256": "sha256:f90fe8425f65a74eebdfd105156b41702f015b62dac54d3c28c9cc17c68ddbdf"
+            },
+            {
+              "path": "assets/art/ui/rocket.png",
+              "sha256": "sha256:8beca056f531c6d9ee0d06273e35fd0ae5fd87e7c40122cc40e390e2b568e27d"
+            },
+            {
+              "path": "assets/art/ui/sign_jam_review.png",
+              "sha256": "sha256:ad588b62187e624fbf7e58a7866c6598f735f1bb4bda9c437bca2dad69a7dca8"
+            },
+            {
+              "path": "config/segments.json",
+              "sha256": "sha256:8bec0143f02e76193c8b0177fa4a4763a1d8caab3bb77e2e1fdc533616c99fa2"
+            },
+            {
+              "path": "scripts/devloop/results_screen.gd",
+              "sha256": "sha256:59c1fef7b542db3f53ba94ed3cc7e139397b3f9c3602f0cfab37b8074dd869fe"
+            },
+            {
+              "path": "scripts/devloop/title_screen.gd",
+              "sha256": "sha256:5f9abf3a54a82d88b42c32b6cd3d0fd2f3edbe413c0ce0145c73aa2325faa2e2"
+            },
+            {
+              "path": "scripts/main.gd",
+              "sha256": "sha256:f9ac97981ab73b2cd50f1e691cc491a5493201bb825ebab8240c332cdf9e4b78"
+            }
+          ],
+          "paths": [
+            {
+              "path": "captures/roles/shipping_results.png",
+              "sha256": "sha256:018ed76e2a61cad34212375960c4d1890c17d70f33d0d85a343657a424020965"
+            }
+          ]
+        }
+      },
+      "title-and-selection": {
+        "assetIds": [
+          "assets/art/scene/title_bg.jpg"
+        ],
+        "attemptIds": [],
+        "decision": "existing",
+        "expectedDigest": "b4f8abb674dbbcd32e604f2e3c4298e4d901b738b2318f55f8101381d4a60e14",
+        "procedureIds": [],
+        "renderedEvidence": {
+          "inputs": [
+            {
+              "path": "assets/art/scene/title_bg.jpg",
+              "sha256": "sha256:53c356188542e01f1f859ec66f20724af701a63d3356df447946dc27dc38bbe2"
+            },
+            {
+              "path": "scripts/devloop/title_screen.gd",
+              "sha256": "sha256:5f9abf3a54a82d88b42c32b6cd3d0fd2f3edbe413c0ce0145c73aa2325faa2e2"
+            }
+          ],
+          "paths": [
+            {
+              "path": "captures/roles/title_and_selection.png",
+              "sha256": "sha256:83472cb6a6d9fcb1a7fa174cda49b2e3d070dcec6aeeab0b1906e80a45431db8"
+            }
+          ]
+        }
+      }
+    },
+    "version": 1
+  }
 }

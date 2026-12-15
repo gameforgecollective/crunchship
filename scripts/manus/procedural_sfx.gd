@@ -1,6 +1,6 @@
 extends RefCounted
-## Synthesize a short cue once, cache it, and play through the game's existing
-## SFX manager. PCM WAV supports Web sample playback without a live generator.
+
+
 
 static func tone(frequency_hz: float = 440.0, duration_seconds: float = 0.12, gain: float = 0.2, end_frequency_hz: float = -1.0, sample_rate: int = 22050) -> AudioStreamWAV:
 	var rate: int = clampi(sample_rate, 8000, 48000)
@@ -9,7 +9,7 @@ static func tone(frequency_hz: float = 440.0, duration_seconds: float = 0.12, ga
 	var start_hz: float = clampf(frequency_hz if is_finite(frequency_hz) else 440.0, 20.0, float(rate) * 0.45)
 	var end_hz: float = clampf(end_frequency_hz, 20.0, float(rate) * 0.45) if is_finite(end_frequency_hz) and end_frequency_hz > 0.0 else start_hz
 	var frames: int = maxi(2, roundi(duration * rate))
-	var bytes := PackedByteArray()
+	var bytes:= PackedByteArray()
 	bytes.resize(frames * 2)
 	var phase: float = 0.0
 	var attack_frames: float = minf(rate * 0.005, frames * 0.25)
@@ -20,7 +20,7 @@ static func tone(frequency_hz: float = 440.0, duration_seconds: float = 0.12, ga
 		var sample: int = roundi(sin(phase) * amplitude * envelope * 32767.0)
 		bytes.encode_s16(index * 2, sample)
 		phase += TAU * lerpf(start_hz, end_hz, progress) / float(rate)
-	var stream := AudioStreamWAV.new()
+	var stream:= AudioStreamWAV.new()
 	stream.format = AudioStreamWAV.FORMAT_16_BITS
 	stream.mix_rate = rate
 	stream.stereo = false

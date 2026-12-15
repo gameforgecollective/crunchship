@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 2,
+  "title": "Crunch & Ship",
+  "description": "Run a 48-hour game jam: pitch a feature, code through the night, squash bugs, hype your build and ship a tiny game before the clock runs out.",
+  "defaultCaptions": {
+    "x": "I just shipped CRUNCH & SHIP, a tiny game about making a game in 48 hours. Pitch a feature, survive the bug bash, and pray the critics are kind.",
+    "facebook": "Crunch & Ship is a 48-hour game jam in a browser: pick a pitch, code through the night, bash bugs and ship before time runs out.",
+    "reddit": "I made Crunch & Ship, a game about surviving a 48-hour game jam. Pitch features, fight scope creep, squash bugs and ship something tiny.",
+    "discord": "Come ship a game in 48 hours with Crunch & Ship. Pitch a feature, code until the energy bar dies, then find out what the critics think."
+  },
+  "assets": {
+    "og": "assets/share/og.png",
+    "favicon": "assets/share/favicon.png"
+  }
+}

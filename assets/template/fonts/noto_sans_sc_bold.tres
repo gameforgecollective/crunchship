@@ -1,8 +1,10 @@
-[gd_resource type="FontVariation" load_steps=2 format=3]
+[gd_resource type="FontVariation" format=3]
 
-[ext_resource type="FontFile" path="res://assets/template/fonts/NotoSansSC-VF.subset.woff2" id="1_base"]
+[ext_resource type="FontFile" uid="uid://cb76ydw55ul12" path="res://assets/fonts/NotoSansSC-VF.boot.woff2" id="1"]
 
 [resource]
-resource_name = "Noto Sans SC wght 700 (Chinese body/runtime face)"
-base_font = ExtResource("1_base")
-variation_opentype = {2003265652: 700}
+resource_name = "Noto Sans SC wght 700 (Chinese boot subset; full face streams on demand)"
+base_font = ExtResource("1")
+variation_opentype = {
+2003265652: 700
+}

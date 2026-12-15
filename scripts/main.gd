@@ -1,1684 +1,2506 @@
 extends Control
+
+
+
+
 const OpenSourceLicenses = preload("res://scripts/manus/open_source_licenses.gd")
 
-const MazeWorldType := preload("res://scripts/game/maze_world.gd")
-const TutorialType := preload("res://scripts/ui/tutorial_callout.gd")
-const RunScoreServiceType := preload("res://scripts/score/run_score_service.gd")
-const BACKDROP := preload("res://assets/template/environment/backdrop.png")
-const FOREGROUND := preload("res://assets/template/environment/foreground.png")
-const RUNNER_ART := preload("res://assets/template/characters/runner.png")
-const TITLE_FRAME := preload("res://assets/template/ui/title_glass.png")
-const PAUSE_FRAME := preload("res://assets/template/ui/pause_glass.png")
-const FILTER_SHADER := preload("res://shaders/arcade_filter.gdshader")
-const LOGO_SHADER := preload("res://shaders/logo_chrome.gdshader")
-const ENERGY_ICON := preload("res://assets/template/powerups/energy.png")
-const MenuListType := preload("res://scripts/ui/menu_list.gd")
-const TitleArtType := preload("res://scripts/ui/title_art.gd")
-const ArenaFrameType := preload("res://scripts/ui/arena_frame.gd")
-const TITLE_DESIGN_SIZE := Vector2(600.0, 540.0)
-const TITLE_PORTRAIT_SIZE := Vector2(600.0, 1060.0)
+
+const BACKDROP_PATH:= "res://assets/art/scene/workstation_bg.jpg"
+const CORKBOARD_PATH:= "res://assets/art/scene/corkboard.jpg"
+const JAM_ART_SEGMENT:= "jam_art"
+const UI_DIR:= "res://assets/art/ui/"
+const ICON_DIR:= "res://assets/art/icons/"
+const ACTION_COLORS:= {
+	"code": Color("ff8a3d"), "debug": Color("3fa9ff"), "playtest": Color("37d67a"), "polish": Color("b06bff"), 
+	"coffee": Color("ffc53d"), "nap": Color("4d7cff"), "sleep": Color("6a5cff"), "post": Color("22c7c7"), 
+}
+const KEY_W:= 76.0
+const KEY_STEP:= 79.5
+const BASH_SECONDS:= 5.0
+
+const CHAT_POOLS:= {
+	"ambient": 12, "code": 4, "bug": 5, "bash": 4, "bash_win": 3, "feature": 4, "post": 4, "roast": 4, 
+	"sleep": 3, "coffee": 3, "buddy": 3, "buddy_quit": 2, "rival": 3, "crunch": 3, "polish": 2, 
+}
+const NOTE_COLORS:= {
+	"Action": Color("ffb09a"), "Explore": Color("9ee8df"), "Art": Color("f7a8d8"), 
+	"Tech": Color("a9c8ff"), "Cozy": Color("ffe28a"), "Chaos": Color("c9b3ff"), 
+}
+const GLYPHS:= ["</>", "{ }", "fn()", "++", "=>", "if", "[ ]", ";;", "0x1", "&&"]
+
+const COACH_STEPS:= [
+	{"target": "backlog"}, {"target": "actions"}, {"target": "screen"}, 
+	{"target": "topbar"}, {"target": "ship"}, 
+]
+
+var _sim: JamSim
+var _screen:= "title"
+var _run_recorded:= false
+var _coach_step:= -1
+var _selected_archetype:= "generalist"
+var _reduced:= false
+var _t:= 0.0
+var _display_hours:= 0.0
+var _display_energy:= 100.0
+var _last_hover_ms:= 0
+var _crunch_on:= false
+var _note_signature:= ""
+var _gear_signature:= ""
+var _last_log_count:= 0
 
 var _backdrop: TextureRect
-var _foreground: TextureRect
-var _filter: ColorRect
-var _filter_material: ShaderMaterial
-var _world_root: Node2D
-var _world: MazeWorld
-var _feedback_flash: ColorRect
-
-var _title_screen: Control
-var _licenses_button: Button
-var _title_panel: PanelContainer
-var _title_frame: TextureRect
-var _title_label: Label
-var _subtitle_label: Label
-var _tagline_label: Label
-var _play_button: Button
-var _leaderboard_button: Button
-var _language_button: Button
-var _tutorial_button: Button
-var _title_status: Label
-
-var _hud: Control
-var _hud_panel: PanelContainer
-var _hud_column: VBoxContainer
-var _hud_row: HBoxContainer
-var _score_label: Label
-var _score_caption: Label
-var _stage_caption: Label
-var _lives_caption: Label
-var _stage_label: Label
-var _lives_label: Label
-var _power_label: Label
-var _pause_button: Button
-var _stage_banner: Label
-
-var _pause_screen: Control
-var _pause_panel: PanelContainer
-var _pause_frame: TextureRect
-var _pause_title: Label
-var _resume_button: Button
-var _restart_button: Button
-var _pause_title_button: Button
-var _confirm_screen: Control
-var _confirm_panel: PanelContainer
-var _confirm_title: Label
-var _confirm_message: Label
-var _confirm_accept_button: Button
-var _confirm_cancel_button: Button
-var _pending_destructive_action := ""
-
-var _result_screen: Control
-var _result_panel: PanelContainer
-var _result_title: Label
-var _result_score: Label
-var _result_score_caption: Label
-var _result_time: Label
-var _result_name_label: Label
-var _name_input: LineEdit
-var _submit_button: Button
-var _result_status: Label
-var _play_again_button: Button
-var _result_title_button: Button
-
-var _leaderboard_screen: Control
-var _leaderboard_panel: PanelContainer
-var _leaderboard_title: Label
-var _leaderboard_rows: VBoxContainer
-var _leaderboard_back_button: Button
-
-var _tutorial: TutorialCallout
-var _touch_controls: Control
-var _skip_tutorial_button: Button
-var _screen := "title"
-var _stage_index := 0
-var _run_score := 0
-var _run_lives := 3
-var _run_elapsed := 0.0
-var _run_completed := false
-var _score_saved := false
-var _stage_start_score := 0
-var _stage_start_lives := 3
-var _tutorial_state := -1
-var _force_tutorial := false
-var _input_method := "keyboard"
-var _swipe_touch_id := -1
-var _swipe_origin := Vector2.ZERO
-var _swipe_pos := Vector2.ZERO
-var _laying_out := false
-var _tutorial_run := false
-var _score_service: RunScoreService
-var _run_result: Dictionary = {}
-# Round-3 presentation layer (menus, key art, HUD widgets, transitions).
-var _title_art: Control
-var _title_menu: VBoxContainer
-var _title_eyebrow_row: HBoxContainer
-var _title_footer: HBoxContainer
-var _title_hints: HBoxContainer
-var _pause_menu: VBoxContainer
-var _arena_frame: Control
-var _transition: ColorRect
-var _hud_chips: Array[PanelContainer] = []
-var _stage_pips: Control
-var _result_pips: Control
-var _result_reveal := 1.0
-var _shown_score := -1
-var _shown_lives := -1
+var _tod_tint: ColorRect
+var _backdrop_dim: ColorRect
+var _title_screen: TitleScreen
+var _jam_screen: Control
+var _results: ResultsScreen
+var _modal: ModalHost
+var _fx_layer: Control
+var _gate: LoadingGate
+var _stream_chip: Label
+var _stream_chip_hide_at:= -1.0
+var _cast_hint_for:= ""
+var _coach: Control
+var _vignette: TextureRect
+var _lights: Array = []
 
 
-func _ready() -> void:
+var _topbar: Control
+var _clock_root: Control
+var _clock_hands: HudWidgets.ClockHands
+var _day_label: Label
+var _clock_label: Label
+var _hours_label: Label
+var _time_bar: ProgressBar
+var _battery: HudWidgets.Battery
+var _energy_label: Label
+var _hype_root: Control
+var _hype_label: Label
+var _hype_flame: CPUParticles2D
+var _jar_root: Control
+var _jar_bugs: Control
+var _bugs_label: Label
+var _smell_label: Label
+var _stink: CPUParticles2D
+var _theme_root: Control
+var _theme_sticker: TextureRect
+var _theme_label: Label
+var _theme_tags: HBoxContainer
+
+var _cam_panel: PanelContainer
+var _portrait: TextureRect
+var _live_dot: Panel
+var _mood_label: Label
+var _mood_sub: Label
+var _status_row: HBoxContainer
+var _gear_row: HBoxContainer
+var _score_card: PanelContainer
+var _estimate_label: Label
+var _estimate_rank: Label
+var _combo_panel: PanelContainer
+var _chat: LiveChat
+var _buddy_cam: BuddyCam
+var _synergy_row: HBoxContainer
+var _rival_strip: RivalStrip
+var _bash: BugBash
+var _chat_next:= 0.0
+var _chat_last_handle:= -1
+
+var _crt: TextureRect
+var _crt_glow: TextureRect
+var _screen_area: Control
+var _preview: BuildPreview
+var _empty_label: Label
+var _bug_layer: Control
+var _build_label: Label
+var _toast: TextureRect
+var _toast_label: Label
+var _streak_badge: PanelContainer
+var _streak_label: Label
+var _actions_row: Control
+var _action_buttons: Dictionary = {}
+var _hint_label: Label
+var _log_box: VBoxContainer
+
+var _board: Control
+var _backlog_count: Label
+var _backlog_list: GridContainer
+var _ship_button: Button
+var _ship_cap: TextureRect
+var _ship_note: Label
+
+
+func _ready() -> void :
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	if OS.has_feature("mobile") or (OS.has_feature("web") and bool(JavaScriptBridge.eval("Boolean(window.__manusSafeInsets && window.__manusSafeInsets.touch)", true))):
-		_input_method = "touch"
-	_ensure_gamepad_bindings()
-	_build_layers()
-	_build_title_screen()
-	_build_hud()
-	_build_pause_screen()
-	_build_confirmation_screen()
-	_build_result_screen()
-	_build_leaderboard_screen()
-	_tutorial = TutorialType.new()
-	add_child(_tutorial)
-	_tutorial.continued.connect(_on_tutorial_continued)
-	_build_touch_controls()
-	_build_skip_tutorial_button()
-	_pause_screen.visibility_changed.connect(_sync_world_actor_visibility)
-	_confirm_screen.visibility_changed.connect(_sync_world_actor_visibility)
-	_result_screen.visibility_changed.connect(_sync_world_actor_visibility)
-	_leaderboard_screen.visibility_changed.connect(_sync_world_actor_visibility)
-	_stage_banner.visibility_changed.connect(_sync_world_actor_visibility)
-	_tutorial.visibility_changed.connect(_sync_world_actor_visibility)
-	I18n.locale_changed.connect(_on_locale_changed)
-	TuningStore.value_changed.connect(_on_tuning_value_changed)
-	resized.connect(_layout_world)
-	_apply_responsive_layout()
-	_apply_filter_settings()
-	_refresh_texts()
-	call_deferred("_apply_responsive_layout")
-	_show_title()
-	AudioDirector.register_button(_confirm_cancel_button, true)
-	for node: Node in find_children("*", "Button", true, false):
-		AudioDirector.register_button(node as Button)
-
-
-func _notification(what: int) -> void:
-	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
-		_clear_swipe()
-
-
-func _process(delta: float) -> void:
-	if _screen == "game" and _world != null and not _pause_screen.visible and not _tutorial.visible:
-		_run_elapsed += delta
-	elif _swipe_touch_id != -1:
-		_clear_swipe()
-
-
-func _input(event: InputEvent) -> void:
-	# Observe touch before GUI consumption so tapping Start switches input hints to touch.
-	if event is InputEventScreenTouch:
-		if event.pressed and not event.canceled:
-			_set_input_method("touch")
-		elif event.index == _swipe_touch_id:
-			_clear_swipe()
-
-
-func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventScreenTouch or event is InputEventScreenDrag:
-		_set_input_method("touch")
-		if _screen == "game" and _world != null and not _pause_screen.visible and not _tutorial.visible:
-			if event is InputEventScreenTouch:
-				if event.pressed and not event.canceled and _swipe_touch_id == -1:
-					if _hud_panel != null and _hud_panel.visible and _hud_panel.get_global_rect().has_point(event.position):
-						return
-					_swipe_touch_id = event.index
-					_swipe_origin = event.position
-					_swipe_pos = event.position
-					if _touch_controls != null:
-						_touch_controls.visible = true
-						_touch_controls.queue_redraw()
-					get_viewport().set_input_as_handled()
-				elif (not event.pressed or event.canceled) and event.index == _swipe_touch_id:
-					_clear_swipe()
-					get_viewport().set_input_as_handled()
-			elif event is InputEventScreenDrag and event.index == _swipe_touch_id:
-				_swipe_pos = event.position
-				var drag: Vector2 = event.position - _swipe_origin
-				var deadzone := 20.0 if size.y > size.x * 1.15 else 14.0
-				if drag.length() >= deadzone:
-					var direction := Vector2i(int(signf(drag.x)), 0) if absf(drag.x) > absf(drag.y) else Vector2i(0, int(signf(drag.y)))
-					_on_touch_direction(direction)
-				if _touch_controls != null:
-					_touch_controls.queue_redraw()
-				get_viewport().set_input_as_handled()
-	elif event is InputEventJoypadButton or event is InputEventJoypadMotion:
-		_set_input_method("gamepad")
-	elif event is InputEventKey:
-		_set_input_method("keyboard")
-	if event.is_action_pressed("pause"):
-		if _confirm_screen.visible:
-			_cancel_destructive_action()
-		elif _tutorial.visible:
-			get_viewport().set_input_as_handled()
-			return
-		elif _screen == "game":
-			_toggle_pause()
-		elif _screen == "leaderboard":
-			_show_title()
-		get_viewport().set_input_as_handled()
-
-
-func _clear_swipe() -> void:
-	_swipe_touch_id = -1
-	_swipe_origin = Vector2.ZERO
-	_swipe_pos = Vector2.ZERO
-	if _touch_controls != null:
-		_touch_controls.visible = false
-		_touch_controls.queue_redraw()
-
-
-func _build_layers() -> void:
 	_backdrop = TextureRect.new()
-	_backdrop.texture = BACKDROP
 	_backdrop.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_backdrop.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	_backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	ScreenFactory.full_rect(_backdrop)
+	DL.full_rect(_backdrop)
 	add_child(_backdrop)
-	var wash := ColorRect.new()
-	wash.color = Color(0.03, 0.04, 0.06, 0.15)
-	wash.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	ScreenFactory.full_rect(wash)
-	add_child(wash)
-	_arena_frame = ArenaFrameType.new()
-	ScreenFactory.full_rect(_arena_frame)
-	_arena_frame.visible = false
-	add_child(_arena_frame)
-	_world_root = Node2D.new()
-	_world_root.name = "WorldRoot"
-	add_child(_world_root)
-	_foreground = TextureRect.new()
-	_foreground.texture = FOREGROUND
-	_foreground.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_foreground.stretch_mode = TextureRect.STRETCH_SCALE
-	_foreground.modulate = Color(1.0, 1.0, 1.0, 0.18)
-	_foreground.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	ScreenFactory.full_rect(_foreground)
-	add_child(_foreground)
-	_filter = ColorRect.new()
-	_filter.color = Color.WHITE
-	_filter.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_filter_material = ShaderMaterial.new()
-	_filter_material.shader = FILTER_SHADER
-	_filter.material = _filter_material
-	ScreenFactory.full_rect(_filter)
-	add_child(_filter)
-	_feedback_flash = ColorRect.new()
-	_feedback_flash.color = Color(0.5, 0.7, 1.0, 0.0)
-	_feedback_flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_feedback_flash.z_index = 20
-	ScreenFactory.full_rect(_feedback_flash)
-	add_child(_feedback_flash)
-	_transition = ColorRect.new()
-	_transition.color = Color(0.01, 0.015, 0.025, 0.0)
-	_transition.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_transition.z_index = 90
-	ScreenFactory.full_rect(_transition)
-	add_child(_transition)
-
-
-func _build_title_screen() -> void:
-	_title_screen = Control.new()
-	ScreenFactory.full_rect(_title_screen)
+	_tod_tint = ColorRect.new()
+	_tod_tint.color = Color(0.1, 0.1, 0.35, 0.0)
+	_tod_tint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	DL.full_rect(_tod_tint)
+	add_child(_tod_tint)
+	_backdrop_dim = ColorRect.new()
+	_backdrop_dim.color = Color(0.04, 0.05, 0.1, 0.0)
+	_backdrop_dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	DL.full_rect(_backdrop_dim)
+	add_child(_backdrop_dim)
+	_title_screen = TitleScreen.new()
 	add_child(_title_screen)
-	# Key art owns the screen; the menu is anchored to the left like a console title.
-	_title_art = TitleArtType.new()
-	ScreenFactory.full_rect(_title_art)
-	_title_screen.add_child(_title_art)
-	var panel := PanelContainer.new()
-	_title_panel = panel
-	panel.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
-	panel.custom_minimum_size = TITLE_DESIGN_SIZE
-	panel.size = TITLE_DESIGN_SIZE
-	panel.z_index = 1
-	_title_screen.add_child(panel)
-	var content := VBoxContainer.new()
-	content.alignment = BoxContainer.ALIGNMENT_CENTER
-	content.add_theme_constant_override("separation", 0)
-	panel.add_child(content)
-	# Logo lockup: tracked eyebrow with an accent bar, chrome display title, tagline.
-	_title_eyebrow_row = HBoxContainer.new()
-	_title_eyebrow_row.add_theme_constant_override("separation", 12)
-	_title_eyebrow_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	content.add_child(_title_eyebrow_row)
-	var bar := ColorRect.new()
-	bar.color = ScreenFactory.CYAN
-	bar.custom_minimum_size = Vector2(28.0, 3.0)
-	bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_title_eyebrow_row.add_child(bar)
-	_subtitle_label = ScreenFactory.display_label("", 14, ScreenFactory.CYAN, "eyebrow")
-	_title_eyebrow_row.add_child(_subtitle_label)
-	content.add_child(ScreenFactory.spacer(14.0))
-	_title_label = ScreenFactory.display_label("", 64, ScreenFactory.TEXT, "title")
-	_title_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_title_label.custom_minimum_size = Vector2(TITLE_DESIGN_SIZE.x, 0.0)
-	_title_label.add_theme_constant_override("line_spacing", -10)
-	_title_label.add_theme_color_override("font_shadow_color", Color(0.0, 0.02, 0.06, 0.75))
-	_title_label.add_theme_constant_override("shadow_offset_x", 0)
-	_title_label.add_theme_constant_override("shadow_offset_y", 5)
-	_title_label.add_theme_color_override("font_outline_color", Color("0d1a2e"))
-	_title_label.add_theme_constant_override("outline_size", 6)
-	var logo_material := ShaderMaterial.new()
-	logo_material.shader = LOGO_SHADER
-	logo_material.set_shader_parameter("motion", 0.0 if ScreenFactory.reduced_motion() else 1.0)
-	_title_label.material = logo_material
-	_title_label.resized.connect(_sync_logo_shader)
-	content.add_child(_title_label)
-	content.add_child(ScreenFactory.spacer(12.0))
-	_tagline_label = ScreenFactory.label("", 18, ScreenFactory.MUTED)
-	_tagline_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	content.add_child(_tagline_label)
-	content.add_child(ScreenFactory.spacer(36.0))
-	# Menu list with a sliding selection cursor instead of a column of boxed buttons.
-	_title_menu = MenuListType.new()
-	_title_menu.item_font_size = 24
-	_title_menu.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	content.add_child(_title_menu)
-	_play_button = ScreenFactory.button("", 340.0)
-	_play_button.pressed.connect(_start_new_run)
-	_title_menu.add_child(_play_button)
-	_leaderboard_button = ScreenFactory.button("", 340.0)
-	_leaderboard_button.pressed.connect(_show_leaderboard)
-	_title_menu.add_child(_leaderboard_button)
-	_tutorial_button = ScreenFactory.button("", 340.0)
-	_tutorial_button.pressed.connect(_arm_tutorial)
-	_title_menu.add_child(_tutorial_button)
-	content.add_child(ScreenFactory.spacer(8.0))
-	_title_status = ScreenFactory.label("", 13, ScreenFactory.CYAN)
-	_title_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_title_status.custom_minimum_size = Vector2(452.0, 22.0)
-	content.add_child(_title_status)
-	# Quiet utilities live in the bottom-left corner; key prompts sit bottom-centre.
-	_title_footer = HBoxContainer.new()
-	_title_footer.add_theme_constant_override("separation", 6)
-	_title_footer.z_index = 2
-	_title_screen.add_child(_title_footer)
-	_language_button = ScreenFactory.quiet_button("", 13)
-	var language_chip := ScreenFactory.glass_chip(Color.TRANSPARENT, Vector2(12.0, 5.0))
-	_language_button.add_theme_stylebox_override("normal", language_chip)
-	var language_hover := language_chip.duplicate() as StyleBoxFlat
-	language_hover.border_color = Color(ScreenFactory.CYAN, 0.6)
-	_language_button.add_theme_stylebox_override("hover", language_hover)
-	_language_button.add_theme_color_override("font_color", ScreenFactory.MUTED)
-	_language_button.add_theme_font_override("font", load(ScreenFactory.FONT_MEDIUM) as Font)
-	_language_button.pressed.connect(I18n.toggle_locale)
-	_title_footer.add_child(_language_button)
-	_licenses_button = ScreenFactory.quiet_button("", 12)
-	_licenses_button.name = "OpenSourceLicensesButton"
-	_licenses_button.pressed.connect(OpenSourceLicenses.open.bind(self))
-	_title_footer.add_child(_licenses_button)
-	_title_hints = HBoxContainer.new()
-	_title_hints.add_theme_constant_override("separation", 22)
-	_title_hints.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_title_screen.add_child(_title_hints)
-	for hint: Array in [["↑ ↓", "hint.navigate"], ["Enter", "hint.select"]]:
-		var chip := ScreenFactory.key_hint(hint[0], "")
-		chip.set_meta("locale_key", hint[1])
-		_title_hints.add_child(chip)
-	var title_frame := TextureRect.new()
-	_title_frame = title_frame
-	title_frame.texture = TITLE_FRAME
-	title_frame.visible = false
-	title_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_title_screen.add_child(title_frame)
-	_title_screen.visibility_changed.connect(func() -> void:
-		if _title_screen.visible:
-			_play_title_intro()
-			_play_transition()
-	)
-	call_deferred("_play_title_intro")
+	_title_screen.start_requested.connect(_on_start_requested)
+	_title_screen.how_to_requested.connect(_on_how_to_requested)
+	_title_screen.hall_requested.connect(_on_hall_requested)
+	_title_screen.licenses_requested.connect( func() -> void : OpenSourceLicenses.open(self))
+	_title_screen.language_requested.connect(_on_language_requested)
+	_results = ResultsScreen.new()
+	add_child(_results)
+	_results.again_requested.connect(_start_new_run)
+	_results.title_requested.connect(_show_title)
+	_vignette = TextureRect.new()
+	var vignette_tex:= GradientTexture2D.new()
+	vignette_tex.fill = GradientTexture2D.FILL_RADIAL
+	vignette_tex.fill_from = Vector2(0.5, 0.5)
+	vignette_tex.fill_to = Vector2(1.05, 1.05)
+	var ramp:= Gradient.new()
+	ramp.set_color(0, Color(1, 0.1, 0.15, 0.0))
+	ramp.add_point(0.55, Color(1, 0.1, 0.15, 0.0))
+	ramp.set_color(ramp.get_point_count() - 1, Color(1, 0.12, 0.18, 0.55))
+	vignette_tex.gradient = ramp
+	vignette_tex.width = 256
+	vignette_tex.height = 256
+	_vignette.texture = vignette_tex
+	_vignette.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_vignette.stretch_mode = TextureRect.STRETCH_SCALE
+	_vignette.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	DL.full_rect(_vignette)
+	_vignette.visible = false
+	add_child(_vignette)
+	_fx_layer = Control.new()
+	_fx_layer.name = "FxLayer"
+	DL.full_rect(_fx_layer)
+	_fx_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_fx_layer)
+	_build_coach()
+	_modal = ModalHost.new()
+	add_child(_modal)
+	_modal.picked.connect(_on_modal_picked)
+	_modal.fx_layer = _fx_layer
+	_gate = LoadingGate.new()
+	add_child(_gate)
+	_build_stream_chip()
 
 
-func _chrome_material(line_height: float) -> ShaderMaterial:
-	var chrome := ShaderMaterial.new()
-	chrome.shader = LOGO_SHADER
-	chrome.set_shader_parameter("line_height", line_height)
-	chrome.set_shader_parameter("sweep_width", 500.0)
-	chrome.set_shader_parameter("motion", 0.0 if ScreenFactory.reduced_motion() else 1.0)
-	return chrome
+	ContentStream.heat_probe = _content_heat
+	get_tree().create_timer(0.5).timeout.connect(ContentStream.start)
+	TuningStore.value_changed.connect(_on_tuning_changed)
+	_apply_tuning()
+	_show_title()
 
 
-func _sync_logo_shader() -> void:
-	var logo_material := _title_label.material as ShaderMaterial
-	if logo_material == null:
+func _process(delta: float) -> void :
+	_t += delta
+	_update_stream_ui()
+	if _screen != "jam" or _sim == null or not _jam_screen.visible:
 		return
-	var pitch := float(_title_label.get_line_height()) + float(_title_label.get_theme_constant("line_spacing"))
-	logo_material.set_shader_parameter("line_height", maxf(pitch, 1.0))
-	logo_material.set_shader_parameter("sweep_width", _title_label.size.x)
+	_display_hours = lerpf(_display_hours, _sim.hours, clampf(delta * 5.0, 0.0, 1.0))
+	_display_energy = lerpf(_display_energy, maxf(0.0, _sim.energy), clampf(delta * 6.0, 0.0, 1.0))
+	_clock_hands.hour_value = fmod(float(JamSim.START_HOUR_OF_DAY) + _display_hours, 24.0)
+	_clock_hands.queue_redraw()
+	_battery.level = _display_energy / maxf(1.0, _sim.max_energy)
+	_battery.blink = _sim.energy < 25.0
+	_battery.queue_redraw()
+	_live_dot.modulate.a = 0.35 + 0.65 * absf(sin(_t * 2.6))
+	_theme_sticker.modulate = Color.from_hsv(fmod(_t * 0.05, 1.0), 0.12, 1.0)
+	for index: int in _lights.size():
+		var bulb: Sprite2D = _lights[index]
+		bulb.modulate.a = 0.55 + 0.45 * sin(_t * (1.3 + (index % 5) * 0.37) + index)
+	if _crunch_on and not _reduced:
+		_vignette.modulate.a = 0.55 + 0.35 * sin(_t * 4.0)
+		_clock_root.rotation = sin(_t * 30.0) * 0.05 if fmod(_t, 2.0) < 0.35 else 0.0
+	if not _reduced:
+		for bug: Node in _jar_bugs.get_children():
+			var critter:= bug as Control
+			if critter != null and critter.has_meta("home"):
+				var seed_value:= float(critter.get_meta("seed", 0.0))
+				critter.position = (critter.get_meta("home") as Vector2) + Vector2(sin(_t * 3.0 + seed_value) * 2.5, cos(_t * 2.4 + seed_value) * 2.0)
+	_crt_glow.modulate.a = 0.45 + 0.1 * sin(_t * 1.7)
+	_tick_chat()
+	_bash.frozen = _modal.is_open() or _coach.visible
+	if _sim.complete_count() >= 3 and not _reduced and not _ship_button.is_hovered():
+		var pulse:= 1.0 + 0.025 * sin(_t * 4.0)
+		_ship_cap.scale = Vector2(pulse, pulse)
 
 
-## Staggered title entrance: art rises in, eyebrow/logo settle, menu items slide in.
-func _play_title_intro() -> void:
-	_title_art.play_intro()
-	var parts: Array[Control] = [_title_eyebrow_row, _title_label, _tagline_label, _title_status, _title_footer, _title_hints]
-	if ScreenFactory.reduced_motion():
-		for part: Control in parts:
-			part.modulate.a = 1.0
-		_title_label.scale = Vector2.ONE
-		_title_menu.play_intro()
+
+
+
+
+
+func _on_language_requested() -> void :
+	I18n.toggle_locale()
+	SaveStore.set_last_archetype(_title_screen.selected)
+	get_tree().call_deferred("reload_current_scene")
+
+
+
+
+
+
+func _await_cjk_font() -> bool:
+	if not ContentStream.needs_cjk_font():
+		return true
+	_gate.reduced_motion = _reduced
+	_gate.open(ContentStream.CJK_SEGMENT, I18n.t("loading.cjk_title"), I18n.t("loading.use_english"))
+	var ok: bool = await _gate.finished
+	if ok:
+		return _screen == "title"
+	I18n.set_locale("en")
+	SaveStore.set_last_archetype(_title_screen.selected)
+	get_tree().call_deferred("reload_current_scene")
+	return false
+
+
+func _on_how_to_requested() -> void :
+	if _gate.visible or not await _await_cjk_font():
 		return
-	for part: Control in parts:
-		part.modulate.a = 0.0
-	var tween := create_tween().set_parallel(true)
-	tween.tween_property(_title_eyebrow_row, "modulate:a", 1.0, 0.3).set_delay(0.08)
-	_title_label.pivot_offset = Vector2(0.0 if _title_label.horizontal_alignment == HORIZONTAL_ALIGNMENT_LEFT else _title_label.size.x * 0.5, _title_label.size.y * 0.5)
-	_title_label.scale = Vector2(1.14, 1.14)
-	tween.tween_property(_title_label, "modulate:a", 1.0, 0.35).set_delay(0.14)
-	tween.tween_property(_title_label, "scale", Vector2.ONE, 0.7).set_delay(0.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	tween.tween_property(_tagline_label, "modulate:a", 1.0, 0.4).set_delay(0.36)
-	tween.tween_property(_title_status, "modulate:a", 1.0, 0.3).set_delay(0.7)
-	tween.tween_property(_title_footer, "modulate:a", 1.0, 0.45).set_delay(0.85)
-	tween.tween_property(_title_hints, "modulate:a", 1.0, 0.45).set_delay(0.9)
-	_title_menu.play_intro(0.42)
+	_modal.show_how_to_play()
 
 
-## Short fade-from-black between title and gameplay.
-func _play_transition() -> void:
-	if _transition == null or ScreenFactory.reduced_motion():
+func _on_hall_requested() -> void :
+	if _gate.visible or not await _await_cjk_font():
 		return
-	_transition.color.a = 1.0
-	create_tween().tween_property(_transition, "color:a", 0.0, 0.38).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_modal.show_hall_of_fame(SaveStore.get_history())
 
 
-func _layout_title(portrait: bool, menu_scale: float) -> void:
-	var alignment := HORIZONTAL_ALIGNMENT_CENTER if portrait else HORIZONTAL_ALIGNMENT_LEFT
-	for label: Label in [_title_label, _tagline_label, _title_status]:
-		label.horizontal_alignment = alignment
-	_title_eyebrow_row.alignment = BoxContainer.ALIGNMENT_CENTER if portrait else BoxContainer.ALIGNMENT_BEGIN
-	_title_menu.size_flags_horizontal = Control.SIZE_SHRINK_CENTER if portrait else Control.SIZE_SHRINK_BEGIN
-	_title_hints.visible = not portrait
-	var content := _title_panel.get_child(0) as VBoxContainer
-	var frame := _title_panel.get_theme_stylebox("panel") as StyleBoxEmpty
-	if portrait:
-		# Portrait: a tall centred panel with the lockup + menu at the bottom and the key art above it.
-		content.alignment = BoxContainer.ALIGNMENT_END
-		frame.content_margin_bottom = 80.0
-		_fit_centered(_title_panel, TITLE_PORTRAIT_SIZE, 2.0)
-		var panel_scale := _title_panel.scale.y
-		var top := _title_panel.position.y + _title_panel.size.y * (1.0 - panel_scale) * 0.5
-		var bottom := top + _title_panel.size.y * panel_scale
-		var content_top := bottom - (content.get_combined_minimum_size().y + frame.content_margin_bottom) * panel_scale
-		_title_art.art_scale = clampf((content_top - top) / 620.0, 0.55, 1.7)
-		_title_art.hero_position = Vector2(size.x * 0.5, (top + content_top) * 0.5)
+func _show_title() -> void :
+	_screen = "title"
+	_modal.close()
+	if _bash != null:
+		_bash.cancel()
+	_coach.visible = false
+	if _jam_screen != null:
+		_jam_screen.visible = false
+	_results.visible = false
+	_vignette.visible = false
+	_crunch_on = false
+	_title_screen.visible = true
+	_backdrop.visible = false
+	_tod_tint.color.a = 0.0
+	_backdrop_dim.color = Color(0.04, 0.05, 0.1, 0.0)
+	_title_screen.refresh()
+	_title_screen.call_deferred("focus_start")
+	_play_music("music.title")
+
+
+func _on_start_requested(archetype: String) -> void :
+	if _gate.visible:
+		return
+	_selected_archetype = archetype
+	if not await _await_cjk_font():
+		return
+
+	if archetype != "generalist" and SaveStore.is_unlocked(archetype) and not ContentStream.is_ready("cast"):
+		_gate.reduced_motion = _reduced
+		_gate.open("cast", I18n.t("loading.cast_title"), I18n.t("loading.back"))
+		var ok: bool = await _gate.finished
+		if not ok or _screen != "title":
+			_title_screen.call_deferred("focus_start")
+			return
+
+	if not ContentStream.is_ready(JAM_ART_SEGMENT):
+		_gate.reduced_motion = _reduced
+		_gate.open(JAM_ART_SEGMENT, I18n.t("loading.jam_title"), I18n.t("loading.back"))
+		var desk_ok: bool = await _gate.finished
+		if not desk_ok or _screen != "title":
+			_title_screen.call_deferred("focus_start")
+			return
+	_start_new_run()
+
+
+func _start_new_run() -> void :
+	AudioDirector.unlock_audio()
+	_ensure_jam_screen()
+	TuningStore.end_run()
+	TuningStore.begin_run(false)
+	_sim = JamSim.new()
+	var archetype:= _selected_archetype if SaveStore.is_unlocked(_selected_archetype) else SaveStore.get_last_archetype()
+	_sim.setup(int(Time.get_ticks_usec() % 2147483647) ^ randi(), archetype, {
+		"jam_hours": float(TuningStore.get_value("gameplay.jam.hours", 48.0)), 
+		"start_energy": float(TuningStore.get_value("gameplay.energy.start", 100.0)), 
+		"bug_rate": float(TuningStore.get_value("gameplay.bugs.rate", 1.0)), 
+		"event_chance": float(TuningStore.get_value("gameplay.events.chance", 0.3)), 
+		"rules": SaveStore.get_last_rules(), 
+	})
+	SaveStore.note_run_started()
+	_run_recorded = false
+	_coach_step = -1
+	_screen = "jam"
+	_crunch_on = false
+	_vignette.visible = false
+	_clock_root.rotation = 0.0
+	_note_signature = ""
+	_gear_signature = ""
+	_last_log_count = 0
+	_display_hours = 0.0
+	_display_energy = _sim.energy
+	for child: Node in _bug_layer.get_children():
+		child.queue_free()
+	_bash.cancel()
+	_buddy_cam.show_buddy("", false)
+	_rival_strip.setup(_sim.rivals)
+	_chat_next = _t + 2.5
+	for i: int in 2:
+		_chat_say("ambient")
+	_title_screen.visible = false
+	_results.visible = false
+	_backdrop.visible = true
+	_jam_screen.visible = true
+	_backdrop_dim.color = Color(0.04, 0.05, 0.1, 0.35)
+	_refresh()
+	_play_music("music.gameplay")
+	if not _reduced:
+		_jam_screen.modulate.a = 0.0
+		var tween:= _jam_screen.create_tween()
+		tween.tween_property(_jam_screen, "modulate:a", 1.0, 0.35)
+	_advance_flow()
+
+
+func _advance_flow() -> void :
+	if _sim == null or _screen != "jam":
+		return
+	if _sim.shipped:
+		_finish_run()
+		return
+
+	if _bash != null and _bash.is_active():
+		return
+	var item:= _sim.current_pending()
+	if item.is_empty():
+		if _modal.kind in ["pitch", "tool", "event", "buddy"]:
+			_modal.close()
+		if not SaveStore.is_tutorial_completed() and _coach_step < 0:
+			_start_coach()
+		return
+	match str(item.type):
+		"pitch":
+			AudioDirector.play_cue("sfx.deal")
+			_modal.show_pitch(_sim, item)
+		"tool":
+			AudioDirector.play_cue("sfx.tool")
+			_modal.show_tool(_sim, item)
+		"event":
+			AudioDirector.play_cue("sfx.event")
+			_modal.show_event(_sim, item)
+		"buddy":
+			AudioDirector.play_cue("sfx.deal")
+			_modal.show_buddy(_sim, item)
+
+
+func _finish_run() -> void :
+	if _screen == "results":
+		return
+	_modal.close()
+	_coach.visible = false
+	_bash.cancel()
+	var result:= _sim.result
+	var newly: Array = []
+	var is_best:= false
+	if not _run_recorded:
+		_run_recorded = true
+		is_best = int(result.score) > int(SaveStore.get_stat("best_score"))
+		newly = SaveStore.record_result(result)
+		TuningStore.end_run()
+	_screen = "results"
+	_refresh()
+	var stars:= 0
+	for entry: Dictionary in _sim.backlog:
+		stars += int(entry.stars)
+	_crunch_on = false
+	_vignette.visible = false
+	var shipped:= str(result.outcome) == "shipped"
+	AudioDirector.stop_music(0.6)
+	if not _reduced and is_inside_tree():
+		AudioDirector.play_cue("sfx.launch" if shipped else "sfx.crash")
+		_launch_rocket(shipped)
+		_show_toast(I18n.t("toast.uploading") if shipped else I18n.t("toast.crashed"), DL.ORANGE if shipped else DL.RED)
+		await get_tree().create_timer(1.3).timeout
+	if _screen != "results":
+		return
+
+
+	if not ContentStream.is_ready("results"):
+		_gate.reduced_motion = _reduced
+		_gate.open("results", I18n.t("loading.results_title"), I18n.t("loading.skip"))
+		await _gate.finished
+		if _screen != "results":
+			return
+	_jam_screen.visible = false
+	_backdrop.visible = false
+	_results.show_result(result, newly, stars, is_best)
+
+
+func _on_modal_picked(kind: String, index: int) -> void :
+	match kind:
+		"pitch":
+			_apply_fx(_sim.choose_pitch(index).get("fx", []))
+		"tool":
+			_apply_fx(_sim.choose_tool(index).get("fx", []))
+			if index >= 0:
+				_celebrate_gear()
+		"event":
+			_apply_fx(_sim.choose_event(index).get("fx", []))
+		"buddy":
+			_apply_fx(_sim.choose_buddy(index).get("fx", []))
+		"ship_confirm":
+			_modal.close()
+			if index == 0:
+				_sim.ship(false)
+		"pause":
+			_modal.close()
+			AudioDirector.set_game_paused(false)
+			match index:
+				1:
+					_modal.show_how_to_play()
+					return
+				2:
+					_modal.show_dialog("abandon", I18n.t("abandon.title"), I18n.t("abandon.question"), [I18n.t("abandon.body")], 
+						[[I18n.t("abandon.confirm"), "danger"], [I18n.t("abandon.cancel"), "secondary"]], 480.0)
+					return
+				3:
+					_start_coach(true)
+		"abandon":
+			_modal.close()
+			if index == 0:
+				TuningStore.end_run()
+				_sim = null
+				_show_title()
+				return
+		_:
+			_modal.close()
+	if _sim != null:
+		_refresh()
+		_advance_flow()
+
+
+func _unhandled_input(event: InputEvent) -> void :
+	AudioDirector.unlock_audio()
+	if event.is_action_pressed("pause"):
+		get_viewport().set_input_as_handled()
+		if _coach.visible:
+			_end_coach()
+		elif _modal.is_open():
+			if _modal.kind in ["pause", "howto", "hall", "ship_confirm", "abandon"]:
+				_on_modal_picked(_modal.kind, 1 if _modal.kind in ["ship_confirm", "abandon"] else 0)
+		elif _screen == "jam":
+			_open_pause()
+		return
+	if _screen != "jam" or _modal.is_open() or _coach.visible or _sim == null:
+		return
+	if event is InputEventKey and event.pressed and not event.echo:
+		var key:= (event as InputEventKey).physical_keycode
+		if _bash.is_active() and key in [KEY_SPACE, KEY_ENTER, KEY_KP_ENTER]:
+			get_viewport().set_input_as_handled()
+			_bash.hit_lead()
+			return
+		if key >= KEY_1 and key < KEY_1 + DevContent.ACTION_ORDER.size():
+			get_viewport().set_input_as_handled()
+			_on_action(str(DevContent.ACTION_ORDER[key - KEY_1]))
+			return
+	if event.is_action_pressed("move_up"):
+		_cycle_focus(-1)
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("move_down"):
+		_cycle_focus(1)
+		get_viewport().set_input_as_handled()
+
+
+func _open_pause() -> void :
+	AudioDirector.set_game_paused(true)
+	_modal.show_menu("pause", I18n.t("pause.title"), I18n.t("pause.body"), 
+		[[I18n.t("pause.resume"), "primary"], [I18n.t("pause.how_to"), "secondary"], [I18n.t("pause.abandon"), "danger"], [I18n.t("pause.tutorial"), "ghost"]])
+
+
+func _cycle_focus(direction: int) -> void :
+	if _sim.backlog.is_empty():
+		return
+	var index:= 0
+	for i: int in _sim.backlog.size():
+		if str(_sim.backlog[i].id) == _sim.focus_id:
+			index = i
+	index = posmod(index + direction, _sim.backlog.size())
+	_on_focus_feature(str(_sim.backlog[index].id))
+
+
+func _play_music(cue: String) -> void :
+	if AudioDirector.current_music() != cue:
+		AudioDirector.play_music(cue, 1.2)
+
+
+func _hover_tick() -> void :
+	var now:= Time.get_ticks_msec()
+	if now - _last_hover_ms > 70:
+		_last_hover_ms = now
+		AudioDirector.play_cue("ui.hover", randf_range(0.95, 1.1))
+
+
+
+
+func _on_action(action_id: String) -> void :
+	if _sim == null or _sim.is_busy() or _screen != "jam":
+		return
+	var button: Control = _action_buttons.get(action_id)
+	var check:= _sim.can_act(action_id)
+	if not bool(check.ok):
+		AudioDirector.play_cue("ui.error")
+		_hint_label.text = Loc.msg(check.reason)
+		_hint_label.add_theme_color_override("font_color", Color("ff8a95"))
+		FX.wiggle(button)
+		return
+	var focus_before:= _sim.focus_id
+	var known_before:= _sim.known_bugs()
+	var hours_before:= _sim.hours
+
+	_bash.cancel()
+	_press_keycap(action_id)
+	var result:= _sim.perform(action_id)
+	var fx: Array = result.get("fx", [])
+	_action_feedback(action_id, focus_before, known_before, fx)
+	if _sim.hours - hours_before >= 0.49:
+		AudioDirector.play_cue("sfx.tick", randf_range(0.95, 1.1))
+		FX.punch(_clock_root, 0.12)
+	_apply_fx(fx)
+	_refresh()
+	_advance_flow()
+
+
+func _on_focus_feature(feature_id: String) -> void :
+	if _sim == null or _sim.shipped or feature_id == _sim.focus_id:
+		return
+	if _sim.set_focus(feature_id):
+		AudioDirector.play_cue("ui.select", randf_range(0.95, 1.1))
+		_refresh()
+		var note:= _card_for(feature_id)
+		if note != null:
+			FX.punch(note, 0.08)
+			FX.burst(_fx_layer, _center_of(note), "dust", Color(1, 0.95, 0.7), 0.6)
+
+
+func _on_cut_feature(feature_id: String) -> void :
+	var note:= _card_for(feature_id)
+	var at:= _center_of(note)
+	var result:= _sim.cut_feature(feature_id)
+	if not bool(result.ok):
+		AudioDirector.play_cue("ui.error")
+		_hint_label.text = str(result.get("reason", ""))
+		return
+	AudioDirector.play_cue("ui.cancel")
+	FX.burst(_fx_layer, at, "smoke", Color(0.9, 0.85, 0.8, 0.8))
+	FX.popup(_fx_layer, I18n.t("popup.cut"), at, DL.MUTED, 22)
+	_apply_fx(result.get("fx", []))
+	_refresh()
+	_advance_flow()
+
+
+func _on_ship_pressed() -> void :
+	if _sim == null or _sim.is_busy():
+		return
+	FX.squash(_ship_cap)
+	FX.burst(_fx_layer, _center_of(_ship_button), "sparkle", Color(1, 0.5, 0.4), 0.6)
+	var unfinished:= 0
+	for entry: Dictionary in _sim.backlog:
+		if not bool(entry.complete) and float(entry.progress) > 0.0:
+			unfinished += 1
+	var lines: Array = []
+	lines.append(I18n.t("ship.summary", {"done": _sim.complete_count(), "known": _sim.known_bugs(), "smell": I18n.t("hud.smell." + _bug_smell())}))
+	if not _sim.is_complete("player"):
+		lines.append(I18n.t("ship.no_player"))
+	if unfinished > 0:
+		lines.append(Loc.plural("ship.unfinished", unfinished))
+	if _sim.complete_count() >= 3 and _sim.hours_left() >= 1.0:
+		lines.append(I18n.t("ship.early", {"bonus": DL.fmt_int(int(floor(_sim.hours_left())) * 12), "hours": int(floor(_sim.hours_left()))}))
+	var synergies:= _sim.active_synergies()
+	if not synergies.is_empty():
+		var parts: Array = []
+		for row: Dictionary in synergies:
+			parts.append("%s x%.2f" % [Loc.tag_name(str(row.tag)), float(row.mult)])
+		lines.append(I18n.t("ship.synergies", {"list": I18n.t("hud.list_sep").join(parts)}))
+	lines.append(I18n.t("ship.estimate", {"score": DL.fmt_int(_sim.estimate_score())}))
+	_modal.show_dialog("ship_confirm", I18n.t("ship.title"), I18n.t("ship.question", {"title": Loc.game_title(_sim._game_title_code(_sim.complete_ids()))}), lines, 
+		[[I18n.t("ship.confirm"), "primary"], [I18n.t("ship.cancel"), "secondary"]], 640.0)
+
+
+
+
+func _center_of(node: Control) -> Vector2:
+	if node == null or not is_instance_valid(node):
+		return size * 0.5
+	return node.get_global_rect().get_center()
+
+
+func _screen_center() -> Vector2:
+	return _screen_area.get_global_rect().get_center()
+
+
+func _press_keycap(action_id: String) -> void :
+	var button: Control = _action_buttons.get(action_id)
+	if button == null:
+		return
+	FX.squash(button.get_node("Cap"))
+	var color: Color = ACTION_COLORS[action_id]
+	var at:= _center_of(button)
+	FX.ring(_fx_layer, at, Color(color, 0.8), 60.0, 0.35)
+	FX.burst(_fx_layer, at + Vector2(0, -20), "stars", color.lightened(0.3), 0.45)
+	var glow:= button.get_node("Glow") as CanvasItem
+	glow.modulate.a = 0.95
+	var tween:= glow.create_tween()
+	tween.tween_property(glow, "modulate:a", 0.25, 0.45)
+	match action_id:
+		"code":
+			AudioDirector.play_cue("sfx.code", randf_range(0.95, 1.1))
+		"debug":
+			AudioDirector.play_cue("sfx.debug", randf_range(0.95, 1.05))
+		"playtest":
+			AudioDirector.play_cue("sfx.playtest")
+		"polish":
+			AudioDirector.play_cue("sfx.polish", randf_range(0.97, 1.05))
+		"coffee":
+			AudioDirector.play_cue("sfx.coffee")
+		"nap":
+			AudioDirector.play_cue("sfx.nap")
+		"sleep":
+			AudioDirector.play_cue("sfx.sleep")
+		"post":
+			AudioDirector.play_cue("sfx.playtest", 1.25)
+	AudioDirector.play_cue("sfx.key", randf_range(0.9, 1.15))
+
+
+func _action_feedback(action_id: String, focus_before: String, known_before: int, fx: Array) -> void :
+	var screen_c:= _screen_center()
+	match action_id:
+		"code":
+			var gained:= 1.0
+			for item: Dictionary in fx:
+				if str(item.get("kind", "")) == "progress":
+					var progress_msg: Variant = item.get("text", {})
+					if progress_msg is Dictionary:
+						gained = float(str((progress_msg as Dictionary).get("args", {}).get("amount", "1")))
+			var target:= _center_of(_card_for(focus_before))
+			var count:= clampi(int(round(gained)) + 1, 2, 6)
+			for i: int in count:
+				_spawn_glyph(screen_c + Vector2(randf_range(-120, 120), randf_range(-60, 60)), target, i, ACTION_COLORS.code, focus_before)
+			FX.burst(_fx_layer, screen_c, "bubbles", Color(0.6, 0.85, 1.0), 0.7)
+		"debug":
+			var jar:= _center_of(_jar_root)
+			var fixed:= maxi(0, known_before - _sim.known_bugs())
+			FX.burst(_fx_layer, jar, "zap", Color(0.55, 0.85, 1.0))
+			FX.glow(_fx_layer, jar, Color(0.4, 0.75, 1.0, 0.8), 130.0)
+			FX.shake(_jar_root, 5.0, 0.25)
+			for i: int in fixed:
+				_squash_from_jar(i)
+		"playtest":
+			var sweep:= HudWidgets.Sweep.new()
+			DL.full_rect(sweep)
+			_screen_area.add_child(sweep)
+			FX.burst(_fx_layer, screen_c, "twirl", Color(0.4, 1.0, 0.6, 0.6), 0.8)
+		"polish":
+			var target:= _center_of(_card_for(focus_before))
+			FX.burst(_fx_layer, target, "sparkle", Color(1, 0.9, 0.5))
+			FX.burst(_fx_layer, target, "magic", Color(0.8, 0.6, 1.0))
+			FX.glow(_fx_layer, target, Color(1, 0.85, 0.4, 0.8), 150.0)
+			FX.flash(_screen_area, Color(1, 1, 1, 0.35), 0.3)
+			FX.burst(_fx_layer, screen_c, "sparkle", Color(1, 0.95, 0.7), 0.8)
+		"coffee":
+			var cam:= _cam_panel.get_global_rect()
+			FX.burst(_fx_layer, Vector2(cam.end.x - 60, cam.end.y - 60), "steam", Color(1, 1, 1, 0.8))
+			FX.burst(_fx_layer, _center_of(_battery), "zap", Color(1, 0.85, 0.3))
+			FX.shake(_portrait, 4.0, 0.4)
+			FX.punch(_battery, 0.2)
+		"nap", "sleep":
+			var cam_c:= _center_of(_cam_panel)
+			for i: int in (3 if action_id == "nap" else 5):
+				var z:= FX.popup(_fx_layer, "Z" if i % 2 == 0 else "z", cam_c + Vector2(20 + i * 16, -30 - i * 10), Color("b9c6ff"), 22 + i * 4, 70.0, 0.6 + i * 0.12)
+				if z != null and not _reduced:
+					z.modulate.a = 0.0
+					var tween:= z.create_tween()
+					tween.tween_interval(i * 0.15)
+					tween.tween_property(z, "modulate:a", 1.0, 0.1)
+			FX.punch(_battery, 0.2)
+			FX.burst(_fx_layer, _center_of(_battery), "sparkle", Color(0.5, 1.0, 0.7), 0.7)
+			if action_id == "sleep":
+				FX.flash(_fx_layer, Color(0.02, 0.02, 0.08, 0.85), 0.9)
+				_chat_say("sleep")
+		"post":
+			var chat_c:= _center_of(_chat)
+			var roast:= false
+			for item: Dictionary in fx:
+				if str(item.get("kind", "")) == "post" and str(item.get("mood", "")) == "roast":
+					roast = true
+			if roast:
+				FX.burst(_fx_layer, chat_c, "smoke", Color(0.5, 0.45, 0.45, 0.8), 1.2)
+				FX.burst(_fx_layer, chat_c, "flame", Color(1, 0.45, 0.2), 0.8)
+				FX.shake(_chat, 6.0, 0.35)
+				for i: int in 3:
+					_chat_say("roast")
+			else:
+				FX.ring(_fx_layer, chat_c, Color(0.35, 0.95, 0.95, 0.9), 150.0, 0.5)
+				FX.burst(_fx_layer, chat_c, "confetti", Color.WHITE, 0.6)
+				FX.burst(_fx_layer, _center_of(_hype_root), "flame", Color(1, 0.6, 0.2), 1.2)
+				_chat.hearts(6)
+				for i: int in 3:
+					_chat_say("post")
+	if action_id == "coffee" and randf() < 0.5:
+		_chat_say("coffee")
+	elif action_id == "code" and randf() < 0.35:
+		_chat_say("code")
+	elif action_id == "polish":
+		_chat_say("polish")
+
+
+func _spawn_glyph(from: Vector2, to: Vector2, index: int, color: Color, feature_id: String) -> void :
+	if _reduced:
+		return
+	var glyph:= DL.label(str(GLYPHS[randi() % GLYPHS.size()]), 18, Color.WHITE, "bold")
+	glyph.add_theme_color_override("font_outline_color", color.darkened(0.3))
+	glyph.add_theme_constant_override("outline_size", 8)
+	_fx_layer.add_child(glyph)
+	glyph.reset_size()
+	glyph.position = from - glyph.size * 0.5
+	glyph.pivot_offset = glyph.size * 0.5
+	glyph.scale = Vector2(0.2, 0.2)
+	var intro:= glyph.create_tween()
+	intro.tween_interval(index * 0.07)
+	intro.tween_property(glyph, "scale", Vector2(1.2, 1.2), 0.12).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	intro.tween_callback( func() -> void :
+		FX.fly(glyph, glyph.position + glyph.size * 0.5, to, 0.45 + index * 0.04, func() -> void :
+			AudioDirector.play_cue("sfx.bubble", 0.9 + index * 0.09)
+			FX.burst(_fx_layer, to, "stars", color.lightened(0.3), 0.35)
+			FX.punch(_card_for(feature_id), 0.05, 0.14)
+		, -90.0))
+
+
+func _squash_from_jar(index: int) -> void :
+	if _reduced:
+		return
+	var jar:= _center_of(_jar_root)
+	var bug:= DL.icon(_ui("bug_critter"), 30)
+	_fx_layer.add_child(bug)
+	bug.position = jar - Vector2(15, 15)
+	var target:= jar + Vector2(randf_range(-90, 90), randf_range(70, 130))
+	var tween:= bug.create_tween()
+	tween.tween_interval(index * 0.12)
+	tween.tween_property(bug, "position", target - Vector2(15, 15), 0.25).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.tween_callback( func() -> void :
+		AudioDirector.play_cue("sfx.squash", randf_range(0.9, 1.15))
+		FX.burst(_fx_layer, target, "splat", Color(0.55, 0.95, 0.4))
+		FX.popup(_fx_layer, I18n.t("popup.minus_bug"), target + Vector2(0, -20), DL.TEAL, 18)
+		bug.queue_free())
+
+
+func _apply_fx(fx: Array) -> void :
+	var offset:= 0
+	var complete_seen:= false
+	for item: Dictionary in fx:
+		var kind:= str(item.get("kind", "info"))
+		var color:= DL.TEXT
+		var anchor:= _screen_center() + Vector2(0, -40)
+		var feature:= str(item.get("feature", ""))
+		var note:= _card_for(feature) if not feature.is_empty() and kind != "rival" else null
+		match kind:
+			"progress":
+				continue
+			"bash":
+				_start_bash(int(item.get("count", 1)))
+				continue
+			"post":
+				color = Color("7ef0f0") if str(item.get("mood", "")) != "roast" else DL.RED
+				anchor = _center_of(_chat) + Vector2(0, -60)
+			"rival":
+				var rival_id:= str(item.get("rival", ""))
+				_rival_strip.taunt(rival_id, Loc.msg(item.get("text", "")))
+				FX.burst(_fx_layer, _rival_strip.center_of(rival_id), "stars", Color(1, 0.85, 0.4), 0.5)
+				AudioDirector.play_cue("sfx.bubble", 0.8)
+				if randf() < 0.6:
+					_chat_say("rival", {"rival": Loc.rival_name(rival_id)})
+				continue
+			"buddy_hired":
+				_buddy_cam.show_buddy(str(item.get("buddy", "")), true)
+				_buddy_cam.sync(_sim.buddy_morale, _sim.buddy_grumpy, _sim.buddy_quit)
+				var cam_at:= _buddy_cam.portrait_center()
+				AudioDirector.play_cue("sfx.synergy")
+				FX.burst(_fx_layer, cam_at, "confetti", Color.WHITE, 0.7)
+				FX.burst(_fx_layer, cam_at, "sparkle", BuddyCam.RING_COLORS.get(str(item.get("buddy", "")), Color.WHITE))
+				FX.ring(_fx_layer, cam_at, Color(1, 1, 1, 0.9), 70.0)
+				_show_toast(Loc.msg(item.get("text", "")).to_upper(), DL.TEAL)
+				_chat_say("buddy", {"buddy": Loc.buddy_name(str(item.get("buddy", "")))})
+				continue
+			"buddy_progress":
+				_buddy_cam.pulse(Color("ffb46b"))
+				var target:= _card_for(feature)
+				if target != null:
+					_spawn_glyph(_buddy_cam.portrait_center(), _center_of(target), 0, Color("ffb46b"), feature)
+				continue
+			"buddy_hype":
+				_buddy_cam.pulse(Color("c9a2ff"))
+				AudioDirector.play_cue("sfx.hype", 1.2)
+				FX.burst(_fx_layer, _buddy_cam.portrait_center(), "magic", Color(0.8, 0.6, 1.0), 0.6)
+				FX.punch(_hype_root, 0.12)
+				color = Color("d9b8ff")
+				anchor = _buddy_cam.portrait_center() + Vector2(0, 30)
+			"buddy_found":
+				_buddy_cam.pulse(Color("7ee0c3"))
+				AudioDirector.play_cue("sfx.bug")
+				_bugs_to_jar(1)
+				color = Color("9ff0d8")
+				anchor = _buddy_cam.portrait_center() + Vector2(0, 30)
+				note = null
+			"buddy_fixed":
+				_buddy_cam.pulse(Color("7ee0c3"))
+				_squash_from_jar(0)
+				color = DL.TEAL
+				anchor = _buddy_cam.portrait_center() + Vector2(0, 30)
+			"buddy_crunch":
+				color = Color("ff9fae")
+				anchor = _buddy_cam.portrait_center() + Vector2(0, 30)
+			"buddy_grumpy":
+				AudioDirector.play_cue("sfx.streak_break")
+				FX.burst(_fx_layer, _buddy_cam.portrait_center() + Vector2(0, -30), "smoke", Color(0.4, 0.4, 0.5, 0.9), 0.8)
+				FX.shake(_buddy_cam, 5.0, 0.3)
+				_show_toast(Loc.msg(item.get("text", "")).to_upper(), DL.ORANGE)
+				continue
+			"buddy_quit":
+				AudioDirector.play_cue("sfx.crash")
+				FX.burst(_fx_layer, _buddy_cam.portrait_center(), "smoke", Color(0.35, 0.35, 0.4, 0.95), 1.4)
+				FX.shake(_jam_screen, 7.0, 0.35)
+				_show_toast(Loc.msg(item.get("text", "")).to_upper(), DL.RED)
+				_chat_say("buddy_quit", {"buddy": Loc.buddy_name(str(item.get("buddy", "")))})
+				continue
+			"morale_up", "morale_down":
+				if kind == "morale_up" and not _reduced:
+					FX.burst(_fx_layer, _buddy_cam.hearts_center(), "sparkle", Color(1, 0.55, 0.75), 0.4)
+				continue
+			"bug":
+				color = DL.RED
+				AudioDirector.play_cue("sfx.bug")
+				FX.flash(_screen_area, Color(1, 0.2, 0.3, 0.3), 0.35)
+				FX.shake(_crt, 5.0, 0.25)
+				var bug_msg: Variant = item.get("text", {})
+				var digits:= int((bug_msg as Dictionary).get("n", 1)) if bug_msg is Dictionary else 1
+				_bugs_to_jar(maxi(1, digits))
+				_chat_say("bug")
+			"fresh_bug":
+				_spawn_fresh_bugs()
+				continue
+			"fix":
+				color = DL.TEAL
+				anchor = _center_of(_jar_root) + Vector2(0, 60)
+			"complete":
+				complete_seen = true
+				_celebrate_feature(feature)
+				_chat.hearts(4)
+				_chat_say("feature")
+				continue
+			"synergy":
+				_celebrate_synergy(str(item.get("tag", "")), Loc.msg(item.get("text", "")))
+				continue
+			"streak":
+				_streak_pop(int(item.get("value", 2)), bool(item.get("up", false)))
+				continue
+			"streak_break":
+				AudioDirector.play_cue("sfx.streak_break")
+				FX.burst(_fx_layer, _center_of(_streak_badge), "smoke", Color(0.7, 0.7, 0.75, 0.8))
+				FX.popup(_fx_layer, I18n.t("popup.streak_lost"), _center_of(_streak_badge) + Vector2(0, -24), DL.MUTED, 18)
+				continue
+			"energy":
+				color = DL.YELLOW
+				anchor = _center_of(_battery) + Vector2(0, 50)
+			"hype":
+				color = Color("ffb347")
+				anchor = _center_of(_hype_root) + Vector2(0, 54)
+				AudioDirector.play_cue("sfx.hype")
+				FX.burst(_fx_layer, _center_of(_hype_root) + Vector2(-56, 0), "flame", Color(1, 0.6, 0.2))
+				FX.punch(_hype_root, 0.15)
+			"polish":
+				color = DL.YELLOW
+			"warn":
+				var warn_msg: Variant = item.get("text", {})
+				if warn_msg is Dictionary and str((warn_msg as Dictionary).get("key", "")) == "sim.fx.final_stretch":
+					_enter_crunch()
+					_chat_say("crunch")
+				_show_toast(Loc.msg(warn_msg).to_upper(), DL.ORANGE)
+				continue
+			"passout":
+				AudioDirector.play_cue("sfx.passout")
+				FX.flash(_fx_layer, Color(0, 0, 0, 0.92), 1.1)
+				FX.shake(_jam_screen, 12.0, 0.5)
+				_show_toast(I18n.t("toast.passout"), DL.RED)
+				continue
+			"bad":
+				color = DL.RED
+				FX.flash(_fx_layer, Color(1, 0.2, 0.3, 0.14), 0.35)
+				FX.shake(_jam_screen, 6.0, 0.25)
+			"good":
+				color = DL.TEAL
+				FX.burst(_fx_layer, anchor, "sparkle", Color(0.6, 1.0, 0.8), 0.5)
+		if note != null:
+			anchor = _center_of(note)
+		FX.popup(_fx_layer, Loc.msg(item.get("text", "")), anchor + Vector2(0, - offset * 30), color, 22)
+		offset += 1
+	if complete_seen:
+		AudioDirector.play_cue("sfx.complete")
+
+
+
+
+func _start_bash(count: int) -> void :
+	if count <= 0:
+		return
+	_bash.reduced_motion = _reduced
+	_bash.start(count, BASH_SECONDS)
+	AudioDirector.play_cue("sfx.bug_spawn", 1.1)
+	FX.flash(_screen_area, Color(0.8, 0.3, 1.0, 0.35), 0.3)
+	FX.shake(_crt, 4.0, 0.2)
+	_chat_say("bash")
+
+
+func _on_bash_hit_requested(index: int, at: Vector2) -> void :
+	if _sim == null or not _sim.is_bashing():
+		_bash.reject_hit(index)
+		return
+	if not _sim.bash_hit():
+		_bash.reject_hit(index)
+		return
+	_bash.confirm_hit(index)
+	AudioDirector.play_cue("sfx.squash", randf_range(0.95, 1.15))
+	FX.burst(_fx_layer, at, "splat", Color(0.9, 0.35, 1.0), 1.3)
+	FX.burst(_fx_layer, at, "zap", Color(0.4, 1.0, 1.0), 1.0)
+	FX.burst(_fx_layer, at, "stars", Color(1, 1, 0.6), 0.6)
+	FX.ring(_fx_layer, at, Color(0.9, 0.5, 1.0, 0.95), 70.0)
+	FX.popup(_fx_layer, I18n.t("popup.bash_fixed"), at + Vector2(0, -34), Color("ffe36b"), 28)
+	FX.shake(_crt, 4.0, 0.15)
+	FX.punch(_jar_root, 0.15)
+	_refresh()
+
+
+func _on_bash_finished(hits: int) -> void :
+	if _sim != null:
+		_sim.end_bash()
+	if hits > 0:
+		AudioDirector.play_cue("sfx.complete", 1.2)
+		_show_toast(I18n.t("toast.bash_done", {"n": hits}), DL.TEAL)
+		_chat_say("bash_win")
+		_chat.hearts(3)
+	elif _screen == "jam":
+		FX.popup(_fx_layer, I18n.t("popup.it_hid"), _screen_center(), Color("9be38a"), 18)
+	_refresh()
+	_advance_flow()
+
+
+
+
+
+func _chat_say(pool: String, args: Dictionary = {}) -> void :
+	if _chat == null or not CHAT_POOLS.has(pool):
+		return
+	var line:= I18n.t("hud.chat.%s.%d" % [pool, randi_range(1, int(CHAT_POOLS[pool]))], args)
+	var index:= randi() % DevContent.CHAT_HANDLES.size()
+	if index == _chat_last_handle:
+		index = (index + 1) % DevContent.CHAT_HANDLES.size()
+	_chat_last_handle = index
+	var color:= Color(str(DevContent.CHAT_COLORS[index % DevContent.CHAT_COLORS.size()]))
+	_chat.push(str(DevContent.CHAT_HANDLES[index]), color, line)
+
+
+func _tick_chat() -> void :
+	if _t < _chat_next or _modal.is_open() or _coach.visible:
+		return
+	var viewers:= _sim.viewers()
+
+	_chat_next = _t + clampf(6.5 - viewers / 40.0, 2.5, 6.5) + randf_range(0.0, 2.0)
+	_chat_say("ambient")
+	if viewers > 60 and randf() < 0.3:
+		_chat.hearts(1)
+
+
+func _bugs_to_jar(count: int) -> void :
+	if _reduced:
+		return
+	var jar:= _center_of(_jar_root)
+	for i: int in clampi(count, 1, 6):
+		var bug:= DL.icon(_ui("bug_critter"), 30)
+		_fx_layer.add_child(bug)
+		var from:= _screen_center() + Vector2(randf_range(-150, 150), randf_range(-80, 80))
+		bug.position = from - Vector2(15, 15)
+		var tween:= bug.create_tween()
+		tween.tween_interval(0.1 + i * 0.1)
+		tween.tween_callback( func() -> void :
+			FX.fly(bug, from, jar, 0.55, func() -> void :
+				AudioDirector.play_cue("sfx.key", 1.4)
+				FX.punch(_jar_root, 0.12)
+				FX.burst(_fx_layer, jar, "dust", Color(1, 0.4, 0.4), 0.5)
+			, -120.0))
+
+
+func _spawn_fresh_bugs() -> void :
+	var window:= _sim.fresh_bug_window()
+	AudioDirector.play_cue("sfx.bug_spawn", randf_range(0.95, 1.1))
+	var area:= _screen_area.size
+	for index: int in _sim.fresh_bugs.size():
+		var critter:= Button.new()
+		critter.name = "FreshBug%d" % index
+		critter.flat = true
+		critter.focus_mode = Control.FOCUS_NONE
+		critter.custom_minimum_size = Vector2(56, 56)
+		critter.size = Vector2(56, 56)
+		for style: String in ["normal", "hover", "pressed", "focus"]:
+			critter.add_theme_stylebox_override(style, StyleBoxEmpty.new())
+		var art:= DL.icon(_ui("bug_critter"), 48)
+		art.position = Vector2(4, 4)
+		art.size = Vector2(48, 48)
+		art.pivot_offset = Vector2(24, 24)
+		critter.add_child(art)
+		critter.tooltip_text = I18n.t("hud.bug_tooltip")
+		var start:= Vector2(randf_range(area.x * 0.25, area.x * 0.75), randf_range(area.y * 0.3, area.y * 0.7))
+		critter.position = start - Vector2(28, 28)
+		_bug_layer.add_child(critter)
+		critter.pressed.connect(_on_fresh_bug_pressed.bind(index, critter))
+		var exit:= Vector2(-70.0 if randf() < 0.5 else area.x + 20.0, randf_range(0.0, area.y))
+		var mid:= (start + Vector2(randf_range(-110, 110), randf_range(-70, 70))).clamp(Vector2(30, 30), area - Vector2(30, 30))
+		critter.pivot_offset = Vector2(28, 28)
+		var tween:= critter.create_tween()
+		critter.set_meta("tween", tween)
+		if not _reduced:
+			critter.scale = Vector2(0.2, 0.2)
+			tween.tween_property(critter, "scale", Vector2.ONE, 0.15).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		tween.tween_property(critter, "position", mid - Vector2(28, 28), window * 0.5).set_trans(Tween.TRANS_SINE)
+		tween.tween_property(critter, "position", exit, window * 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+		tween.tween_callback(_on_fresh_bug_escaped.bind(critter))
+		if not _reduced:
+			var wobble:= art.create_tween().set_loops(int(window / 0.2) + 2)
+			wobble.tween_property(art, "rotation", 0.25, 0.1)
+			wobble.tween_property(art, "rotation", -0.25, 0.1)
+	_show_toast(I18n.t("toast.bug_escaping"), DL.RED)
+
+
+func _on_fresh_bug_pressed(index: int, critter: Button) -> void :
+	if not is_instance_valid(critter) or critter.has_meta("dead"):
+		return
+	critter.set_meta("dead", true)
+	var tween: Tween = critter.get_meta("tween")
+	if tween != null and tween.is_valid():
+		tween.kill()
+	var at:= critter.get_global_rect().get_center()
+	var ok:= _sim != null and _sim.squash_fresh(index)
+	AudioDirector.play_cue("sfx.squash", randf_range(0.95, 1.1))
+	FX.burst(_fx_layer, at, "splat", Color(0.55, 0.95, 0.4), 1.2)
+	FX.burst(_fx_layer, at, "stars", Color(1, 1, 0.6), 0.6)
+	FX.ring(_fx_layer, at, Color(0.6, 1, 0.5, 0.9), 60.0)
+	FX.popup(_fx_layer, I18n.t("popup.squashed") if ok else I18n.t("popup.missed"), at + Vector2(0, -30), DL.TEAL if ok else DL.MUTED, 24)
+	FX.shake(_crt, 4.0, 0.15)
+	critter.queue_free()
+	_refresh()
+
+
+func _on_fresh_bug_escaped(critter: Button) -> void :
+	if not is_instance_valid(critter) or critter.has_meta("dead"):
+		return
+	critter.set_meta("dead", true)
+	var rect:= _screen_area.get_global_rect()
+	var at:= critter.get_global_rect().get_center().clamp(rect.position + Vector2(50, 20), rect.end - Vector2(50, 20))
+	FX.burst(_fx_layer, at, "smoke", Color(0.45, 0.7, 0.4, 0.7), 0.7)
+	FX.popup(_fx_layer, I18n.t("popup.it_hid"), at, Color("9be38a"), 16)
+	critter.queue_free()
+
+
+func _celebrate_feature(feature_id: String) -> void :
+	var at:= _center_of(_card_for(feature_id))
+	FX.burst(_fx_layer, at, "confetti", Color.WHITE, 0.8)
+	FX.burst(_fx_layer, at, "sparkle", Color(1, 0.95, 0.6))
+	FX.glow(_fx_layer, at, Color(1, 0.9, 0.4, 0.9), 200.0, 0.6)
+	FX.ring(_fx_layer, at, Color(1, 0.95, 0.6, 0.9), 110.0, 0.5)
+	FX.flash(_screen_area, Color(1, 1, 1, 0.55), 0.4)
+	FX.burst(_fx_layer, _screen_center(), "stars", Color(0.7, 0.9, 1.0))
+	FX.shake(_jam_screen, 5.0, 0.2)
+	_show_toast(I18n.t("toast.feature_complete", {"feature": Loc.feature_name(feature_id).to_upper()}), DL.TEAL)
+
+
+func _celebrate_synergy(tag: String, text: String) -> void :
+	var color: Color = DevContent.TAG_COLORS.get(tag, DL.PURPLE)
+	var at:= _screen_center() + Vector2(0, 40)
+	AudioDirector.play_cue("sfx.synergy")
+	FX.burst(_fx_layer, at, "twirl", color)
+	FX.burst(_fx_layer, at, "magic", color.lightened(0.3), 1.4)
+	FX.glow(_fx_layer, at, Color(color, 0.8), 260.0, 0.7)
+	var label:= FX.popup(_fx_layer, text, at, color.lightened(0.35), 34, 40.0, 1.3)
+	if label != null:
+		label.add_theme_color_override("font_outline_color", Color("1b1030"))
+
+
+func _celebrate_gear() -> void :
+	var at:= _gear_row.get_global_rect().get_center()
+	FX.burst(_fx_layer, at, "sparkle", Color(0.6, 0.85, 1.0))
+	FX.glow(_fx_layer, at, Color(0.5, 0.75, 1.0, 0.8), 180.0)
+
+
+func _streak_pop(value: int, up: bool) -> void :
+	AudioDirector.play_cue("sfx.streak", 1.0 + 0.1 * clampi(value - 2, 0, 4))
+	_refresh_streak()
+	FX.punch(_streak_badge, 0.25 if up else 0.12)
+	FX.burst(_fx_layer, _center_of(_streak_badge), "flame", Color(1, 0.55, 0.15), 0.6 + 0.2 * value)
+	if up:
+		FX.popup(_fx_layer, I18n.t("popup.streak", {"n": value, "mult": "%.2f" % JamSim.streak_mult_for(value)}), _center_of(_streak_badge) + Vector2(60, -30), Color("ffb347"), 22)
+
+
+func _enter_crunch() -> void :
+	if _crunch_on:
+		return
+	_crunch_on = true
+	_vignette.visible = true
+	_vignette.modulate.a = 0.0
+	AudioDirector.play_cue("sfx.crunch")
+	_play_music("music.crunch")
+	FX.shake(_jam_screen, 10.0, 0.5)
+	FX.flash(_fx_layer, Color(1, 0.1, 0.1, 0.25), 0.6)
+
+
+func _launch_rocket(shipped: bool) -> void :
+	var from:= _center_of(_ship_button)
+	var rocket:= DL.icon(_ui("rocket"), 90)
+	_fx_layer.add_child(rocket)
+	rocket.position = from - Vector2(45, 45)
+	rocket.pivot_offset = Vector2(45, 45)
+	FX.burst(_fx_layer, from, "smoke", Color(1, 1, 1, 0.9), 1.6)
+	FX.burst(_fx_layer, from, "flame", Color(1, 0.6, 0.2), 1.5)
+	FX.shake(_jam_screen, 10.0, 0.6)
+	var tween:= rocket.create_tween().set_parallel(true)
+	if shipped:
+		tween.tween_property(rocket, "position", Vector2(from.x - 45 + 60, -160), 1.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		tween.tween_property(rocket, "rotation", 0.25, 1.1)
 	else:
-		content.alignment = BoxContainer.ALIGNMENT_CENTER
-		frame.content_margin_bottom = 0.0
-		_title_panel.set_anchors_preset(Control.PRESET_TOP_LEFT)
-		_title_panel.size = TITLE_DESIGN_SIZE.max(_title_panel.get_combined_minimum_size())
-		var fit := minf(1.0, (size.y - 120.0) / _title_panel.size.y)
-		_title_panel.pivot_offset = Vector2.ZERO
-		_title_panel.scale = Vector2.ONE * fit
-		_title_panel.set_meta("fit_scale", _title_panel.scale)
-		_title_panel.position = Vector2(maxf(56.0, size.x * 0.07), (size.y - _title_panel.size.y * fit) * 0.5 - 12.0)
-		_title_art.art_scale = clampf(size.y / 720.0, 0.7, 1.4)
-		_title_art.hero_position = Vector2(maxf(size.x * 0.715, _title_panel.position.x + 520.0 * fit + 330.0 * _title_art.art_scale), size.y * 0.5)
-	menu_scale = 2.0 if portrait else 1.0
-	var margin := 24.0 * menu_scale
-	_title_footer.scale = Vector2.ONE * menu_scale
-	_title_footer.size = _title_footer.get_combined_minimum_size()
-	_title_footer.position = Vector2(margin, size.y - _title_footer.size.y * menu_scale - margin)
-	_title_hints.size = _title_hints.get_combined_minimum_size()
-	_title_hints.position = Vector2((size.x - _title_hints.size.x) * 0.5, size.y - _title_hints.size.y - 30.0)
+		tween.tween_property(rocket, "position", from - Vector2(45, 220), 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		tween.tween_property(rocket, "rotation", 3.0, 0.9)
+		tween.chain().tween_callback( func() -> void :
+			FX.burst(_fx_layer, rocket.get_global_rect().get_center(), "smoke", Color(0.3, 0.3, 0.3, 0.9), 2.0)
+			FX.burst(_fx_layer, rocket.get_global_rect().get_center(), "zap", Color(1, 0.5, 0.2), 1.5))
+	tween.chain().tween_callback(rocket.queue_free)
+	for i: int in 6:
+		get_tree().create_timer(0.12 * (i + 1)).timeout.connect( func() -> void :
+			if is_instance_valid(rocket):
+				FX.burst(_fx_layer, rocket.get_global_rect().get_center() + Vector2(0, 40), "smoke", Color(1, 1, 1, 0.6), 0.4))
 
 
-func _make_stat(caption_color: Color, value_color: Color) -> Array[Label]:
-	var block := VBoxContainer.new()
-	block.add_theme_constant_override("separation", -2)
-	block.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	block.alignment = BoxContainer.ALIGNMENT_CENTER
-	var caption := ScreenFactory.display_label("", 11, caption_color, "eyebrow")
-	var value := ScreenFactory.display_label("", 26, value_color, "heading")
-	value.add_theme_color_override("font_outline_color", Color(0.0, 0.0, 0.0, 0.55))
-	value.add_theme_constant_override("outline_size", 4)
-	value.add_theme_color_override("font_shadow_color", Color(value_color, 0.35))
-	value.add_theme_constant_override("shadow_offset_y", 0)
-	value.add_theme_constant_override("shadow_outline_size", 8)
-	block.add_child(caption)
-	block.add_child(value)
-	return [caption, value]
+func _show_toast(text: String, color: Color) -> void :
+	_toast_label.text = text
+	_toast_label.add_theme_color_override("font_outline_color", color.darkened(0.6))
+	_toast.visible = true
+	_toast.modulate = Color.WHITE
+	var area:= _screen_area.get_global_rect()
+	_toast.position = Vector2(area.get_center().x - _toast.size.x * 0.5, area.position.y + 14)
+	_toast.pivot_offset = _toast.size * 0.5
+	if _toast.has_meta("tween"):
+		var old: Tween = _toast.get_meta("tween")
+		if old != null and old.is_valid():
+			old.kill()
+	var tween:= _toast.create_tween()
+	_toast.set_meta("tween", tween)
+	if not _reduced:
+		_toast.scale = Vector2(1.5, 1.5)
+		tween.tween_property(_toast, "scale", Vector2.ONE, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.tween_interval(1.3)
+	tween.tween_property(_toast, "modulate:a", 0.0, 0.35)
+	tween.tween_callback( func() -> void : _toast.visible = false)
 
 
-## Split a localized "CAPTION  {token}suffix" string into a small caption and a big value
-## so HUD numbers can use the display face without changing localization keys.
-func _stat_parts(key: String, token: String, value: String) -> PackedStringArray:
-	var template := I18n.text(key)
-	var marker := "{%s}" % token
-	var at := template.find(marker)
-	if at < 0:
-		return PackedStringArray([template, value])
-	var prefix := template.substr(0, at).strip_edges()
-	var suffix := template.substr(at + marker.length()).strip_edges()
-	return PackedStringArray([prefix, value + suffix])
 
 
-## Glass HUD widget: accent edge, optional icon, caption/value stack.
-func _make_chip(icon: Texture2D, stat: Array[Label], accent: Color) -> PanelContainer:
-	var chip := PanelContainer.new()
+func _ui(name: String) -> Texture2D:
+	return DL.tex(UI_DIR + name + ".png")
+
+
+func _tex_rect(texture: Texture2D, pos: Vector2, rect_size: Vector2, parent: Node, stretch: int = TextureRect.STRETCH_SCALE) -> TextureRect:
+	var node:= TextureRect.new()
+	node.texture = texture
+	node.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	node.stretch_mode = stretch
+	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	node.position = pos
+	node.size = rect_size
+	parent.add_child(node)
+	return node
+
+
+func _outlined(text: String, font_size: int, color: Color, kind: String = "title", outline: Color = Color(0.06, 0.04, 0.1, 0.95)) -> Label:
+	var node:= DL.label(text, font_size, color, kind)
+	node.add_theme_color_override("font_outline_color", outline)
+	node.add_theme_constant_override("outline_size", maxi(4, int(font_size * 0.3)))
+	return node
+
+
+func _add_glow(pos: Vector2, glow_size: float, color: Color, parent: Node) -> TextureRect:
+	var glow:= _tex_rect(FX.tex("flare_01"), pos - Vector2(glow_size, glow_size) * 0.5, Vector2(glow_size, glow_size), parent)
+	var material:= CanvasItemMaterial.new()
+	material.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	glow.material = material
+	glow.modulate = color
+	return glow
+
+
+func _note_chip(text: String, color: Color) -> PanelContainer:
+	var chip:= PanelContainer.new()
 	chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	chip.add_theme_stylebox_override("panel", ScreenFactory.glass_chip(accent, Vector2(14.0, 6.0)))
-	chip.draw.connect(func() -> void:
-		chip.draw_line(Vector2(10.0, 1.0), Vector2(chip.size.x - 10.0, 1.0), Color(1.0, 1.0, 1.0, 0.14), 1.0)
-	)
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 10)
-	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	chip.add_child(row)
-	if icon != null:
-		var picture := TextureRect.new()
-		picture.texture = icon
-		picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		picture.custom_minimum_size = Vector2(28.0, 28.0)
-		picture.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		picture.name = "Icon"
-		row.add_child(picture)
-	row.add_child(stat[0].get_parent())
+	chip.add_theme_stylebox_override("panel", DL.box(color, Color.TRANSPARENT, 5, 0, 0))
+	var style:= chip.get_theme_stylebox("panel") as StyleBoxFlat
+	style.content_margin_left = 4
+	style.content_margin_right = 4
+	style.content_margin_top = 0
+	style.content_margin_bottom = 0
+	chip.add_child(DL.label(text, 8, Color.WHITE, "bold"))
 	return chip
 
 
-func _build_hud() -> void:
-	_hud = Control.new()
-	ScreenFactory.full_rect(_hud)
-	_hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(_hud)
-	# Transparent layout strip: widgets are grouped as separate glass chips, not one dashboard bar.
-	var panel := PanelContainer.new()
-	_hud_panel = panel
-	panel.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
-	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	panel.minimum_size_changed.connect(_layout_world)
-	panel.resized.connect(_layout_world)
-	panel.anchor_right = 1.0
-	panel.offset_left = 26.0
-	panel.offset_top = 16.0
-	panel.offset_right = -26.0
-	panel.offset_bottom = 92.0
-	_hud.add_child(panel)
-	var column := VBoxContainer.new()
-	_hud_column = column
-	column.alignment = BoxContainer.ALIGNMENT_CENTER
-	column.add_theme_constant_override("separation", 6)
-	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	panel.add_child(column)
-	var row := HBoxContainer.new()
-	_hud_row = row
-	row.alignment = BoxContainer.ALIGNMENT_BEGIN
-	row.add_theme_constant_override("separation", 12)
-	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	column.add_child(row)
-	var score := _make_stat(ScreenFactory.SUBTLE, ScreenFactory.TEXT)
-	var stage := _make_stat(ScreenFactory.SUBTLE, ScreenFactory.TEXT)
-	var lives := _make_stat(ScreenFactory.SUBTLE, ScreenFactory.CORAL)
-	_score_caption = score[0]
-	_score_label = score[1]
-	_stage_caption = stage[0]
-	_stage_label = stage[1]
-	_lives_caption = lives[0]
-	_lives_label = lives[1]
-	_hud_chips = [
-		_make_chip(ENERGY_ICON, score, ScreenFactory.CYAN),
-		_make_chip(null, stage, ScreenFactory.VIOLET),
-		_make_chip(RUNNER_ART, lives, ScreenFactory.CORAL),
-	]
-	# Stage progress as segmented pips next to the stage number.
-	_stage_pips = Control.new()
-	_stage_pips.custom_minimum_size = Vector2(34.0, 26.0)
-	_stage_pips.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	_stage_pips.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_stage_pips.draw.connect(_draw_stage_pips)
-	(_stage_label.get_parent().get_parent() as HBoxContainer).add_child(_stage_pips)
-	for chip: PanelContainer in _hud_chips:
-		row.add_child(chip)
-	_power_label = ScreenFactory.medium_label("", 14, Color("c9d6e6"))
-	_power_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_power_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_power_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_power_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_power_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	_power_label.add_theme_color_override("font_outline_color", Color(0.0, 0.0, 0.0, 0.6))
-	_power_label.add_theme_constant_override("outline_size", 4)
-	row.add_child(_power_label)
-	_pause_button = ScreenFactory.button("", 104.0)
-	_pause_button.custom_minimum_size.y = 40.0
-	_pause_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	_pause_button.mouse_filter = Control.MOUSE_FILTER_STOP
-	_pause_button.icon = _pause_icon()
-	_pause_button.add_theme_constant_override("h_separation", 10)
-	_pause_button.add_theme_color_override("icon_normal_color", ScreenFactory.CYAN)
-	_pause_button.add_theme_color_override("icon_hover_color", Color.WHITE)
-	_pause_button.add_theme_color_override("icon_focus_color", Color.WHITE)
-	_pause_button.pressed.connect(_toggle_pause)
-	row.add_child(_pause_button)
-	_stage_banner = ScreenFactory.display_label("", 34, ScreenFactory.TEXT, "heading")
-	_stage_banner.set_anchors_preset(Control.PRESET_CENTER)
-	_stage_banner.position = Vector2(-260.0, -44.0)
-	_stage_banner.size = Vector2(520.0, 88.0)
-	_stage_banner.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_stage_banner.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_stage_banner.add_theme_color_override("font_outline_color", Color(ScreenFactory.CYAN, 0.35))
-	_stage_banner.add_theme_constant_override("outline_size", 6)
-	# Full-width holo band with bright rims: a "STAGE CLEAR" broadcast, not a card.
-	var banner_style := ScreenFactory.style_box(Color(0.03, 0.05, 0.08, 0.9), Color(ScreenFactory.CYAN, 0.7), 0, 0)
-	banner_style.border_width_top = 2
-	banner_style.border_width_bottom = 2
-	banner_style.expand_margin_left = 2000.0
-	banner_style.expand_margin_right = 2000.0
-	banner_style.shadow_color = Color(ScreenFactory.CYAN, 0.18)
-	banner_style.shadow_size = 24
-	_stage_banner.add_theme_stylebox_override("normal", banner_style)
-	_stage_banner.visible = false
-	_stage_banner.visibility_changed.connect(func() -> void:
-		if not _stage_banner.visible or ScreenFactory.reduced_motion():
-			return
-		_stage_banner.pivot_offset = _stage_banner.size * 0.5
-		_stage_banner.scale = Vector2(1.0, 0.2)
-		_stage_banner.modulate.a = 0.0
-		var tween := create_tween().set_parallel(true)
-		tween.tween_property(_stage_banner, "scale", Vector2.ONE, 0.32).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-		tween.tween_property(_stage_banner, "modulate:a", 1.0, 0.18)
-	)
-	_hud.add_child(_stage_banner)
-	_hud.visible = false
-	_hud.visibility_changed.connect(func() -> void:
-		_arena_frame.visible = _hud.visible
-		if _hud.visible:
-			_play_transition()
-	)
 
 
-func _pause_icon() -> ImageTexture:
-	var image := Image.create(18, 18, false, Image.FORMAT_RGBA8)
-	image.fill(Color.TRANSPARENT)
-	image.fill_rect(Rect2i(3, 2, 4, 14), Color.WHITE)
-	image.fill_rect(Rect2i(11, 2, 4, 14), Color.WHITE)
-	return ImageTexture.create_from_image(image)
 
-
-func _draw_stage_pips() -> void:
-	var total := StageCatalog.count()
-	var gap := 4.0
-	var width := (_stage_pips.size.x - gap * float(total - 1)) / float(total)
-	for index: int in total:
-		var rect := Rect2(Vector2(index * (width + gap), _stage_pips.size.y * 0.5 - 3.0), Vector2(width, 6.0))
-		var done := index <= _stage_index
-		_stage_pips.draw_rect(rect, Color(ScreenFactory.CYAN, 0.95) if done else Color(1.0, 1.0, 1.0, 0.12))
-		if index == _stage_index:
-			_stage_pips.draw_rect(rect.grow(2.0), Color(ScreenFactory.CYAN, 0.25), false, 1.0)
-
-
-## Number punch: scale kick + colour flash whenever a HUD value changes.
-func _punch(label: Label, flash: Color) -> void:
-	if ScreenFactory.reduced_motion() or not label.is_visible_in_tree():
+func _ensure_jam_screen() -> void :
+	if _jam_screen != null:
 		return
-	label.pivot_offset = Vector2(0.0, label.size.y * 0.5)
-	label.scale = Vector2(1.22, 1.22)
-	label.modulate = flash
-	var tween := label.create_tween().set_parallel(true)
-	tween.tween_property(label, "scale", Vector2.ONE, 0.28).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	tween.tween_property(label, "modulate", Color.WHITE, 0.3)
+	_backdrop.texture = DL.tex(BACKDROP_PATH)
+	_build_jam_screen()
+	move_child(_jam_screen, _backdrop_dim.get_index() + 1)
+	_jam_screen.visible = false
+	_apply_tuning()
 
 
-func _hud_divider() -> StyleBoxLine:
-	var line := StyleBoxLine.new()
-	line.color = Color("2c3440")
-	line.vertical = true
-	line.thickness = 1
-	line.grow_begin = -6.0
-	line.grow_end = -6.0
-	return line
+func _build_jam_screen() -> void :
+	_jam_screen = Control.new()
+	_jam_screen.name = "JamScreen"
+	DL.full_rect(_jam_screen)
+	_jam_screen.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_jam_screen)
+	_build_ambient()
+	_build_topbar()
+	_build_lights()
+	_build_left_column()
+	_build_center()
+	_build_backlog()
 
 
-func _menu_heading(content: VBoxContainer, font_size: int, color: Color) -> Label:
-	var heading := ScreenFactory.display_label("", font_size, color, "title")
-	heading.add_theme_color_override("font_shadow_color", Color(0.0, 0.02, 0.06, 0.8))
-	heading.add_theme_constant_override("shadow_offset_y", 4)
-	heading.material = _chrome_material(float(font_size) * 1.3)
-	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	heading.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	heading.custom_minimum_size.x = 360.0
-	content.add_child(heading)
-	content.add_child(ScreenFactory.spacer(14.0))
-	content.add_child(ScreenFactory.accent_rule(32.0, color))
-	content.add_child(ScreenFactory.spacer(24.0))
-	return heading
+func _build_lights() -> void :
+	var wire:= Line2D.new()
+	wire.width = 2.0
+	wire.default_color = Color(0.12, 0.09, 0.07, 0.95)
+	var points:= PackedVector2Array()
+	for i: int in 65:
+		var x:= i * 20.0
+		points.append(Vector2(x, 4.0 + 6.0 * absf(sin(x / 160.0 * PI))))
+	wire.points = points
+	_jam_screen.add_child(wire)
+	var colors:= [Color("ffd27a"), Color("ff9fb0"), Color("9fe3ff"), Color("b6ffa8"), Color("ffcf6b")]
+	for i: int in 32:
+		var x:= 20.0 + i * 40.0
+		var bulb:= Sprite2D.new()
+		bulb.texture = FX.tex("light_01")
+		bulb.position = Vector2(x, 9.0 + 6.0 * absf(sin(x / 160.0 * PI)))
+		bulb.scale = Vector2(0.3, 0.3)
+		var material:= CanvasItemMaterial.new()
+		material.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+		bulb.material = material
+		bulb.self_modulate = colors[i % colors.size()]
+		_jam_screen.add_child(bulb)
+		_lights.append(bulb)
 
 
-func _build_pause_screen() -> void:
-	_pause_screen = _make_overlay()
-	add_child(_pause_screen)
-	var panel := _center_panel(_pause_screen, Vector2(460.0, 420.0), ScreenFactory.CYAN)
-	_pause_panel = panel
-	panel.z_index = 1
-	var content := VBoxContainer.new()
-	content.alignment = BoxContainer.ALIGNMENT_CENTER
-	content.add_theme_constant_override("separation", 0)
-	panel.add_child(content)
-	_pause_title = _menu_heading(content, 34, ScreenFactory.TEXT)
-	var actions := MenuListType.new()
-	_pause_menu = actions
-	actions.item_font_size = 21
-	actions.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	content.add_child(actions)
-	_resume_button = ScreenFactory.button("", 280.0)
-	ScreenFactory.primary(_resume_button)
-	_resume_button.pressed.connect(_toggle_pause)
-	actions.add_child(_resume_button)
-	_restart_button = ScreenFactory.button("", 280.0)
-	_restart_button.pressed.connect(_request_destructive_action.bind("restart"))
-	actions.add_child(_restart_button)
-	_pause_title_button = ScreenFactory.button("", 280.0)
-	_pause_title_button.pressed.connect(_request_destructive_action.bind("title"))
-	actions.add_child(_pause_title_button)
-	var pause_frame := TextureRect.new()
-	_pause_frame = pause_frame
-	pause_frame.texture = PAUSE_FRAME
-	pause_frame.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	pause_frame.stretch_mode = TextureRect.STRETCH_SCALE
-	pause_frame.modulate.a = 0.12
-	pause_frame.set_anchors_preset(Control.PRESET_CENTER)
-	pause_frame.position = Vector2(-290.0, -270.0)
-	pause_frame.size = Vector2(580.0, 540.0)
-	pause_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	pause_frame.z_index = 0
-	pause_frame.visible = false
-	_pause_screen.add_child(pause_frame)
-	content.add_child(ScreenFactory.spacer(18.0))
-	var resume_hint := ScreenFactory.key_hint("Esc", "")
-	resume_hint.set_meta("locale_key", "pause.resume")
-	resume_hint.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	content.add_child(resume_hint)
-	ScreenFactory.install_modal_motion(_pause_screen, panel)
-	_pause_screen.visibility_changed.connect(func() -> void:
-		if _pause_screen.visible:
-			_pause_menu.play_intro(0.05)
-	)
-	_pause_screen.visible = false
+func _build_topbar() -> void :
+	_topbar = Panel.new()
+	_topbar.name = "TopBar"
+	var style:= DL.box(Color(0.06, 0.07, 0.13, 0.88), Color(0.45, 0.5, 0.75, 0.4), 18, 2, 0)
+	style.shadow_color = Color(0, 0, 0, 0.45)
+	style.shadow_size = 10
+	_topbar.add_theme_stylebox_override("panel", style)
+	_topbar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	DL.place(_topbar, Vector2(12, 16), Vector2(1256, 70))
+	_jam_screen.add_child(_topbar)
+
+	_clock_root = Control.new()
+	_clock_root.name = "AlarmClock"
+	_clock_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	DL.place(_clock_root, Vector2(18, 6), Vector2(66, 80))
+	_jam_screen.add_child(_clock_root)
+	_clock_root.pivot_offset = Vector2(33, 44)
+	_tex_rect(_ui("alarm_clock"), Vector2.ZERO, Vector2(66, 80), _clock_root)
+	_clock_hands = HudWidgets.ClockHands.new()
+	_clock_hands.position = Vector2(33, 46)
+	_clock_hands.radius = 20.0
+	_clock_root.add_child(_clock_hands)
+	var clock_text:= DL.vbox(1)
+	DL.place(clock_text, Vector2(92, 20), Vector2(190, 60))
+	_jam_screen.add_child(clock_text)
+	var clock_line:= DL.hbox(8)
+	clock_text.add_child(clock_line)
+	_day_label = _outlined(Loc.day_name("Fri"), 14, Color("ffcf6b"))
+	_day_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	clock_line.add_child(_day_label)
+	_clock_label = _outlined("18:00", 24, DL.TEXT)
+	clock_line.add_child(_clock_label)
+	_time_bar = DL.bar(Color("4fd1ff"), 8, 184)
+	clock_text.add_child(_time_bar)
+	_hours_label = DL.label("", 11, Color("aeb6cc"), "medium")
+	clock_text.add_child(_hours_label)
+
+	var energy_root:= Control.new()
+	energy_root.name = "EnergyGauge"
+	energy_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	DL.place(energy_root, Vector2(300, 22), Vector2(150, 62))
+	_jam_screen.add_child(energy_root)
+	_battery = HudWidgets.Battery.new()
+	_battery.position = Vector2(0, 0)
+	_battery.size = Vector2(118, 38)
+	energy_root.add_child(_battery)
+	_energy_label = _outlined(I18n.t("hud.energy", {"n": 100}), 13, DL.TEXT)
+	_energy_label.position = Vector2(2, 40)
+	energy_root.add_child(_energy_label)
+
+	_hype_root = Control.new()
+	_hype_root.name = "HypeMeter"
+	_hype_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	DL.place(_hype_root, Vector2(470, 20), Vector2(190, 60))
+	_hype_root.pivot_offset = Vector2(95, 30)
+	_jam_screen.add_child(_hype_root)
+	var pill:= _tex_rect(_ui("glossy_pill"), Vector2(30, 4), Vector2(152, 52), _hype_root)
+	pill.modulate = Color("ff9f43")
+	_add_glow(Vector2(32, 32), 96.0, Color(1, 0.5, 0.15, 0.75), _hype_root)
+	var flame_icon:= _tex_rect(DL.tex(ICON_DIR + "stat_hype.png"), Vector2(0, -2), Vector2(58, 58), _hype_root, TextureRect.STRETCH_KEEP_ASPECT_CENTERED)
+	flame_icon.name = "FlameIcon"
+	flame_icon.pivot_offset = Vector2(29, 50)
+	if not _reduced:
+		var flicker:= flame_icon.create_tween().set_loops()
+		flicker.tween_property(flame_icon, "scale", Vector2(0.94, 1.08), 0.28).set_trans(Tween.TRANS_SINE)
+		flicker.tween_property(flame_icon, "scale", Vector2(1.05, 0.95), 0.32).set_trans(Tween.TRANS_SINE)
+	_hype_flame = CPUParticles2D.new()
+	_hype_flame.texture = FX.tex("flame_03")
+	_hype_flame.position = Vector2(32, 44)
+	_hype_flame.amount = 16
+	_hype_flame.lifetime = 0.7
+	_hype_flame.direction = Vector2(0, -1)
+	_hype_flame.spread = 16.0
+	_hype_flame.gravity = Vector2(0, -60)
+	_hype_flame.initial_velocity_min = 20.0
+	_hype_flame.initial_velocity_max = 55.0
+	_hype_flame.scale_amount_min = 0.22
+	_hype_flame.scale_amount_max = 0.42
+	var flame_ramp:= Gradient.new()
+	flame_ramp.set_color(0, Color(1, 0.9, 0.4, 1))
+	flame_ramp.set_color(1, Color(1, 0.25, 0.1, 0))
+	_hype_flame.color_ramp = flame_ramp
+	var flame_mat:= CanvasItemMaterial.new()
+	flame_mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	_hype_flame.material = flame_mat
+	_hype_root.add_child(_hype_flame)
+	_hype_label = _outlined(I18n.t("hud.hype", {"n": 0}), 22, Color("fff4e0"), "title", Color("7a2e05"))
+	_hype_label.position = Vector2(64, 14)
+	_hype_root.add_child(_hype_label)
+
+	_jar_root = Control.new()
+	_jar_root.name = "BugJar"
+	_jar_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	DL.place(_jar_root, Vector2(684, 4), Vector2(50, 86))
+	_jar_root.pivot_offset = Vector2(25, 43)
+	_jam_screen.add_child(_jar_root)
+	_tex_rect(_ui("bug_jar"), Vector2.ZERO, Vector2(50, 86), _jar_root)
+	_jar_bugs = Control.new()
+	_jar_bugs.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_jar_bugs.position = Vector2(6, 24)
+	_jar_bugs.size = Vector2(38, 54)
+	_jar_root.add_child(_jar_bugs)
+	_stink = CPUParticles2D.new()
+	_stink.texture = FX.tex("smoke_07")
+	_stink.position = Vector2(25, 4)
+	_stink.amount = 8
+	_stink.lifetime = 1.6
+	_stink.direction = Vector2(0, -1)
+	_stink.spread = 25.0
+	_stink.gravity = Vector2(0, -25)
+	_stink.initial_velocity_min = 8.0
+	_stink.initial_velocity_max = 20.0
+	_stink.scale_amount_min = 0.14
+	_stink.scale_amount_max = 0.28
+	var stink_ramp:= Gradient.new()
+	stink_ramp.set_color(0, Color(0.55, 0.95, 0.35, 0.6))
+	stink_ramp.set_color(1, Color(0.55, 0.95, 0.35, 0.0))
+	_stink.color_ramp = stink_ramp
+	_stink.emitting = false
+	_jar_root.add_child(_stink)
+	var jar_text:= DL.vbox(0)
+	DL.place(jar_text, Vector2(742, 22), Vector2(160, 60))
+	_jam_screen.add_child(jar_text)
+	_bugs_label = _outlined(I18n.t("hud.bugs", {"n": 0}), 24, DL.TEXT)
+	jar_text.add_child(_bugs_label)
+	_smell_label = DL.label(I18n.t("hud.smell", {"level": I18n.t("hud.smell.low")}), 12, DL.MUTED, "bold")
+	jar_text.add_child(_smell_label)
+
+	_theme_root = Control.new()
+	_theme_root.name = "ThemeSticker"
+	_theme_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	DL.place(_theme_root, Vector2(906, 10), Vector2(282, 82))
+	_jam_screen.add_child(_theme_root)
+	_theme_sticker = _tex_rect(_ui("holo_sticker"), Vector2.ZERO, Vector2(282, 82), _theme_root)
+	var theme_col:= DL.vbox(0)
+	DL.place(theme_col, Vector2(26, 12), Vector2(232, 60))
+	_theme_root.add_child(theme_col)
+	var theme_line:= DL.hbox(6)
+	theme_col.add_child(theme_line)
+	theme_line.add_child(_outlined(I18n.t("hud.theme"), 12, Color("fff6c9"), "title", Color("2a1650")))
+	_theme_tags = DL.hbox(4)
+	theme_line.add_child(_theme_tags)
+	_theme_label = _outlined("", 20, Color.WHITE, "title", Color("2a1650"))
+	_theme_label.clip_text = true
+	_theme_label.custom_minimum_size = Vector2(228, 0)
+	theme_col.add_child(_theme_label)
+	var pause:= DL.button("II", "secondary", 18)
+	pause.name = "PauseButton"
+	pause.tooltip_text = I18n.t("hud.menu_tooltip")
+	DL.place(pause, Vector2(1204, 26), Vector2(50, 50))
+	pause.pressed.connect(_open_pause)
+	AudioDirector.register_button(pause)
+	_jam_screen.add_child(pause)
 
 
-func _build_confirmation_screen() -> void:
-	_confirm_screen = _make_overlay()
-	_confirm_screen.z_index = 60
-	add_child(_confirm_screen)
-	var panel := _center_panel(_confirm_screen, Vector2(520.0, 300.0), ScreenFactory.CORAL)
-	_confirm_panel = panel
-	var content := VBoxContainer.new()
-	content.alignment = BoxContainer.ALIGNMENT_CENTER
-	content.add_theme_constant_override("separation", 0)
-	panel.add_child(content)
-	var warning := ScreenFactory.display_label("!", 22, ScreenFactory.CORAL, "title")
-	warning.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var warning_style := ScreenFactory.style_box(Color(ScreenFactory.CORAL, 0.12), Color(ScreenFactory.CORAL, 0.6), 18, 2)
-	warning_style.set_content_margin_all(0.0)
-	warning.add_theme_stylebox_override("normal", warning_style)
-	warning.custom_minimum_size = Vector2(36.0, 36.0)
-	warning.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	warning.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	content.add_child(warning)
-	content.add_child(ScreenFactory.spacer(14.0))
-	_confirm_title = ScreenFactory.display_label("", 26, ScreenFactory.TEXT, "heading")
-	_confirm_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	content.add_child(_confirm_title)
-	content.add_child(ScreenFactory.spacer(10.0))
-	_confirm_message = ScreenFactory.label("", 16, ScreenFactory.MUTED)
-	_confirm_message.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_confirm_message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_confirm_message.custom_minimum_size.x = 400.0
-	content.add_child(_confirm_message)
-	content.add_child(ScreenFactory.spacer(28.0))
-	var actions := HBoxContainer.new()
-	actions.alignment = BoxContainer.ALIGNMENT_CENTER
-	actions.add_theme_constant_override("separation", 18)
-	content.add_child(actions)
-	_confirm_accept_button = ScreenFactory.button("", 190.0)
-	_confirm_accept_button.add_theme_color_override("font_color", ScreenFactory.CORAL)
-	_confirm_accept_button.add_theme_color_override("font_focus_color", Color("ffd2cc"))
-	_confirm_accept_button.add_theme_stylebox_override("normal", ScreenFactory.plate(Color(0.16, 0.08, 0.09, 0.92), Color(ScreenFactory.CORAL, 0.45)))
-	_confirm_accept_button.add_theme_stylebox_override("hover", ScreenFactory.plate(Color(0.24, 0.11, 0.12, 0.96), ScreenFactory.CORAL, Color(ScreenFactory.CORAL, 0.25)))
-	_confirm_accept_button.add_theme_stylebox_override("focus", ScreenFactory._plate_focus(ScreenFactory.CORAL))
-	_confirm_accept_button.pressed.connect(_confirm_destructive_action)
-	actions.add_child(_confirm_accept_button)
-	_confirm_cancel_button = ScreenFactory.button("", 190.0)
-	ScreenFactory.primary(_confirm_cancel_button)
-	_confirm_cancel_button.pressed.connect(_cancel_destructive_action)
-	actions.add_child(_confirm_cancel_button)
-	ScreenFactory.install_modal_motion(_confirm_screen, panel)
-	_confirm_screen.visible = false
+func _build_left_column() -> void :
+	_cam_panel = PanelContainer.new()
+	_cam_panel.name = "Webcam"
+	var frame_style:= DL.box(Color(0.05, 0.06, 0.12, 1.0), Color("7b88c9"), 16, 3, 0)
+	frame_style.shadow_color = Color(0.3, 0.4, 1.0, 0.25)
+	frame_style.shadow_size = 12
+	_cam_panel.add_theme_stylebox_override("panel", frame_style)
+	_cam_panel.clip_contents = true
+	_cam_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	DL.place(_cam_panel, Vector2(14, 100), Vector2(286, 236))
+	_jam_screen.add_child(_cam_panel)
+	var cam:= Control.new()
+	cam.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cam.clip_contents = true
+	_cam_panel.add_child(cam)
+	var cam_grad:= GradientTexture2D.new()
+	cam_grad.fill_from = Vector2(0, 0)
+	cam_grad.fill_to = Vector2(0, 1)
+	var cam_ramp:= Gradient.new()
+	cam_ramp.set_color(0, Color("1c1f4a"))
+	cam_ramp.set_color(1, Color("4a2a5e"))
+	cam_grad.gradient = cam_ramp
+	_tex_rect(cam_grad, Vector2(3, 3), Vector2(280, 230), cam)
+	for i: int in 7:
+		_add_glow(Vector2(30 + i * 38, 34 + (i * 37) % 80), 34.0 + (i % 3) * 16.0, Color.from_hsv(0.08 + i * 0.11, 0.5, 1.0, 0.4), cam)
+	_portrait = _tex_rect(null, Vector2(28, 12), Vector2(230, 224), cam, TextureRect.STRETCH_KEEP_ASPECT_CENTERED)
+	_portrait.pivot_offset = Vector2(115, 224)
+	var live:= DL.hbox(6)
+	live.position = Vector2(14, 12)
+	cam.add_child(live)
+	_live_dot = Panel.new()
+	_live_dot.custom_minimum_size = Vector2(12, 12)
+	_live_dot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_live_dot.add_theme_stylebox_override("panel", DL.box(Color("ff3b4e"), Color.TRANSPARENT, 6, 0, 0))
+	live.add_child(_live_dot)
+	live.add_child(_outlined(I18n.t("hud.live"), 14, Color.WHITE))
+	_status_row = DL.hbox(4)
+	_status_row.position = Vector2(84, 12)
+	cam.add_child(_status_row)
+	_buddy_cam = BuddyCam.new()
+	_buddy_cam.name = "BuddyCam"
+	_buddy_cam.reduced_motion = _reduced
+	_buddy_cam.position = Vector2(196, 8)
+	cam.add_child(_buddy_cam)
+	var band:= PanelContainer.new()
+	band.add_theme_stylebox_override("panel", DL.box(Color(0.03, 0.03, 0.08, 0.8), Color.TRANSPARENT, 0, 0, 8))
+	band.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	band.position = Vector2(3, 180)
+	band.size = Vector2(280, 53)
+	band.custom_minimum_size = Vector2(280, 53)
+	cam.add_child(band)
+	var band_col:= DL.vbox(0)
+	band.add_child(band_col)
+	_mood_label = _outlined(I18n.t("hud.mood.focused.title"), 16, DL.TEXT)
+	band_col.add_child(_mood_label)
+	_mood_sub = DL.label("", 11, Color("c8cde0"), "medium")
+	_mood_sub.clip_text = true
+	_mood_sub.custom_minimum_size = Vector2(262, 0)
+	band_col.add_child(_mood_sub)
+
+	_gear_row = DL.hbox(9)
+	_gear_row.name = "GearRow"
+	DL.place(_gear_row, Vector2(16, 346), Vector2(282, 90))
+	_jam_screen.add_child(_gear_row)
+
+	_score_card = PanelContainer.new()
+	_score_card.name = "EstimatePanel"
+	var paper:= DL.box(Color("f4ead2"), Color("d9c9a3"), 6, 2, 10)
+	paper.shadow_color = Color(0, 0, 0, 0.4)
+	paper.shadow_size = 8
+	paper.shadow_offset = Vector2(2, 4)
+	_score_card.add_theme_stylebox_override("panel", paper)
+	_score_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	DL.place(_score_card, Vector2(22, 454), Vector2(270, 80))
+	_score_card.rotation = -0.015
+	_jam_screen.add_child(_score_card)
+	var est_row:= DL.hbox(10)
+	_score_card.add_child(est_row)
+	var star:= DL.icon(FX.tex("star_06"), 46)
+	star.modulate = Color("ffb400")
+	star.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	est_row.add_child(star)
+	var est_col:= DL.vbox(0)
+	est_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	est_row.add_child(est_col)
+	est_col.add_child(DL.label(I18n.t("hud.estimated_score"), 10, Color("8a7550"), "bold"))
+	_estimate_label = DL.label("0", 30, Color("2a2233"), "title")
+	est_col.add_child(_estimate_label)
+	_estimate_rank = _outlined("", 20, DL.TEAL, "title", Color("2a2233"))
+	_estimate_rank.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	est_row.add_child(_estimate_rank)
+	var tapes:= Control.new()
+	tapes.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	DL.place(tapes, Vector2(22, 454), Vector2(270, 80))
+	_jam_screen.add_child(tapes)
+	var tape_a:= _tex_rect(_ui("tape_strip"), Vector2(-24, 12), Vector2(64, 18), tapes)
+	tape_a.rotation = -0.4
+	var tape_b:= _tex_rect(_ui("tape_strip"), Vector2(222, -16), Vector2(70, 18), tapes)
+	tape_b.rotation = 0.5
 
 
-func _build_result_screen() -> void:
-	_result_screen = _make_overlay()
-	add_child(_result_screen)
-	var panel := _center_panel(_result_screen, Vector2(580.0, 610.0), ScreenFactory.CYAN)
-	_result_panel = panel
-	var content := VBoxContainer.new()
-	content.alignment = BoxContainer.ALIGNMENT_CENTER
-	content.add_theme_constant_override("separation", 0)
-	panel.add_child(content)
-	_result_title = _menu_heading(content, 36, ScreenFactory.TEXT)
-	_result_score_caption = ScreenFactory.display_label("", 12, ScreenFactory.SUBTLE, "eyebrow")
-	_result_score_caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	content.add_child(_result_score_caption)
-	# Big score with a glow halo, counted up when the debrief opens.
-	_result_score = ScreenFactory.display_label("", 76, ScreenFactory.TEXT, "title")
-	_result_score.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_result_score.add_theme_constant_override("line_spacing", -8)
-	_result_score.add_theme_color_override("font_shadow_color", Color(0.0, 0.02, 0.06, 0.8))
-	_result_score.add_theme_constant_override("shadow_offset_y", 5)
-	_result_score.material = _chrome_material(99.0)
-	# Soft energy halo behind the number (stylebox draws under the glyphs).
-	var halo := StyleBoxTexture.new()
-	halo.texture = ScreenFactory.radial_glow(Color.WHITE)
-	halo.modulate_color = Color(0.3, 0.55, 1.0, 0.4)
-	halo.expand_margin_left = 60.0
-	halo.expand_margin_right = 60.0
-	halo.expand_margin_top = 10.0
-	halo.expand_margin_bottom = 10.0
-	_result_score.add_theme_stylebox_override("normal", halo)
-	content.add_child(_result_score)
-	# Stats strip: stage progress pips + run time chip.
-	var stats := HBoxContainer.new()
-	stats.alignment = BoxContainer.ALIGNMENT_CENTER
-	stats.add_theme_constant_override("separation", 14)
-	content.add_child(stats)
-	_result_pips = Control.new()
-	_result_pips.custom_minimum_size = Vector2(72.0, 24.0)
-	_result_pips.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	_result_pips.draw.connect(_draw_result_pips)
-	stats.add_child(_result_pips)
-	_result_time = ScreenFactory.medium_label("", 15, ScreenFactory.TEXT)
-	_result_time.add_theme_stylebox_override("normal", ScreenFactory.glass_chip(Color.TRANSPARENT, Vector2(12.0, 4.0)))
-	stats.add_child(_result_time)
-	content.add_child(ScreenFactory.spacer(26.0))
-	_result_name_label = ScreenFactory.display_label("", 11, ScreenFactory.SUBTLE, "eyebrow")
-	_result_name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	content.add_child(_result_name_label)
-	content.add_child(ScreenFactory.spacer(8.0))
-	var form := HBoxContainer.new()
-	form.alignment = BoxContainer.ALIGNMENT_CENTER
-	form.add_theme_constant_override("separation", 14)
-	content.add_child(form)
-	_name_input = LineEdit.new()
-	_name_input.text = SaveStore.get_player_name()
-	_name_input.max_length = 18
-	_name_input.custom_minimum_size = Vector2(250.0, 46.0)
-	_name_input.alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_name_input.add_theme_font_size_override("font_size", 18)
-	_name_input.add_theme_font_override("font", load(ScreenFactory.FONT_MENU) as Font)
-	_name_input.add_theme_color_override("font_color", ScreenFactory.TEXT)
-	_name_input.add_theme_color_override("font_placeholder_color", ScreenFactory.SUBTLE)
-	_name_input.add_theme_color_override("caret_color", ScreenFactory.CYAN)
-	_name_input.add_theme_color_override("selection_color", Color(ScreenFactory.CYAN, 0.3))
-	# Inset "terminal" field: dark well with a glowing underline instead of a bordered box.
-	var field := ScreenFactory.style_box(Color(0.0, 0.0, 0.0, 0.35), Color(1.0, 1.0, 1.0, 0.18), 4, 0)
-	field.border_width_bottom = 2
-	_name_input.add_theme_stylebox_override("normal", field)
-	var field_focus := field.duplicate() as StyleBoxFlat
-	field_focus.border_color = ScreenFactory.CYAN
-	field_focus.bg_color = Color(ScreenFactory.CYAN, 0.08)
-	field_focus.shadow_color = Color(ScreenFactory.CYAN, 0.2)
-	field_focus.shadow_size = 10
-	_name_input.add_theme_stylebox_override("focus", field_focus)
-	form.add_child(_name_input)
-	_submit_button = ScreenFactory.button("", 150.0)
-	form.add_child(_submit_button)
-	_submit_button.pressed.connect(_submit_score)
-	content.add_child(ScreenFactory.spacer(6.0))
-	_result_status = ScreenFactory.label("", 13, ScreenFactory.CYAN)
-	_result_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_result_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_result_status.custom_minimum_size = Vector2(440.0, 22.0)
-	content.add_child(_result_status)
-	content.add_child(ScreenFactory.spacer(16.0))
-	var actions := HBoxContainer.new()
-	actions.alignment = BoxContainer.ALIGNMENT_CENTER
-	actions.add_theme_constant_override("separation", 18)
-	content.add_child(actions)
-	_play_again_button = ScreenFactory.button("", 210.0)
-	ScreenFactory.primary(_play_again_button)
-	_play_again_button.pressed.connect(_start_new_run)
-	actions.add_child(_play_again_button)
-	var standings := ScreenFactory.button("", 210.0)
-	standings.custom_minimum_size.y = 52.0
-	standings.pressed.connect(_show_leaderboard)
-	standings.set_meta("locale_key", "menu.leaderboard")
-	actions.add_child(standings)
-	content.add_child(ScreenFactory.spacer(10.0))
-	_result_title_button = ScreenFactory.quiet_button("", 14)
-	_result_title_button.add_theme_color_override("font_color", ScreenFactory.MUTED)
-	_result_title_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	_result_title_button.pressed.connect(_show_title)
-	content.add_child(_result_title_button)
-	ScreenFactory.install_modal_motion(_result_screen, panel)
-	_result_screen.visibility_changed.connect(_play_result_reveal)
-	_result_screen.visible = false
+	_chat = LiveChat.new()
+	_chat.reduced_motion = _reduced
+	DL.place(_chat, Vector2(14, 542), Vector2(286, 168))
+	_jam_screen.add_child(_chat)
+	_combo_panel = _chat
 
 
-## Debrief reveal: the score counts up with a settle kick, then the stage pips light up.
-func _play_result_reveal() -> void:
-	if not _result_screen.visible:
-		return
-	_result_pips.queue_redraw()
-	if ScreenFactory.reduced_motion():
-		_result_reveal = 1.0
-		_refresh_result_texts()
-		return
-	_result_reveal = 0.0
-	var tween := create_tween()
-	tween.tween_method(_set_result_reveal, 0.0, 1.0, 0.95).set_delay(0.15).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	tween.tween_callback(func() -> void:
-		_result_score.pivot_offset = _result_score.size * 0.5
-		_result_score.scale = Vector2(1.12, 1.12)
-		_result_score.create_tween().tween_property(_result_score, "scale", Vector2.ONE, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	)
+func _build_center() -> void :
+	var crt_pos:= Vector2(310, 92)
+	var crt_size:= Vector2(652, 421)
+	_crt_glow = _add_glow(crt_pos + crt_size * 0.5, 760.0, Color(0.35, 0.6, 1.0, 0.5), _jam_screen)
+	var hole:= Rect2(crt_pos + Vector2(crt_size.x * 0.123, crt_size.y * 0.1125), 
+		Vector2(crt_size.x * (0.871 - 0.123), crt_size.y * (0.8234 - 0.1125)))
+	var screen_bg:= ColorRect.new()
+	screen_bg.color = Color("0b1020")
+	screen_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	screen_bg.position = hole.position - Vector2(6, 6)
+	screen_bg.size = hole.size + Vector2(12, 12)
+	_jam_screen.add_child(screen_bg)
+	_screen_area = Control.new()
+	_screen_area.name = "Screen"
+	_screen_area.clip_contents = true
+	_screen_area.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_screen_area.position = hole.position - Vector2(4, 4)
+	_screen_area.size = hole.size + Vector2(8, 8)
+	_jam_screen.add_child(_screen_area)
+	_preview = BuildPreview.new()
+	DL.full_rect(_preview)
+	_screen_area.add_child(_preview)
+	var scan:= HudWidgets.Scanlines.new()
+	DL.full_rect(scan)
+	_screen_area.add_child(scan)
+	_empty_label = _outlined(I18n.t("hud.empty_project"), 17, Color(1, 1, 1, 0.92))
+	_empty_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_empty_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	DL.full_rect(_empty_label)
+	_empty_label.offset_top = -40
+	_screen_area.add_child(_empty_label)
+	_bug_layer = Control.new()
+	_bug_layer.name = "BugLayer"
+	DL.full_rect(_bug_layer)
+	_bug_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_screen_area.add_child(_bug_layer)
+	_bash = BugBash.new()
+	DL.full_rect(_bash)
+	_bash.fx_layer = _fx_layer
+	_bash.hit_requested.connect(_on_bash_hit_requested)
+	_bash.finished.connect(_on_bash_finished)
+	_screen_area.add_child(_bash)
+	_crt = _tex_rect(_ui("crt_bezel"), crt_pos, crt_size, _jam_screen)
+	_crt.name = "CrtBezel"
+	_crt.pivot_offset = crt_size * 0.5
+	_build_label = DL.label("", 13, Color("5a4632"), "title")
+	_build_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_build_label.clip_text = true
+	DL.place(_build_label, Vector2(hole.position.x + 30, crt_pos.y + 16), Vector2(hole.size.x - 60, 20))
+	_jam_screen.add_child(_build_label)
+
+	_streak_badge = PanelContainer.new()
+	_streak_badge.name = "StreakBadge"
+	_streak_badge.add_theme_stylebox_override("panel", DL.box(Color("3a1405"), Color("ff9f43"), 16, 2, 5))
+	_streak_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	DL.place(_streak_badge, Vector2(328, 500), Vector2(136, 28))
+	_jam_screen.add_child(_streak_badge)
+	_streak_label = _outlined(I18n.t("hud.no_streak"), 13, Color("ffd9a0"))
+	_streak_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_streak_badge.add_child(_streak_label)
+	_synergy_row = DL.hbox(5)
+	_synergy_row.name = "SynergyRow"
+	DL.place(_synergy_row, Vector2(472, 502), Vector2(480, 24))
+	_jam_screen.add_child(_synergy_row)
+
+	var tray:= Panel.new()
+	tray.add_theme_stylebox_override("panel", DL.box(Color(0.08, 0.08, 0.13, 0.94), Color(1, 1, 1, 0.12), 16, 2, 0))
+	tray.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	DL.place(tray, Vector2(312, 524), Vector2(648, 92))
+	_jam_screen.add_child(tray)
+	_actions_row = Control.new()
+	_actions_row.name = "Keyboard"
+	_actions_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	DL.place(_actions_row, Vector2(320, 528), Vector2(634, 84))
+	_jam_screen.add_child(_actions_row)
+	for index: int in DevContent.ACTION_ORDER.size():
+		var action_id:= str(DevContent.ACTION_ORDER[index])
+		var button:= _keycap(action_id, index)
+		button.position = Vector2(index * KEY_STEP, 0)
+		_actions_row.add_child(button)
+		_action_buttons[action_id] = button
+
+	var log_panel:= PanelContainer.new()
+	log_panel.name = "Devlog"
+	var term:= DL.box(Color(0.02, 0.05, 0.05, 0.95), Color("2fbf8a"), 12, 2, 8)
+	term.shadow_color = Color(0.2, 1.0, 0.6, 0.18)
+	term.shadow_size = 10
+	log_panel.add_theme_stylebox_override("panel", term)
+	log_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	DL.place(log_panel, Vector2(312, 622), Vector2(648, 90))
+	_jam_screen.add_child(log_panel)
+	var log_column:= DL.vbox(1)
+	log_panel.add_child(log_column)
+	var head:= DL.hbox(8)
+	log_column.add_child(head)
+	head.add_child(DL.label("> devlog.txt", 12, Color("6fffc0"), "bold"))
+	_hint_label = DL.label("", 12, Color("9fd8c0"), "medium")
+	_hint_label.clip_text = true
+	_hint_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_hint_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	head.add_child(_hint_label)
+	_log_box = DL.vbox(0)
+	log_column.add_child(_log_box)
+
+	_toast = TextureRect.new()
+	_toast.name = "Toast"
+	_toast.texture = _ui("holo_sticker")
+	_toast.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_toast.stretch_mode = TextureRect.STRETCH_SCALE
+	_toast.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_toast.size = Vector2(440, 72)
+	_toast_label = _outlined("", 19, Color.WHITE, "title", Color("2a1650"))
+	_toast_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_toast_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_toast_label.clip_text = true
+	DL.full_rect(_toast_label)
+	_toast_label.offset_left = 28
+	_toast_label.offset_right = -28
+	_toast.add_child(_toast_label)
+	_toast.visible = false
+	_jam_screen.add_child(_toast)
 
 
-func _set_result_reveal(value: float) -> void:
-	_result_reveal = value
-	var parts := _stat_parts("result.score", "score", str(roundi(float(_run_score) * value)))
-	_result_score.text = parts[1]
-	_result_pips.queue_redraw()
+func _keycap(action_id: String, index: int) -> Button:
+	var data: Dictionary = DevContent.ACTIONS[action_id]
+	var color: Color = ACTION_COLORS[action_id]
+	var button:= Button.new()
+	button.name = "Action_" + action_id
+	button.size = Vector2(KEY_W, 84)
+	button.custom_minimum_size = Vector2(KEY_W, 84)
+	button.focus_mode = Control.FOCUS_ALL
+	button.flat = true
+	for style: String in ["normal", "hover", "pressed", "disabled"]:
+		button.add_theme_stylebox_override(style, StyleBoxEmpty.new())
+	button.add_theme_stylebox_override("focus", DL.box(Color.TRANSPARENT, DL.YELLOW, 14, 2, 0))
+	var glow:= _add_glow(Vector2(KEY_W * 0.5, 66), 110.0, color, button)
+	glow.name = "Glow"
+	glow.modulate.a = 0.25
+	var cap:= Control.new()
+	cap.name = "Cap"
+	cap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cap.position = Vector2(0, 2)
+	cap.size = Vector2(KEY_W, 78)
+	button.add_child(cap)
+	var cap_tex:= _tex_rect(_ui("keycap_base"), Vector2.ZERO, Vector2(KEY_W, 78), cap)
+	cap_tex.name = "CapTex"
+	cap_tex.modulate = color.lightened(0.1)
+	var key:= _outlined(str(index + 1), 12, Color.WHITE, "title", color.darkened(0.6))
+	key.position = Vector2(12, 5)
+	cap.add_child(key)
+	var icon:= DL.icon(DL.tex(ICON_DIR + str(data.icon) + ".png"), 30)
+	icon.name = "Icon"
+	icon.position = Vector2(KEY_W * 0.5 - 15, 8)
+	icon.size = Vector2(30, 30)
+	cap.add_child(icon)
+	var name_label:= _outlined(Loc.action_name(action_id).to_upper(), 11, Color.WHITE, "title", color.darkened(0.6))
+	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	name_label.position = Vector2(2, 38)
+	name_label.size = Vector2(KEY_W - 4, 16)
+	name_label.clip_text = true
+	cap.add_child(name_label)
+	var cost:= DL.label("", 10, Color(1, 1, 1, 0.95), "bold")
+	cost.name = "Cost"
+	cost.add_theme_color_override("font_outline_color", color.darkened(0.65))
+	cost.add_theme_constant_override("outline_size", 4)
+	cost.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	cost.position = Vector2(2, 54)
+	cost.size = Vector2(KEY_W - 4, 14)
+	cap.add_child(cost)
+	button.pressed.connect(_on_action.bind(action_id))
+	button.mouse_entered.connect(_on_action_hover.bind(action_id, true))
+	button.mouse_exited.connect(_on_action_hover.bind(action_id, false))
+	button.focus_entered.connect(_on_action_hover.bind(action_id, true))
+	button.focus_exited.connect(_on_action_hover.bind(action_id, false))
+	return button
 
 
-func _draw_result_pips() -> void:
-	var total := StageCatalog.count()
-	var reached := _stage_index + 1 if _run_completed else _stage_index
-	var gap := 6.0
-	var width := (_result_pips.size.x - gap * float(total - 1)) / float(total)
-	for index: int in total:
-		var lit := clampf(_result_reveal * float(total) - float(index), 0.0, 1.0) if index < reached else 0.0
-		var rect := Rect2(Vector2(index * (width + gap), _result_pips.size.y * 0.5 - 4.0), Vector2(width, 8.0))
-		_result_pips.draw_rect(rect, Color(1.0, 1.0, 1.0, 0.1))
-		if lit > 0.0:
-			_result_pips.draw_rect(Rect2(rect.position, Vector2(rect.size.x * lit, rect.size.y)), ScreenFactory.CYAN)
-			_result_pips.draw_rect(rect.grow(3.0), Color(ScreenFactory.CYAN, 0.18 * lit), false, 2.0)
+func _build_backlog() -> void :
+	_board = Control.new()
+	_board.name = "Corkboard"
+	_board.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	DL.place(_board, Vector2(972, 98), Vector2(296, 456))
+	_jam_screen.add_child(_board)
+	_tex_rect(DL.tex(CORKBOARD_PATH), Vector2.ZERO, Vector2(296, 456), _board)
+	var header:= DL.hbox(6)
+	DL.place(header, Vector2(24, 18), Vector2(248, 30))
+	_board.add_child(header)
+	header.add_child(_outlined(I18n.t("hud.backlog"), 19, Color("fff1d6"), "title", Color("3a2412")))
+	header.add_child(DL.spacer())
+	_backlog_count = _outlined("", 12, Color("fff1d6"), "title", Color("3a2412"))
+	_backlog_count.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	header.add_child(_backlog_count)
+	_backlog_list = GridContainer.new()
+	_backlog_list.name = "Notes"
+	_backlog_list.columns = 2
+	_backlog_list.add_theme_constant_override("h_separation", 8)
+	_backlog_list.add_theme_constant_override("v_separation", 10)
+	_backlog_list.mouse_filter = Control.MOUSE_FILTER_PASS
+	_backlog_list.position = Vector2(20, 156)
+	_board.add_child(_backlog_list)
+	_rival_strip = RivalStrip.new()
+	_rival_strip.reduced_motion = _reduced
+	_rival_strip.position = Vector2(14, 50)
+	_board.add_child(_rival_strip)
+
+	_ship_button = Button.new()
+	_ship_button.name = "ShipButton"
+	_ship_button.flat = true
+	_ship_button.focus_mode = Control.FOCUS_ALL
+	for style: String in ["normal", "hover", "pressed", "disabled"]:
+		_ship_button.add_theme_stylebox_override(style, StyleBoxEmpty.new())
+	_ship_button.add_theme_stylebox_override("focus", DL.box(Color.TRANSPARENT, DL.YELLOW, 20, 2, 0))
+	DL.place(_ship_button, Vector2(1018, 562), Vector2(212, 150))
+	_ship_button.tooltip_text = I18n.t("hud.ship_tooltip")
+	_jam_screen.add_child(_ship_button)
+	_add_glow(Vector2(106, 60), 230.0, Color(1, 0.25, 0.2, 0.35), _ship_button).name = "ShipGlow"
+	_ship_cap = _tex_rect(_ui("ship_button"), Vector2(6, 2), Vector2(200, 146), _ship_button)
+	_ship_cap.pivot_offset = Vector2(100, 110)
+	var ship_row:= DL.hbox(4)
+	ship_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	DL.place(ship_row, Vector2(22, 20), Vector2(156, 48))
+	_ship_cap.add_child(ship_row)
+	var rocket:= DL.icon(_ui("rocket"), 30)
+	rocket.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	ship_row.add_child(rocket)
+	ship_row.add_child(_outlined(I18n.t("hud.ship_it"), 26, Color.WHITE, "title", Color("6b0610")))
+	_ship_note = DL.label("", 10, Color(1, 1, 1, 0.9), "bold")
+	_ship_note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_ship_note.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+	_ship_note.add_theme_constant_override("outline_size", 4)
+	DL.place(_ship_note, Vector2(16, 116), Vector2(168, 16))
+	_ship_cap.add_child(_ship_note)
+	_ship_button.pressed.connect(_on_ship_pressed)
+	_ship_button.mouse_entered.connect( func() -> void :
+		_hover_tick()
+		if not _reduced:
+			var tween:= _ship_cap.create_tween()
+			tween.tween_property(_ship_cap, "scale", Vector2(1.06, 1.06), 0.12).set_trans(Tween.TRANS_BACK))
+	_ship_button.mouse_exited.connect( func() -> void :
+		var tween:= _ship_cap.create_tween()
+		tween.tween_property(_ship_cap, "scale", Vector2.ONE, 0.12))
+	AudioDirector.register_button(_ship_button)
 
 
-func _build_leaderboard_screen() -> void:
-	_leaderboard_screen = _make_overlay()
-	add_child(_leaderboard_screen)
-	var panel := _center_panel(_leaderboard_screen, Vector2(700.0, 620.0), ScreenFactory.CYAN)
-	_leaderboard_panel = panel
-	var content := VBoxContainer.new()
-	content.add_theme_constant_override("separation", 0)
-	panel.add_child(content)
-	_leaderboard_title = _menu_heading(content, 34, ScreenFactory.TEXT)
-	_leaderboard_rows = VBoxContainer.new()
-	_leaderboard_rows.add_theme_constant_override("separation", 6)
-	_leaderboard_rows.custom_minimum_size = Vector2(600.0, 400.0)
-	_leaderboard_rows.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	content.add_child(_leaderboard_rows)
-	content.add_child(ScreenFactory.spacer(16.0))
-	var footer := HBoxContainer.new()
-	footer.alignment = BoxContainer.ALIGNMENT_CENTER
-	footer.add_theme_constant_override("separation", 18)
-	content.add_child(footer)
-	_leaderboard_back_button = ScreenFactory.button("", 200.0)
-	_leaderboard_back_button.pressed.connect(_show_title)
-	footer.add_child(_leaderboard_back_button)
-	footer.add_child(ScreenFactory.key_hint("Esc", ""))
-	ScreenFactory.install_modal_motion(_leaderboard_screen, panel)
-	_leaderboard_screen.visible = false
+func _build_ambient() -> void :
+	var motes:= CPUParticles2D.new()
+	motes.name = "DustMotes"
+	motes.texture = FX.tex("light_01")
+	motes.amount = 26
+	motes.lifetime = 9.0
+	motes.preprocess = 9.0
+	motes.position = Vector2(640, 360)
+	motes.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	motes.emission_rect_extents = Vector2(640, 360)
+	motes.direction = Vector2(0.2, -1)
+	motes.spread = 60.0
+	motes.gravity = Vector2(0, -3)
+	motes.initial_velocity_min = 4.0
+	motes.initial_velocity_max = 14.0
+	motes.scale_amount_min = 0.05
+	motes.scale_amount_max = 0.12
+	var ramp:= Gradient.new()
+	ramp.set_color(0, Color(1, 0.9, 0.7, 0.0))
+	ramp.add_point(0.5, Color(1, 0.9, 0.7, 0.35))
+	ramp.set_color(ramp.get_point_count() - 1, Color(1, 0.9, 0.7, 0.0))
+	motes.color_ramp = ramp
+	var material:= CanvasItemMaterial.new()
+	material.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	motes.material = material
+	_jam_screen.add_child(motes)
 
 
-func _make_overlay() -> Control:
-	var overlay := Control.new()
-	ScreenFactory.full_rect(overlay)
-	ScreenFactory.modal_backdrop(overlay)
-	return overlay
 
 
-func _center_panel(parent: Control, panel_size: Vector2, border: Color) -> PanelContainer:
-	var panel := ScreenFactory.holo_panel(border, Vector2(44.0, 34.0))
-	panel.set_anchors_preset(Control.PRESET_CENTER)
-	panel.position = -panel_size * 0.5
-	panel.size = panel_size
-	panel.custom_minimum_size = panel_size
-	parent.add_child(panel)
-	return panel
+func _note_size(count: int) -> Vector2:
+	var rows:= maxi(1, int(ceil(count / 2.0)))
+	var height:= minf(118.0, (288.0 - (rows - 1) * 10.0) / rows)
+	return Vector2(124, height)
 
 
-func _build_skip_tutorial_button() -> void:
-	_skip_tutorial_button = ScreenFactory.button("", 170.0)
-	_skip_tutorial_button.z_index = 81
-	_skip_tutorial_button.pressed.connect(_skip_tutorial)
-	_skip_tutorial_button.visible = false
-	add_child(_skip_tutorial_button)
+func _feature_card(entry: Dictionary, index: int, note_size: Vector2) -> Button:
+	var feature_id:= str(entry.id)
+	var data:= DevContent.feature(feature_id)
+	var focused:= feature_id == _sim.focus_id
+	var complete:= bool(entry.complete)
+	var card:= Button.new()
+	card.name = "Card_" + feature_id
+	card.custom_minimum_size = note_size
+	card.size = note_size
+	card.focus_mode = Control.FOCUS_NONE
+	card.flat = true
+	card.tooltip_text = Loc.feature_desc(feature_id)
+	for style: String in ["normal", "hover", "pressed", "focus"]:
+		card.add_theme_stylebox_override(style, StyleBoxEmpty.new())
+	card.pressed.connect(_on_focus_feature.bind(feature_id))
+	var paper:= Control.new()
+	paper.name = "Paper"
+	paper.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	paper.size = note_size
+	paper.pivot_offset = note_size * Vector2(0.5, 0.1)
+	var tilt: float = 0.0 if focused else [-0.035, 0.03, 0.02, -0.025, 0.04, -0.015][index % 6]
+	paper.rotation = tilt
+	paper.set_meta("tilt", tilt)
+	card.add_child(paper)
+	card.mouse_entered.connect( func() -> void :
+		_hover_tick()
+		if not _reduced:
+			var tween:= paper.create_tween().set_parallel(true)
+			tween.tween_property(paper, "rotation", 0.0, 0.12)
+			tween.tween_property(paper, "scale", Vector2(1.05, 1.05), 0.12).set_trans(Tween.TRANS_BACK))
+	card.mouse_exited.connect( func() -> void :
+		var tween:= paper.create_tween().set_parallel(true)
+		tween.tween_property(paper, "rotation", float(paper.get_meta("tilt", 0.0)), 0.15)
+		tween.tween_property(paper, "scale", Vector2.ONE, 0.15))
+	if focused:
+		var glow:= _add_glow(note_size * 0.5, note_size.x * 1.8, Color(1, 0.75, 0.3, 0.6), paper)
+		glow.name = "FocusGlow"
+	var tint: Color = NOTE_COLORS.get(str(data.tags[0]), Color("ffe28a"))
+	if complete:
+		tint = tint.lerp(Color("c9f7d8"), 0.5)
+	var sticky:= _tex_rect(_ui("sticky_note"), Vector2.ZERO, note_size, paper)
+	sticky.modulate = tint
+	var pin:= _tex_rect(_ui("push_pin"), Vector2(note_size.x * 0.5 - 8, -10), Vector2(16, 24), paper)
+	pin.modulate = (DevContent.TAG_COLORS.get(str(data.tags[0]), DL.RED) as Color).lightened(0.2)
+	var ink:= Color("2b2230")
+	var content:= DL.vbox(2)
+	content.position = Vector2(8, 13)
+	content.size = Vector2(note_size.x - 16, note_size.y - 18)
+	paper.add_child(content)
+	var top:= DL.hbox(4)
+	content.add_child(top)
+	top.add_child(DL.feature_sprite(feature_id, 24))
+	var name_label:= DL.wrap(DL.label(Loc.feature_name(feature_id), 11, ink, "title"))
+	name_label.custom_minimum_size = Vector2(note_size.x - 46, 0)
+	top.add_child(name_label)
+	var tag_row:= DL.hbox(3)
+	content.add_child(tag_row)
 
-
-func _build_touch_controls() -> void:
-	_touch_controls = Control.new()
-	_touch_controls.name = "TouchControls"
-	ScreenFactory.full_rect(_touch_controls)
-	_touch_controls.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_touch_controls.z_index = 45
-	_touch_controls.visible = false
-	_touch_controls.draw.connect(_draw_touch_joystick)
-	add_child(_touch_controls)
-
-
-func _draw_touch_joystick() -> void:
-	if _swipe_touch_id == -1 or _touch_controls == null:
-		return
-	var stick_scale := 1.35 if size.y > size.x * 1.15 else 1.0
-	var radius := 66.0 * stick_scale
-	var knob_radius := 26.0 * stick_scale
-	var origin := _swipe_origin
-	var offset := (_swipe_pos - origin).limit_length(radius * 0.65)
-	_touch_controls.draw_circle(origin, radius, Color(0.06, 0.08, 0.11, 0.42))
-	_touch_controls.draw_arc(origin, radius, 0.0, TAU, 56, Color(ScreenFactory.CYAN, 0.58), 2.5 * stick_scale, true)
-	for dir: Vector2 in [Vector2.UP, Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT]:
-		_touch_controls.draw_line(origin + dir * (radius * 0.72), origin + dir * (radius * 0.88), Color(ScreenFactory.CYAN, 0.5), 2.5 * stick_scale, true)
-	var knob := origin + offset
-	_touch_controls.draw_circle(knob, knob_radius, Color(ScreenFactory.CYAN, 0.38))
-	_touch_controls.draw_arc(knob, knob_radius, 0.0, TAU, 40, Color(ScreenFactory.CYAN, 0.88), 2.0 * stick_scale, true)
-
-
-func _ensure_gamepad_bindings() -> void:
-	var axes := {
-		"move_left": [JOY_AXIS_LEFT_X, -1.0],
-		"move_right": [JOY_AXIS_LEFT_X, 1.0],
-		"move_up": [JOY_AXIS_LEFT_Y, -1.0],
-		"move_down": [JOY_AXIS_LEFT_Y, 1.0],
-	}
-	for action: String in axes:
-		var motion := InputEventJoypadMotion.new()
-		motion.axis = axes[action][0]
-		motion.axis_value = axes[action][1]
-		InputMap.action_add_event(action, motion)
-	var buttons := {
-		"move_left": JOY_BUTTON_DPAD_LEFT,
-		"move_right": JOY_BUTTON_DPAD_RIGHT,
-		"move_up": JOY_BUTTON_DPAD_UP,
-		"move_down": JOY_BUTTON_DPAD_DOWN,
-		"pause": JOY_BUTTON_START,
-	}
-	for action: String in buttons:
-		var button := InputEventJoypadButton.new()
-		button.button_index = buttons[action]
-		InputMap.action_add_event(action, button)
-
-
-func _on_touch_direction(direction: Vector2i) -> void:
-	_set_input_method("touch")
-	if _world != null:
-		_world.request_player_direction(direction)
-
-
-func _set_input_method(method: String) -> void:
-	if method not in ["keyboard", "gamepad", "touch"]:
-		return
-	_input_method = method
-	if _tutorial_state == 0 and _tutorial != null and _tutorial.visible:
-		_tutorial.set_input_hint(_tutorial_input_hint())
-	if _touch_controls != null:
-		if method != "touch" or _screen != "game" or _pause_screen.visible or _tutorial.visible:
-			_clear_swipe()
-
-
-func _show_feedback(kind: String) -> void:
-	if _feedback_flash == null:
-		return
-	var colors := {
-		"reward": Color(0.5, 0.72, 1.0, 0.07),
-		"impact": Color(0.7, 0.8, 1.0, 0.10),
-		"damage": Color(1.0, 0.35, 0.3, 0.14),
-		"stage_clear": Color(0.75, 0.9, 1.0, 0.12),
-	}
-	_feedback_flash.color = colors.get(kind, Color(1.0, 1.0, 1.0, 0.12))
-	var duration := 0.08 if bool(TuningStore.get_value("ui.reduced_motion", false)) else 0.28
-	var tween := create_tween()
-	tween.tween_property(_feedback_flash, "color:a", 0.0, duration)
-
-
-func _start_new_run() -> void:
-	AudioDirector.unlock_audio()
-	_stage_index = 0
-	_run_score = 0
-	_tutorial_run = _force_tutorial or not SaveStore.is_tutorial_completed()
-	TuningStore.begin_run(_tutorial_run)
-	_run_lives = int(TuningStore.get_value("player.lives", 3.0))
-	_run_elapsed = 0.0
-	_score_saved = false
-	_run_completed = false
-	_run_result.clear()
-	_score_service = RunScoreServiceType.new()
-	_score_service.begin()
-	AudioDirector.play_music("music.gameplay")
-	_start_stage()
-
-
-func _start_stage() -> void:
-	AudioDirector.set_game_paused(false)
-	_tutorial.visible = false
-	_skip_tutorial_button.visible = false
-	_clear_world()
-	TuningStore.apply_boundary("NEXT_STAGE")
-	_stage_start_score = _run_score
-	_stage_start_lives = _run_lives
-	_screen = "game"
-	_title_screen.visible = false
-	_result_screen.visible = false
-	_leaderboard_screen.visible = false
-	_pause_screen.visible = false
-	_confirm_screen.visible = false
-	_hud.visible = true
-	_world = MazeWorldType.new()
-	_world_root.add_child(_world)
-	_world.setup(StageCatalog.get_stage(_stage_index), _run_score, _run_lives, _score_service)
-	_world.stats_changed.connect(_on_stats_changed)
-	_world.effects_changed.connect(_on_effects_changed)
-	_world.player_moved.connect(_on_tutorial_player_moved)
-	_world.pellet_collected.connect(_on_tutorial_pellet_collected)
-	_world.stage_completed.connect(_on_stage_completed)
-	_world.run_failed.connect(_on_run_failed)
-	_world.feedback_requested.connect(_show_feedback)
-	_layout_world()
-	_sync_world_actor_visibility()
-	_on_stats_changed(_run_score, _run_lives)
-	_on_effects_changed({})
-	if _stage_index == 0 and _tutorial_run:
-		_begin_tutorial()
-	_set_input_method(_input_method)
-
-
-func _restart_stage() -> void:
-	_run_score = _stage_start_score
-	_run_lives = _stage_start_lives
-	_score_service.begin(_stage_start_score)
-	_pause_screen.visible = false
-	_start_stage()
-
-
-func _on_stage_completed(updated_score: int, updated_lives: int) -> void:
-	_run_score = updated_score
-	_run_lives = updated_lives
-	_stage_banner.text = I18n.text("result.stage_clear", {"stage": _stage_index + 1})
-	_stage_banner.visible = true
-	await get_tree().create_timer(1.1).timeout
-	_stage_banner.visible = false
-	if _stage_index + 1 < StageCatalog.count():
-		_stage_index += 1
-		_start_stage()
+	tag_row.visible = note_size.y >= 80.0
+	if _sim.matches_theme(feature_id):
+		tag_row.add_child(_note_chip(I18n.t("hud.chip_theme"), Color("b8860b")))
+	for tag: String in data.tags:
+		tag_row.add_child(_note_chip(Loc.tag_name(tag).to_upper(), (DevContent.TAG_COLORS[tag] as Color).darkened(0.35)))
+	if complete:
+		content.add_child(DL.StarRow.new(int(entry.stars), 3, 12.0))
 	else:
-		_finish_run(true)
+		var bar:= DL.bar(Color("ff7a2f") if focused else Color("5a6bd6"), 7, int(note_size.x - 20))
+		bar.name = "Progress"
+		bar.add_theme_stylebox_override("background", DL.box(Color(0, 0, 0, 0.18), Color(0, 0, 0, 0.25), 4, 1, 0))
+		bar.max_value = float(entry.work)
+		bar.value = float(entry.progress)
+		content.add_child(bar)
+		var sub:= DL.hbox(4)
+		content.add_child(sub)
+		var progress_label:= DL.label("%s/%s" % [JamSim._fmt(float(entry.progress)), JamSim._fmt(float(entry.work))], 10, Color(ink, 0.85), "bold")
+		progress_label.name = "ProgressLabel"
+		sub.add_child(progress_label)
+		sub.add_child(DL.spacer())
+		if bool(data.get("core", false)):
+			sub.add_child(_note_chip(I18n.t("hud.chip_core"), Color("c0392b")))
+		elif focused:
+			var cut:= DL.button(I18n.t("hud.cut"), "ghost", 9)
+			cut.name = "Cut"
+			cut.custom_minimum_size = Vector2(30, 16)
+			cut.add_theme_color_override("font_color", Color("7a1f2b"))
+			cut.add_theme_color_override("font_hover_color", Color("c0392b"))
+			for style: String in ["normal", "hover", "pressed"]:
+				var cut_style:= DL.box(Color(0, 0, 0, 0.08 if style == "normal" else 0.16), Color(0.5, 0.1, 0.15, 0.5), 5, 1, 0)
+				cut_style.content_margin_left = 4
+				cut_style.content_margin_right = 4
+				cut.add_theme_stylebox_override(style, cut_style)
+			cut.tooltip_text = I18n.t("hud.cut_tooltip", {"cost": I18n.t("hud.cut_free") if _sim.has_tool("git") else I18n.t("hud.cut_cost")})
+			cut.pressed.connect(_on_cut_feature.bind(feature_id))
+			sub.add_child(cut)
+	if complete:
+		var stamp:= _outlined(I18n.t("hud.done"), 14, Color("e0314b"), "title", Color(1, 1, 1, 0.9))
+		stamp.rotation = -0.3
+		stamp.position = Vector2(note_size.x - 54, note_size.y - 34)
+		paper.add_child(stamp)
+	var bugs:= int(entry.known)
+	if bugs > 0:
+		var badge:= DL.hbox(1)
+		badge.name = "BugBadge"
+		badge.position = Vector2(note_size.x - 40, note_size.y - 22)
+		badge.add_child(DL.icon(_ui("bug_critter"), 16))
+		badge.add_child(_outlined(str(bugs), 11, Color("ff5a6a"), "title", Color.WHITE))
+		paper.add_child(badge)
+	DL.ignore_mouse(paper)
+	var cut_button:= paper.find_child("Cut", true, false) as Button
+	if cut_button != null:
+		cut_button.mouse_filter = Control.MOUSE_FILTER_STOP
+	return card
 
 
-func _on_run_failed(updated_score: int) -> void:
-	_run_score = updated_score
-	_run_lives = 0
-	_finish_run(false)
+func _card_for(feature_id: String) -> Control:
+	if feature_id.is_empty() or _backlog_list == null:
+		return null
+	return _backlog_list.get_node_or_null("Card_" + feature_id) as Control
 
 
-func _finish_run(completed: bool) -> void:
-	_screen = "result"
-	_run_completed = completed
-	_run_result = _score_service.finalize(
-		_stage_index + 1,
-		"victory" if completed else "defeat",
-		_run_elapsed,
-		TuningStore.is_ranked_eligible(),
-		TuningStore.configuration_marker(),
-		_tutorial_run,
-	)
-	TuningStore.end_run()
-	AudioDirector.play_cue("game.victory" if completed else "game.defeat")
-	if _world != null:
-		_world.set_simulation_active(false)
-	_hud.visible = false
-	_pause_screen.visible = false
-	_confirm_screen.visible = false
-	_result_screen.visible = true
-	_score_saved = false
-	_submit_button.disabled = false
-	_result_status.text = ""
-	_name_input.text = SaveStore.get_player_name()
-	_refresh_result_texts()
-	_submit_button.grab_focus()
+func _sync_backlog() -> void :
+	var sim:= _sim
+	var parts: Array = [sim.focus_id]
+	for entry: Dictionary in sim.backlog:
+		parts.append("%s:%d:%d:%d:%d" % [entry.id, int(bool(entry.complete)), int(entry.stars), int(entry.known), int(sim.matches_theme(str(entry.id)))])
+	var signature:= "|".join(parts)
+	var note_size:= _note_size(sim.backlog.size())
+	if signature != _note_signature:
+		_note_signature = signature
+		for child: Node in _backlog_list.get_children():
+			_backlog_list.remove_child(child)
+			child.queue_free()
+		for index: int in sim.backlog.size():
+			_backlog_list.add_child(_feature_card(sim.backlog[index], index, note_size))
+	else:
+
+		for entry: Dictionary in sim.backlog:
+			var card:= _card_for(str(entry.id))
+			if card == null:
+				continue
+			var bar:= card.find_child("Progress", true, false) as ProgressBar
+			if bar != null and not is_equal_approx(bar.value, float(entry.progress)):
+				var tween:= bar.create_tween()
+				tween.tween_interval(0.35)
+				tween.tween_property(bar, "value", float(entry.progress), 0.35).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+			var label:= card.find_child("ProgressLabel", true, false) as Label
+			if label != null:
+				label.text = "%s/%s" % [JamSim._fmt(float(entry.progress)), JamSim._fmt(float(entry.work))]
+	_backlog_count.text = I18n.t("hud.backlog_count", {"done": sim.complete_count(), "total": sim.backlog.size()})
 
 
-func _submit_score() -> void:
-	if _score_saved:
+func _sync_gear() -> void :
+	var signature:= ",".join(_sim.tools)
+	if signature == _gear_signature and _gear_row.get_child_count() > 0:
 		return
-	SaveStore.record_result(_name_input.text, _run_result)
-	_score_saved = true
-	_submit_button.disabled = true
-	_result_status.text = I18n.t("result.saved_local")
-
-
-func _show_title() -> void:
-	AudioDirector.set_game_paused(false)
-	_tutorial.visible = false
-	_skip_tutorial_button.visible = false
-	TuningStore.end_run()
-	_clear_world()
-	_screen = "title"
-	_title_screen.visible = true
-	_hud.visible = false
-	_pause_screen.visible = false
-	_confirm_screen.visible = false
-	_result_screen.visible = false
-	_leaderboard_screen.visible = false
-	_tutorial_state = -1
-	_title_status.text = ""
-	AudioDirector.play_music("music.title")
-	_set_input_method(_input_method)
-	_play_button.grab_focus()
-
-
-func _show_leaderboard() -> void:
-	if _world != null:
-		_world.set_simulation_active(false)
-	_screen = "leaderboard"
-	_title_screen.visible = false
-	_hud.visible = false
-	_pause_screen.visible = false
-	_confirm_screen.visible = false
-	_result_screen.visible = false
-	_leaderboard_screen.visible = true
-	_refresh_leaderboard_rows()
-	_leaderboard_back_button.grab_focus()
-
-
-func _refresh_leaderboard_rows() -> void:
-	for child: Node in _leaderboard_rows.get_children():
+	_gear_signature = signature
+	for child: Node in _gear_row.get_children():
+		_gear_row.remove_child(child)
 		child.queue_free()
-	var rows := SaveStore.get_leaderboard()
-	if rows.is_empty():
-		var empty := ScreenFactory.label(I18n.text("leaderboard.empty"), 18, ScreenFactory.MUTED)
-		empty.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		empty.custom_minimum_size.y = 120.0
-		empty.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		_leaderboard_rows.add_child(empty)
+	for slot: int in 3:
+		var holder:= Control.new()
+		holder.custom_minimum_size = Vector2(88, 88)
+		holder.mouse_filter = Control.MOUSE_FILTER_PASS
+		_gear_row.add_child(holder)
+		_tex_rect(_ui("gear_slot"), Vector2.ZERO, Vector2(88, 88), holder)
+		if slot < _sim.tools.size():
+			var tool_id:= str(_sim.tools[slot])
+			var tool_data: Dictionary = DevContent.TOOLS[tool_id]
+			var tool_name:= Loc.tool_name(tool_id)
+			holder.tooltip_text = "%s: %s" % [tool_name, Loc.tool_desc(tool_id)]
+			_add_glow(Vector2(44, 44), 90.0, Color(0.5, 0.75, 1.0, 0.35), holder)
+			var icon:= _tex_rect(DL.tex(ICON_DIR + str(tool_data.icon) + ".png"), Vector2(16, 12), Vector2(56, 56), holder, TextureRect.STRETCH_KEEP_ASPECT_CENTERED)
+			icon.name = "GearIcon"
+			var short_name:= I18n.t("content.tool.%s.short" % tool_id)
+			var name_label:= _outlined(short_name, 9, Color.WHITE)
+			name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			name_label.clip_text = true
+			name_label.position = Vector2(6, 66)
+			name_label.size = Vector2(76, 14)
+			holder.add_child(name_label)
+		else:
+			var marks: Array = []
+			for mark: Variant in _sim.tool_marks:
+				marks.append(int(mark))
+			var next_mark:= "?" if slot - _sim.tools.size() >= marks.size() else I18n.t("hud.gear_at", {"hour": int(marks[slot - _sim.tools.size()])})
+			holder.tooltip_text = I18n.t("hud.gear_empty")
+			var q:= _outlined("?", 30, Color(1, 1, 1, 0.25))
+			q.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			q.position = Vector2(0, 14)
+			q.size = Vector2(88, 40)
+			holder.add_child(q)
+			var when := DL.label(next_mark, 10, Color(1, 1, 1, 0.45), "bold")
+			when .horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			when .position = Vector2(0, 60)
+			when .size = Vector2(88, 14)
+			holder.add_child( when )
+
+
+
+
+func _bug_smell() -> String:
+	var hidden:= _sim.hidden_bugs()
+	if hidden <= 1:
+		return "low"
+	if hidden <= 4:
+		return "medium"
+	return "high"
+
+
+func _portrait_for(mood: String) -> Texture2D:
+	var arche:= _sim.archetype_id
+	var prefix:= "dev" if arche == "generalist" else arche
+	for candidate: String in [mood, "happy" if mood == "celebrate" else "focused", "focused"]:
+		var path:= "res://assets/art/character/%s_%s.png" % [prefix, candidate]
+		if ResourceLoader.exists(path):
+			return load(path) as Texture2D
+	return DL.tex("res://assets/art/character/dev_focused.png")
+
+
+func _refresh() -> void :
+	if _sim == null:
 		return
-	# The localized row template separates columns with runs of spaces; render them as a table.
-	var columns := PackedStringArray()
-	for part: String in I18n.t("leaderboard.row").split("   ", false):
-		if not part.strip_edges().is_empty():
-			columns.append(part.strip_edges())
-	var medal_colors := [Color("ffd27a"), Color("d5dde8"), Color("e0a07a")]
-	for index: int in rows.size():
-		var row: Dictionary = rows[index]
-		var values := {
-			"rank": index + 1,
-			"name": row.name,
-			"score": row.score,
-			"stage": row.stage,
-			"time": "%.1f" % float(row.time),
-		}
-		var leader := index == 0
-		var line := PanelContainer.new()
-		var line_style := ScreenFactory.plate(
-			Color(ScreenFactory.CYAN, 0.13) if leader else Color(1.0, 1.0, 1.0, 0.045 if index % 2 == 0 else 0.02),
-			Color(ScreenFactory.CYAN, 0.55) if leader else Color(1.0, 1.0, 1.0, 0.05),
-			Color(ScreenFactory.CYAN, 0.16) if leader else Color.TRANSPARENT,
-			0.12,
-		)
-		line_style.content_margin_top = 5.0
-		line_style.content_margin_bottom = 5.0
-		line_style.content_margin_left = 14.0
-		line_style.content_margin_right = 18.0
-		line.add_theme_stylebox_override("panel", line_style)
-		line.custom_minimum_size.y = 40.0
-		var cells := HBoxContainer.new()
-		cells.add_theme_constant_override("separation", 16)
-		line.add_child(cells)
-		for column: int in columns.size():
-			var text := columns[column]
-			for token: String in values:
-				text = text.replace("{%s}" % token, str(values[token]))
-			var cell: Label
-			if column == 0:
-				# "{rank}. {name}" → rank badge + name.
-				var split := text.find(". ")
-				if split > 0:
-					var badge := ScreenFactory.display_label(text.substr(0, split), 14, ScreenFactory.INK if index < 3 else ScreenFactory.MUTED, "heading")
-					badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-					badge.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-					badge.custom_minimum_size = Vector2(28.0, 28.0)
-					badge.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-					var badge_style := ScreenFactory.style_box(medal_colors[index] if index < 3 else Color(1.0, 1.0, 1.0, 0.06), Color(1.0, 1.0, 1.0, 0.5 if index < 3 else 0.1), 14, 1)
-					badge_style.set_content_margin_all(0.0)
-					badge.add_theme_stylebox_override("normal", badge_style)
-					cells.add_child(badge)
-					text = text.substr(split + 2)
-				cell = ScreenFactory.medium_label(text, 17, ScreenFactory.TEXT)
-				cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-				cell.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-			elif column == 1:
-				cell = ScreenFactory.display_label(text, 19, ScreenFactory.CYAN if leader else ScreenFactory.TEXT, "heading")
-				cell.custom_minimum_size.x = 96.0
-				cell.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-			else:
-				cell = ScreenFactory.label(text, 15, ScreenFactory.MUTED)
-				cell.custom_minimum_size.x = 76.0
-				cell.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-			cell.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-			cells.add_child(cell)
-		_leaderboard_rows.add_child(line)
-		if not ScreenFactory.reduced_motion():
-			line.modulate.a = 0.0
-			create_tween().tween_property(line, "modulate:a", 1.0, 0.25).set_delay(0.12 + index * 0.05)
+	var sim:= _sim
+	var clock:= sim.clock_label()
+	_day_label.text = Loc.day_name(clock.get_slice(" ", 0))
+	_clock_label.text = clock.get_slice(" ", 1) if clock.contains(" ") else clock
+	_hours_label.text = I18n.t("hud.hours", {"hour": JamSim._fmt(sim.hours), "total": int(sim.jam_hours), "left": JamSim._fmt(sim.hours_left())})
+	_time_bar.max_value = sim.jam_hours
+	_time_bar.value = sim.hours
+	DL.set_bar_color(_time_bar, DL.RED if sim.in_final_stretch() else Color("4fd1ff"))
+	_energy_label.text = I18n.t("hud.energy", {"n": int(maxf(0.0, sim.energy))})
+	_energy_label.add_theme_color_override("font_color", Color("ff8a95") if sim.energy < 25.0 else DL.TEXT)
+	_hype_label.text = I18n.t("hud.hype", {"n": sim.hype})
+	_hype_flame.emitting = sim.hype > 0
+	_hype_flame.scale_amount_max = 0.3 + minf(0.4, sim.hype * 0.03)
+	var known:= sim.known_bugs()
+	_bugs_label.text = I18n.t("hud.bugs", {"n": known})
+	_bugs_label.add_theme_color_override("font_color", Color("ff6b7a") if known >= 4 else DL.TEXT)
+	var smell:= _bug_smell()
+	_smell_label.text = I18n.t("hud.smell", {"level": I18n.t("hud.smell." + smell)})
+	_smell_label.add_theme_color_override("font_color", DL.MUTED if smell == "low" else (DL.YELLOW if smell == "medium" else DL.RED))
+	_stink.emitting = smell != "low"
+	_stink.modulate.a = 0.6 if smell == "medium" else 1.0
+	_sync_jar(known)
+	_theme_label.text = sim.theme_name().to_upper()
+	_theme_label.add_theme_font_size_override("font_size", 20 if _theme_label.text.length() <= 15 else (17 if _theme_label.text.length() <= 19 else 14))
+	for child: Node in _theme_tags.get_children():
+		child.queue_free()
+	for tag: String in sim.theme_tags():
+		_theme_tags.add_child(_note_chip(Loc.tag_name(tag).to_upper(), (DevContent.TAG_COLORS[tag] as Color).darkened(0.25)))
+
+	var mood:= sim.mood()
+	_portrait.texture = _portrait_for(mood)
+	_mood_label.text = I18n.t("hud.mood.%s.title" % mood)
+	_mood_sub.text = "%s  ·  %s" % [Loc.archetype_name(sim.archetype_id), I18n.t("hud.mood.%s.sub" % mood)]
+	for child: Node in _status_row.get_children():
+		child.queue_free()
+	if sim.flow > 0:
+		_status_row.add_child(DL.chip(I18n.t("hud.chip.flow", {"n": sim.flow}), DL.TEAL, 9))
+	if sim.jitter > 0:
+		_status_row.add_child(DL.chip(I18n.t("hud.chip.jittery", {"n": sim.jitter}), DL.YELLOW, 9))
+	if sim.in_final_stretch():
+		_status_row.add_child(DL.chip(I18n.t("hud.chip.crunch"), DL.RED, 9))
+	var hour:= sim.hour_of_day()
+	var tint:= Color(0.08, 0.1, 0.4, 0.32)
+	if hour >= 5.0 and hour < 8.0:
+		tint = Color(1.0, 0.55, 0.6, 0.12)
+	elif hour >= 8.0 and hour < 17.0:
+		tint = Color(1, 1, 0.9, 0.0)
+	elif hour >= 17.0 and hour < 21.0:
+		tint = Color(1.0, 0.5, 0.25, 0.14)
+	var tint_tween:= _tod_tint.create_tween()
+	tint_tween.tween_property(_tod_tint, "color", tint, 0.8)
+	_sync_gear()
+
+	var estimate:= sim.estimate_score()
+	var old_estimate:= int(_estimate_label.get_meta("value", 0))
+	_estimate_label.set_meta("value", estimate)
+	if old_estimate != estimate and not _reduced:
+		FX.count(_estimate_label, old_estimate, estimate, 0.6)
+		if estimate > old_estimate:
+			FX.punch(_score_card, 0.06)
+	else:
+		_estimate_label.text = DL.fmt_int(estimate)
+	if not sim.is_complete("player"):
+		_estimate_rank.text = I18n.t("hud.unplayable")
+		_estimate_rank.add_theme_color_override("font_color", DL.RED)
+		_estimate_rank.add_theme_font_size_override("font_size", 13)
+	else:
+		var rank:= DevContent.rank_for_score(estimate)
+		_estimate_rank.text = I18n.t("hud.rank", {"rank": rank.rank})
+		_estimate_rank.add_theme_color_override("font_color", DL.rank_color(str(rank.rank)))
+		_estimate_rank.add_theme_font_size_override("font_size", 20)
+	_refresh_streak()
+	_refresh_combos()
+
+	if _sim.buddy_id != "":
+		_buddy_cam.show_buddy(_sim.buddy_id, false)
+		_buddy_cam.sync(_sim.buddy_morale, _sim.buddy_grumpy, _sim.buddy_quit)
+	_chat.set_viewers(_sim.viewers())
+	_rival_strip.setup(_sim.rivals)
+	_rival_strip.sync(_sim, estimate)
+
+	var complete:= sim.complete_ids()
+	var stars:= 0
+	for entry: Dictionary in sim.backlog:
+		stars += int(entry.stars)
+	_preview.set_build(complete, known, sim.hidden_bugs(), stars)
+	_empty_label.visible = complete.is_empty()
+	_build_label.text = I18n.t("hud.build", {"v": complete.size(), "title": Loc.game_title(sim._game_title_code(complete))})
+
+	for action_id: String in _action_buttons:
+		var button: Button = _action_buttons[action_id]
+		var check:= sim.can_act(action_id)
+		var cap:= button.get_node("Cap") as Control
+		cap.modulate = Color.WHITE if bool(check.ok) else Color(0.55, 0.55, 0.6, 0.75)
+		var cost:= button.find_child("Cost", true, false) as Label
+		var energy_delta:= int(sim.action_energy(action_id))
+		cost.text = I18n.t("hud.key_cost", {"hours": JamSim._fmt(sim.action_hours(action_id)), "energy": "%s%d" % ["+" if energy_delta > 0 else "", energy_delta]})
+	_hint_label.add_theme_color_override("font_color", Color("9fd8c0"))
+	var focus_entry:= sim.get_entry(sim.focus_id)
+	if not focus_entry.is_empty():
+		var focus_name:= Loc.feature_name(sim.focus_id)
+		if bool(focus_entry.complete):
+			_hint_label.text = I18n.t("hud.focus_done", {"feature": focus_name})
+		else:
+			_hint_label.text = I18n.t("hud.focus", {"feature": focus_name, "gain": JamSim._fmt(sim.code_gain_preview()), "risk": int(round(sim.bug_chance(sim.focus_id) * 100.0))})
+	_refresh_log()
+	_sync_backlog()
+	_ship_note.text = I18n.t("hud.ship_note", {"score": DL.fmt_int(estimate), "left": JamSim._fmt(sim.hours_left())})
 
 
-func _toggle_pause() -> void:
-	if _screen != "game" or _world == null:
+func _sync_jar(known: int) -> void :
+	var shown:= mini(known, 8)
+	while _jar_bugs.get_child_count() > shown:
+		var last:= _jar_bugs.get_child(_jar_bugs.get_child_count() - 1)
+		_jar_bugs.remove_child(last)
+		last.queue_free()
+	while _jar_bugs.get_child_count() < shown:
+		var index:= _jar_bugs.get_child_count()
+		var critter:= DL.icon(_ui("bug_critter"), 15)
+		var home:= Vector2(3 + (index % 2) * 17, 38 - (index / 2) * 11)
+		critter.position = home
+		critter.set_meta("home", home)
+		critter.set_meta("seed", index * 1.7)
+		_jar_bugs.add_child(critter)
+
+
+func _refresh_streak() -> void :
+	var value:= _sim.streak
+	if value >= 2:
+		_streak_label.text = I18n.t("hud.streak", {"n": value, "mult": "%.2f" % JamSim.streak_mult_for(value)})
+		_streak_badge.modulate = Color.WHITE
+	elif value == 1:
+		_streak_label.text = I18n.t("hud.streak_one")
+		_streak_badge.modulate = Color(1, 1, 1, 0.8)
+	else:
+		_streak_label.text = I18n.t("hud.no_streak")
+		_streak_badge.modulate = Color(1, 1, 1, 0.5)
+
+
+func _refresh_combos() -> void :
+	for child: Node in _synergy_row.get_children():
+		_synergy_row.remove_child(child)
+		child.queue_free()
+	var next:= _sim.next_streak()
+	if next >= 2:
+		_synergy_row.add_child(DL.chip(I18n.t("hud.next_code_short", {"mult": "%.2f" % JamSim.streak_mult_for(next)}), Color("ff9f43"), 10))
+	for row: Dictionary in _sim.active_synergies():
+		_synergy_row.add_child(DL.chip("%s x%.2f" % [Loc.tag_name(str(row.tag)).to_upper(), float(row.mult)], DevContent.TAG_COLORS[str(row.tag)], 10))
+	if _sim.rules_tier > 0:
+		_synergy_row.add_child(DL.chip(I18n.t("hud.rules_chip", {"tier": _sim.rules_tier, "mult": "%.2f" % _sim.rules_mult()}), DL.YELLOW, 10))
+
+
+func _refresh_log() -> void :
+	for child: Node in _log_box.get_children():
+		_log_box.remove_child(child)
+		child.queue_free()
+	var lines: Array = _sim.log_lines.slice(maxi(0, _sim.log_lines.size() - 3))
+	lines.reverse()
+	var is_new:= _sim.log_lines.size() != _last_log_count
+	_last_log_count = _sim.log_lines.size()
+	for index: int in lines.size():
+		var line_data: Dictionary = lines[index]
+		var color:= Color("b9f5d8")
+		match str(line_data.kind):
+			"good": color = Color("6fffc0")
+			"bad": color = Color("ff8a95")
+			"rest": color = Color("ffe08a")
+			"work": color = Color("a9c8ff")
+		var line:= DL.hbox(8)
+		line.add_child(DL.label("[%s]" % Loc.clock(str(line_data.clock)), 11, Color("4f8f76"), "medium"))
+		var text:= DL.label(Loc.msg(line_data.get("msg", "")), 12, Color(color, 1.0 - index * 0.25), "medium")
+		text.clip_text = true
+		text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		line.add_child(text)
+		_log_box.add_child(line)
+		if index == 0 and is_new and not _reduced:
+			text.visible_ratio = 0.0
+			var tween:= text.create_tween()
+			tween.tween_property(text, "visible_ratio", 1.0, clampf(text.text.length() * 0.012, 0.2, 0.6))
+
+
+func _on_action_hover(action_id: String, entered: bool) -> void :
+	var button: Control = _action_buttons.get(action_id)
+	if button == null:
 		return
-	var opening := not _pause_screen.visible
-	_clear_swipe()
-	_pause_screen.visible = opening
-	_world.set_simulation_active(not opening)
-	_world.set_input_enabled(not opening)
-	AudioDirector.set_game_paused(opening)
-	_set_input_method(_input_method)
-	if opening:
-		_resume_button.grab_focus()
-
-
-func _request_destructive_action(action: String) -> void:
-	if action not in ["restart", "title"] or _screen != "game":
+	var cap:= button.get_node("Cap") as Control
+	var glow:= button.get_node("Glow") as CanvasItem
+	if not entered:
+		if not _reduced:
+			var out:= cap.create_tween().set_parallel(true)
+			out.tween_property(cap, "position:y", 2.0, 0.1)
+			out.tween_property(glow, "modulate:a", 0.25, 0.15)
 		return
-	_pending_destructive_action = action
-	_confirm_title.text = I18n.t("confirm.heading")
-	_confirm_message.text = I18n.t("confirm.%s" % action)
-	_confirm_accept_button.text = I18n.t("confirm.accept")
-	_confirm_cancel_button.text = I18n.t("confirm.cancel")
-	_confirm_screen.visible = true
-	_confirm_accept_button.grab_focus()
-
-
-func _confirm_destructive_action() -> void:
-	var action := _pending_destructive_action
-	_pending_destructive_action = ""
-	_confirm_screen.visible = false
-	if action == "restart":
-		_restart_stage()
-	elif action == "title":
-		_show_title()
-
-
-func _cancel_destructive_action() -> void:
-	_pending_destructive_action = ""
-	_confirm_screen.visible = false
-	if _pause_screen.visible:
-		_resume_button.grab_focus()
-
-
-func _sync_world_actor_visibility() -> void:
-	_set_input_method(_input_method)
-	if _world == null:
+	_hover_tick()
+	if not _reduced:
+		var tween:= cap.create_tween().set_parallel(true)
+		tween.tween_property(cap, "position:y", -4.0, 0.1).set_trans(Tween.TRANS_BACK)
+		tween.tween_property(glow, "modulate:a", 0.7, 0.12)
+	if _sim == null:
 		return
-	var actors_obscured := (
-		_pause_screen.visible
-		or _confirm_screen.visible
-		or _result_screen.visible
-		or _leaderboard_screen.visible
-		or _stage_banner.visible
-	)
-	_world.set_actors_visible(_screen == "game" and not actors_obscured)
+	var data: Dictionary = DevContent.ACTIONS[action_id]
+	var check:= _sim.can_act(action_id)
+	if bool(check.ok):
+		_hint_label.text = "%s: %s" % [Loc.action_name(action_id), Loc.action_hint(action_id)]
+		_hint_label.add_theme_color_override("font_color", Color("9fd8c0"))
+	else:
+		_hint_label.text = "%s: %s" % [Loc.action_name(action_id), Loc.msg(check.reason)]
+		_hint_label.add_theme_color_override("font_color", Color("ff8a95"))
 
 
-func _arm_tutorial() -> void:
-	_force_tutorial = true
-	SaveStore.set_tutorial_completed(false)
-	_title_status.text = I18n.text("tutorial.replay_armed")
 
 
-func _begin_tutorial() -> void:
-	_skip_tutorial_button.visible = true
-	_tutorial_state = 0
-	_world.set_simulation_active(false)
-	_world.set_input_enabled(false)
-	_tutorial.show_callout(I18n.t("tutorial.move.title"), I18n.t("tutorial.move"), _tutorial_input_hint(), _world.get_runner_screen_position())
-	_set_input_method(_input_method)
+func _build_coach() -> void :
+	_coach = Control.new()
+	_coach.name = "Coach"
+	DL.full_rect(_coach)
+	_coach.mouse_filter = Control.MOUSE_FILTER_STOP
+	_coach.visible = false
+	add_child(_coach)
+	for index: int in 4:
+		var shade:= ColorRect.new()
+		shade.name = "Shade%d" % index
+		shade.color = Color(0.02, 0.03, 0.06, 0.74)
+		shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_coach.add_child(shade)
+	var frame:= Panel.new()
+	frame.name = "Frame"
+	frame.add_theme_stylebox_override("panel", DL.box(Color.TRANSPARENT, DL.YELLOW, 16, 3, 0))
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_coach.add_child(frame)
+	var callout:= PanelContainer.new()
+	callout.name = "Callout"
+	var paper:= DL.box(Color("fff6d8"), Color("e9b949"), 10, 3, 18)
+	paper.shadow_color = Color(0, 0, 0, 0.5)
+	paper.shadow_size = 14
+	callout.add_theme_stylebox_override("panel", paper)
+	callout.custom_minimum_size = Vector2(380, 0)
+	_coach.add_child(callout)
+	var column:= DL.vbox(8)
+	callout.add_child(column)
+	var step:= DL.label("", 12, Color("c0392b"), "bold")
+	step.name = "Step"
+	column.add_child(step)
+	var title:= DL.label("", 22, Color("2b2230"), "heading")
+	title.name = "Title"
+	column.add_child(title)
+	var body:= DL.wrap(DL.label("", 15, Color("4a3f52")))
+	body.name = "Body"
+	body.custom_minimum_size = Vector2(344, 0)
+	column.add_child(body)
+	var row:= DL.hbox(10)
+	row.alignment = BoxContainer.ALIGNMENT_END
+	column.add_child(row)
+	var skip:= DL.button(I18n.t("tut.skip"), "ghost", 13)
+	skip.name = "SkipTutorial"
+	skip.add_theme_color_override("font_color", Color("6b5a70"))
+	skip.pressed.connect(_end_coach)
+	AudioDirector.register_button(skip, true)
+	row.add_child(skip)
+	var next:= DL.button(I18n.t("tut.next"), "primary", 15)
+	next.name = "Next"
+	next.custom_minimum_size = Vector2(110, 40)
+	next.pressed.connect(_coach_next)
+	AudioDirector.register_button(next)
+	row.add_child(next)
 
 
-func _skip_tutorial() -> void:
-	_tutorial_state = -1
-	_force_tutorial = false
-	_tutorial.visible = false
-	_skip_tutorial_button.visible = false
-	SaveStore.set_tutorial_completed(true, SaveStore.TUTORIAL_VERSION)
-	if _world != null and _screen == "game":
-		_world.set_simulation_active(not _pause_screen.visible)
-		_world.set_input_enabled(not _pause_screen.visible)
-	_set_input_method(_input_method)
-	_pause_button.grab_focus()
-
-
-func _on_tutorial_continued() -> void:
-	if _world == null:
+func _start_coach(_replay: bool = false) -> void :
+	if _screen != "jam":
 		return
-	match _tutorial_state:
-		0:
-			_tutorial_state = 1
-			_world.set_simulation_active(true)
-			_world.set_input_enabled(true)
-		2:
-			_tutorial_state = 3
-			_world.set_simulation_active(true)
-			_world.set_input_enabled(true)
-		4:
-			_skip_tutorial_button.visible = false
-			_tutorial_state = -1
-			_force_tutorial = false
-			SaveStore.set_tutorial_completed(true, SaveStore.TUTORIAL_VERSION)
-			_world.set_simulation_active(true)
-			_world.set_input_enabled(true)
+	_coach_step = 0
+	_coach.visible = true
+	_show_coach_step()
 
 
-func _on_tutorial_player_moved() -> void:
-	if _tutorial_state != 1 or _world == null:
+func _coach_target_rect(target: String) -> Rect2:
+	match target:
+		"backlog":
+			return _board.get_global_rect()
+		"actions":
+			return _actions_row.get_global_rect().grow(6)
+		"screen":
+			return _crt.get_global_rect().grow(-10)
+		"topbar":
+			return _topbar.get_global_rect().grow(6)
+		"ship":
+			return _ship_button.get_global_rect().grow(4)
+	return Rect2(Vector2.ZERO, size)
+
+
+func _show_coach_step() -> void :
+	var data: Dictionary = COACH_STEPS[_coach_step]
+	var rect:= _coach_target_rect(str(data.target)).grow(4)
+	var view:= size
+	var shades:= [
+		Rect2(0, 0, view.x, rect.position.y), 
+		Rect2(0, rect.end.y, view.x, view.y - rect.end.y), 
+		Rect2(0, rect.position.y, rect.position.x, rect.size.y), 
+		Rect2(rect.end.x, rect.position.y, view.x - rect.end.x, rect.size.y), 
+	]
+	for index: int in 4:
+		var shade:= _coach.get_node("Shade%d" % index) as ColorRect
+		shade.position = shades[index].position
+		shade.size = shades[index].size
+	var frame:= _coach.get_node("Frame") as Control
+	frame.position = rect.position
+	frame.size = rect.size
+	var callout:= _coach.get_node("Callout") as PanelContainer
+	(callout.find_child("Step", true, false) as Label).text = I18n.t("tut.step", {"n": _coach_step + 1, "total": COACH_STEPS.size()})
+	(callout.find_child("Title", true, false) as Label).text = I18n.t("tut.%s.title" % str(data.target))
+	(callout.find_child("Body", true, false) as Label).text = I18n.t("tut.%s.text" % str(data.target))
+	(callout.find_child("Next", true, false) as Button).text = I18n.t("tut.lets_jam") if _coach_step == COACH_STEPS.size() - 1 else I18n.t("tut.next")
+	callout.reset_size()
+	var pos:= Vector2.ZERO
+	match str(data.target):
+		"backlog", "ship":
+			pos = Vector2(rect.position.x - callout.size.x - 20, clampf(rect.get_center().y - callout.size.y * 0.5, 20, view.y - callout.size.y - 20))
+		"actions":
+			pos = Vector2(rect.get_center().x - callout.size.x * 0.5, rect.position.y - callout.size.y - 20)
+		"screen":
+			pos = Vector2(rect.end.x + 16, clampf(rect.get_center().y - callout.size.y * 0.5, 20, view.y - callout.size.y - 20))
+			if pos.x + callout.size.x > view.x - 10:
+				pos.x = rect.get_center().x - callout.size.x * 0.5
+				pos.y = rect.end.y - callout.size.y - 30
+		"topbar":
+			pos = Vector2(rect.get_center().x - callout.size.x * 0.5, rect.end.y + 20)
+	callout.position = pos
+	if not _reduced:
+		callout.pivot_offset = callout.size * 0.5
+		callout.scale = Vector2(0.9, 0.9)
+		var tween:= callout.create_tween()
+		tween.tween_property(callout, "scale", Vector2.ONE, 0.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	FX.glow(_fx_layer, rect.get_center(), Color(1, 0.85, 0.3, 0.4), minf(rect.size.x, 400.0), 0.6)
+	(callout.find_child("Next", true, false) as Button).call_deferred("grab_focus")
+
+
+func _coach_next() -> void :
+	_coach_step += 1
+	if _coach_step >= COACH_STEPS.size():
+		_end_coach()
+	else:
+		_show_coach_step()
+
+
+func _end_coach() -> void :
+	_coach.visible = false
+	_coach_step = 99
+	SaveStore.set_tutorial_completed(true)
+
+
+
+
+func _on_tuning_changed(_id: String, _requested: Variant, _active: Variant) -> void :
+	_apply_tuning()
+
+
+func _apply_tuning() -> void :
+	_reduced = bool(TuningStore.get_value("ui.reduced_motion", false))
+	FX.reduced = _reduced
+	var opacity:= float(TuningStore.get_value("ui.hud.opacity", 0.94))
+	_modal.reduced_motion = _reduced
+	_title_screen.reduced_motion = _reduced
+	_results.reduced_motion = _reduced
+	if _jam_screen == null:
 		return
-	_tutorial_state = 2
-	_world.set_simulation_active(false)
-	_world.set_input_enabled(false)
-	_tutorial.show_callout(I18n.t("tutorial.collect.title"), I18n.t("tutorial.collect"), I18n.t("tutorial.input.collect"), _world.get_runner_screen_position())
+	_preview.reduced_motion = _reduced
+	_preview.speed_scale = float(TuningStore.get_value("player.move.max_speed", 170.0)) / 170.0
+	_buddy_cam.reduced_motion = _reduced
+	_chat.reduced_motion = _reduced
+	_rival_strip.reduced_motion = _reduced
+	_bash.reduced_motion = _reduced
+	for panel: Control in [_topbar, _combo_panel]:
+		panel.modulate.a = clampf(opacity / 0.94, 0.5, 1.0)
 
 
-func _on_tutorial_pellet_collected() -> void:
-	if _tutorial_state != 3 or _world == null:
+
+
+
+
+
+func _content_heat() -> float:
+	var heat:= float(_fx_layer.get_child_count()) / 8.0
+	match _screen:
+		"jam":
+			if _bug_layer != null:
+				heat += float(_bug_layer.get_child_count()) / 14.0
+			if _bash != null and _bash.is_active():
+				heat += 0.6
+			if _crunch_on:
+				heat += 0.45
+		"results":
+			if _results.is_busy():
+				heat += 1.0
+	return heat
+
+
+func _build_stream_chip() -> void :
+	_stream_chip = DL.label("", 13, Color(1, 1, 1, 0.8), "bold")
+	_stream_chip.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_stream_chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_stream_chip.add_theme_color_override("font_outline_color", Color(0.05, 0.04, 0.12, 0.9))
+	_stream_chip.add_theme_constant_override("outline_size", 5)
+	DL.place(_stream_chip, Vector2(390, 692), Vector2(500, 22))
+	_stream_chip.visible = false
+	_title_screen.add_child(_stream_chip)
+
+
+func _update_stream_ui() -> void :
+	if _screen == "title" and _title_screen != null:
+		var sel:= str(_title_screen.selected)
+		if sel != _cast_hint_for:
+			_cast_hint_for = sel
+			if sel != "generalist":
+				ContentStream.prioritize("cast")
+	if _stream_chip == null:
 		return
-	_tutorial_state = 4
-	_world.set_simulation_active(false)
-	_world.set_input_enabled(false)
-	_tutorial.show_callout(I18n.t("tutorial.power.title"), I18n.t("tutorial.power"), I18n.t("tutorial.input.pause"), _world.get_runner_screen_position())
-
-
-func _tutorial_input_hint() -> String:
-	return I18n.t("tutorial.input.%s" % _input_method)
-
-
-func _on_stats_changed(updated_score: int, updated_lives: int) -> void:
-	_run_score = updated_score
-	_run_lives = updated_lives
-	for stat: Array in [
-		[_score_caption, _score_label, "hud.score", "score", str(updated_score)],
-		[_stage_caption, _stage_label, "hud.stage", "stage", str(_stage_index + 1)],
-		[_lives_caption, _lives_label, "hud.lives", "lives", str(updated_lives)],
-	]:
-		var parts := _stat_parts(stat[2], stat[3], stat[4])
-		(stat[0] as Label).text = parts[0].to_upper()
-		(stat[1] as Label).text = parts[1]
-	if _shown_score >= 0 and updated_score > _shown_score:
-		_punch(_score_label, Color("cfe6ff"))
-	if _shown_lives >= 0 and updated_lives != _shown_lives:
-		_punch(_lives_label, Color(2.0, 0.8, 0.8))
-	_shown_score = updated_score
-	_shown_lives = updated_lives
-	_stage_pips.queue_redraw()
-
-
-func _on_effects_changed(active_effects: Dictionary) -> void:
-	var summaries := PackedStringArray()
-	for effect: String in ["overdrive", "shield", "slow_field", "magnet"]:
-		var seconds := float(active_effects.get(effect, 0.0))
-		if seconds > 0.0:
-			summaries.append(I18n.text("hud." + effect, {"seconds": "%.1f" % seconds}))
-	_power_label.text = I18n.text("hud.ready") if summaries.is_empty() else "  ·  ".join(summaries)
-
-
-func _read_safe_insets() -> Vector4:
-	if not OS.has_feature("web"):
-		return Vector4.ZERO
-	var data: Variant = JSON.parse_string(str(JavaScriptBridge.eval("JSON.stringify(window.__manusSafeInsets || {})", true)))
-	if not data is Dictionary:
-		return Vector4.ZERO
-	var css_width := float(data.get("cssWidth", 0.0))
-	var css_height := float(data.get("cssHeight", 0.0))
-	if css_width <= 0.0 or css_height <= 0.0:
-		return Vector4.ZERO
-	# canvas_items/expand stretches the whole logical viewport without letterboxing.
-	var view := get_viewport_rect().size
-	return Vector4(
-		maxf(0.0, float(data.get("left", 0.0))) / css_width * view.x,
-		maxf(0.0, float(data.get("top", 0.0))) / css_height * view.y,
-		maxf(0.0, float(data.get("right", 0.0))) / css_width * view.x,
-		maxf(0.0, float(data.get("bottom", 0.0))) / css_height * view.y,
-	)
-
-
-func _layout_world() -> void:
-	if _laying_out:
+	var total:= ContentStream.total_progress()
+	if ContentStream.all_ready():
+		if _stream_chip.visible and _stream_chip_hide_at < 0.0:
+			_stream_chip.text = I18n.t("title.streaming_done")
+			_stream_chip_hide_at = _t + 2.0
+		if _stream_chip_hide_at >= 0.0 and _t >= _stream_chip_hide_at:
+			_stream_chip.visible = false
 		return
-	_laying_out = true
-	_apply_responsive_layout()
-	if _world == null or not is_instance_valid(_world):
-		_laying_out = false
-		return
-	var pixel_size := _world.get_pixel_size()
-	var portrait := size.y > size.x * 1.15
-	var safe := _read_safe_insets()
-	var top := maxf(130.0, _hud_panel.get_rect().end.y + 22.0)
-	var bottom := 40.0 + safe.w
-	var left := 40.0 + safe.x
-	var right := size.x - 40.0 - safe.z
-	var available := Vector2(maxf(1.0, right - left), maxf(1.0, size.y - top - bottom))
-	var zoom := float(TuningStore.get_value("environment.camera.zoom", 1.0))
-	var scale_cap := 1.65 if portrait else 1.12
-	var scale_factor := minf(minf(available.x / pixel_size.x, available.y / pixel_size.y), scale_cap * zoom)
-	_world.scale = Vector2.ONE * scale_factor
-	var scaled_size := pixel_size * scale_factor
-	_world.position = Vector2(left + (available.x - scaled_size.x) * 0.5, top + (available.y - scaled_size.y) * 0.5)
-	_arena_frame.set_arena(Rect2(_world.position, scaled_size))
-	_laying_out = false
-
-
-func _apply_responsive_layout() -> void:
-	if _title_panel == null or _skip_tutorial_button == null:
-		return
-	var portrait := size.y > size.x * 1.15
-	var safe := _read_safe_insets()
-	var menu_scale := 1.65 if portrait else 1.0
-	_layout_title(portrait, menu_scale)
-	_fit_centered(_title_frame, Vector2(672.0, 750.0), menu_scale)
-	_fit_centered(_pause_panel, Vector2(460.0, 420.0), menu_scale)
-	_fit_centered(_pause_frame, Vector2(580.0, 540.0), menu_scale)
-	_fit_centered(_result_panel, Vector2(580.0, 610.0), menu_scale)
-	_fit_centered(_confirm_panel, Vector2(520.0, 300.0), menu_scale)
-	_fit_centered(_leaderboard_panel, Vector2(700.0, 620.0), menu_scale)
-	var power_parent: Container = _hud_column if portrait else _hud_row
-	if _power_label.get_parent() != power_parent:
-		_power_label.reparent(power_parent, false)
-		if not portrait:
-			_hud_row.move_child(_power_label, _pause_button.get_index())
-	_power_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if portrait else HORIZONTAL_ALIGNMENT_RIGHT
-	_hud_row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_pause_button.size_flags_horizontal = (Control.SIZE_EXPAND | Control.SIZE_SHRINK_END) if portrait else Control.SIZE_FILL
-	_hud_panel.offset_left = 26.0 + safe.x
-	_hud_panel.offset_top = 16.0 + safe.y
-	_hud_panel.offset_right = -(26.0 + safe.z)
-	for label: Label in [_score_label, _stage_label, _lives_label]:
-		label.add_theme_font_size_override("font_size", 40 if portrait else 26)
-	for chip: PanelContainer in _hud_chips:
-		var icon := chip.find_child("Icon", true, false) as Control
-		if icon != null:
-			icon.custom_minimum_size = Vector2.ONE * (44.0 if portrait else 28.0)
-	_stage_pips.custom_minimum_size = Vector2(52.0, 36.0) if portrait else Vector2(34.0, 26.0)
-	_pause_button.add_theme_constant_override("icon_max_width", 28 if portrait else 18)
-	for label: Label in [_score_caption, _stage_caption, _lives_caption]:
-		label.add_theme_font_size_override("font_size", 17 if portrait else 11)
-	_power_label.add_theme_font_size_override("font_size", 24 if portrait else 14)
-	_power_label.visible = true
-	_pause_button.add_theme_font_size_override("font_size", 27 if portrait else 17)
-	_pause_button.custom_minimum_size = Vector2(160.0, 72.0) if portrait else Vector2(104.0, 40.0)
-	_hud_panel.offset_bottom = _hud_panel.offset_top + maxf(108.0 if portrait else 76.0, _hud_panel.get_combined_minimum_size().y)
-	_skip_tutorial_button.custom_minimum_size = Vector2(260.0, 80.0) if portrait else Vector2(170.0, 46.0)
-	_skip_tutorial_button.add_theme_font_size_override("font_size", 24 if portrait else 15)
-	_skip_tutorial_button.position = Vector2(maxf(26.0 + safe.x, size.x - safe.z - (290.0 if portrait else 205.0)), size.y - safe.w - (185.0 if portrait else 125.0))
-
-
-func _fit_centered(control: Control, design_size: Vector2, maximum_scale: float) -> void:
-	control.set_anchors_preset(Control.PRESET_TOP_LEFT)
-	control.size = design_size.max(control.get_combined_minimum_size())
-	var fit := minf(maximum_scale, minf((size.x - 48.0) / control.size.x, (size.y - 60.0) / control.size.y))
-	control.pivot_offset = control.size * 0.5
-	control.scale = Vector2.ONE * fit
-	control.set_meta("fit_scale", control.scale)
-	control.position = (size - control.size) * 0.5
-
-
-func _apply_filter_settings() -> void:
-	if _filter == null:
-		return
-	_filter.visible = bool(TuningStore.get_value("environment.filter.enabled", true))
-	_filter_material.set_shader_parameter("strength", float(TuningStore.get_value("environment.filter.intensity", 0.18)))
-	if _hud != null:
-		_hud.modulate.a = float(TuningStore.get_value("ui.hud.opacity", 0.94))
-
-
-func _on_tuning_value_changed(key: String, _requested: Variant, _active: Variant) -> void:
-	if key in ["environment.filter.enabled", "environment.filter.intensity", "ui.hud.opacity"]:
-		_apply_filter_settings()
-	if key == "environment.camera.zoom":
-		_layout_world()
-
-
-func _on_locale_changed(_locale: String) -> void:
-	_refresh_texts()
-	if _screen == "leaderboard":
-		_refresh_leaderboard_rows()
-
-
-func _refresh_texts() -> void:
-	_title_label.text = I18n.text("app.title")
-	_subtitle_label.text = I18n.text("app.subtitle")
-	_tagline_label.text = I18n.text("app.tagline")
-	_play_button.text = I18n.text("menu.play")
-	_licenses_button.text = I18n.text("ui.open_source_licenses")
-	_skip_tutorial_button.text = I18n.t("tutorial.skip")
-	_leaderboard_button.text = I18n.text("menu.leaderboard")
-	_language_button.text = I18n.text("menu.language")
-	_tutorial_button.text = I18n.text("menu.tutorial_replay")
-	_pause_button.text = I18n.text("hud.pause")
-	_pause_title.text = I18n.text("pause.title")
-	_resume_button.text = I18n.text("pause.resume")
-	_restart_button.text = I18n.text("pause.restart")
-	_pause_title_button.text = I18n.text("pause.main_menu")
-	_confirm_title.text = I18n.t("confirm.heading")
-	_confirm_accept_button.text = I18n.t("confirm.accept")
-	_confirm_cancel_button.text = I18n.t("confirm.cancel")
-	if not _pending_destructive_action.is_empty():
-		_confirm_message.text = I18n.t("confirm.%s" % _pending_destructive_action)
-	_result_name_label.text = I18n.text("result.name").to_upper()
-	_name_input.placeholder_text = I18n.text("result.name_placeholder")
-	_submit_button.text = I18n.text("result.submit")
-	_play_again_button.text = I18n.text("result.play_again")
-	_result_title_button.text = I18n.text("result.main_menu")
-	for node: Node in _result_screen.find_children("*", "Button", true, false):
-		if node.has_meta("locale_key"):
-			(node as Button).text = I18n.text(str(node.get_meta("locale_key")))
-	_leaderboard_title.text = I18n.text("leaderboard.title")
-	_leaderboard_back_button.text = I18n.text("leaderboard.back")
-	if _screen == "result":
-		_refresh_result_texts()
-	if _world != null:
-		_on_stats_changed(_run_score, _run_lives)
-		_on_effects_changed(_world.get_active_effects())
-	_refresh_game_ui_texts()
-
-
-## Menu items read as game menus (Latin caps; CJK unaffected); key prompts follow the locale.
-func _refresh_game_ui_texts() -> void:
-	for menu: VBoxContainer in [_title_menu, _pause_menu]:
-		for node: Node in menu.get_children():
-			if node is Button:
-				(node as Button).text = (node as Button).text.to_upper()
-	for node: Node in find_children("*", "HBoxContainer", true, false):
-		if node.has_meta("locale_key") and node.has_node("Action"):
-			(node.get_node("Action") as Label).text = I18n.text(str(node.get_meta("locale_key")))
-
-
-func _refresh_result_texts() -> void:
-	_result_title.text = I18n.text("result.victory" if _run_completed else "result.game_over")
-	var score_parts := _stat_parts("result.score", "score", str(roundi(float(_run_score) * _result_reveal)))
-	_result_score_caption.text = score_parts[0].to_upper()
-	_result_score.text = score_parts[1]
-	_result_time.text = I18n.text("result.time", {"time": "%.1f" % _run_elapsed})
-	_result_name_label.text = I18n.text("result.name").to_upper()
-	_name_input.placeholder_text = I18n.text("result.name_placeholder")
-	_submit_button.text = I18n.text("result.submit")
-	_play_again_button.text = I18n.text("result.play_again")
-	_result_title_button.text = I18n.text("result.main_menu")
-	if _score_saved:
-		_result_status.text = I18n.t("result.saved_local")
-	elif not _run_result.is_empty() and not bool(_run_result.get("ranked_eligible", false)):
-		_result_status.text = I18n.t("result.unranked", {"marker": str(_run_result.get("configuration_marker", ""))})
-
-
-func _clear_world() -> void:
-	if _world != null and is_instance_valid(_world):
-		_world.queue_free()
-	_world = null
+	_stream_chip.visible = true
+	_stream_chip.text = I18n.t("title.streaming", {"pct": str(int(floor(100.0 * float(total.x) / float(total.y))))})

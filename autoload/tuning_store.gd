@@ -2,21 +2,21 @@ extends Node
 
 signal value_changed(id: String, requested_value: Variant, active_value: Variant)
 
-const SCHEMA_PATH := "res://config/tuning.json"
-const APPLY_MODES := ["LIVE", "NEXT_ACTION", "NEXT_STAGE", "NEXT_RUN"]
-const INTEGRITY_TYPES := ["COSMETIC", "GAMEPLAY"]
+const SCHEMA_PATH:= "res://config/tuning.json"
+const APPLY_MODES:= ["LIVE", "NEXT_ACTION", "NEXT_STAGE", "NEXT_RUN"]
+const INTEGRITY_TYPES:= ["COSMETIC", "GAMEPLAY"]
 
-var schema_version := 0
+var schema_version:= 0
 var _settings: Array = []
 var _settings_by_id: Dictionary = {}
 var _defaults: Dictionary = {}
 var _requested_values: Dictionary = {}
 var _active_values: Dictionary = {}
-var _run_active := false
-var _ranked_eligible := true
+var _run_active:= false
+var _ranked_eligible:= true
 
 
-func _ready() -> void:
+func _ready() -> void :
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	if not _load_schema():
 		push_error("TuningStore: tuning schema could not be loaded")
@@ -26,7 +26,7 @@ func _ready() -> void:
 
 
 func _load_schema() -> bool:
-	var file := FileAccess.open(SCHEMA_PATH, FileAccess.READ)
+	var file:= FileAccess.open(SCHEMA_PATH, FileAccess.READ)
 	if file == null:
 		return false
 	var parsed: Variant = JSON.parse_string(file.get_as_text())
@@ -43,11 +43,11 @@ func _load_schema() -> bool:
 		if not raw is Dictionary:
 			return false
 		var setting: Dictionary = raw.duplicate(true)
-		var id := str(setting.get("id", ""))
-		var type := str(setting.get("type", ""))
-		var category := str(setting.get("category", ""))
-		var apply_mode := str(setting.get("apply_mode", ""))
-		var integrity := str(setting.get("integrity", ""))
+		var id:= str(setting.get("id", ""))
+		var type:= str(setting.get("type", ""))
+		var category:= str(setting.get("category", ""))
+		var apply_mode:= str(setting.get("apply_mode", ""))
+		var integrity:= str(setting.get("integrity", ""))
 		if id.is_empty() or parsed_by_id.has(id) or type not in ["number", "boolean"]:
 			return false
 		if category not in ["UI", "Gameplay", "Audio", "Player", "Enemies", "Environment"]:
@@ -61,9 +61,9 @@ func _load_schema() -> bool:
 			for required: String in ["default", "min", "max", "step", "decimals"]:
 				if not _is_number(setting.get(required)):
 					return false
-			var minimum := float(setting.min)
-			var maximum := float(setting.max)
-			var default_value := float(setting.default)
+			var minimum:= float(setting.min)
+			var maximum:= float(setting.max)
+			var default_value:= float(setting.default)
 			if maximum < minimum or default_value < minimum or default_value > maximum or float(setting.step) <= 0.0:
 				return false
 			setting.default = default_value
@@ -88,7 +88,7 @@ func get_settings() -> Array:
 func get_categories() -> Array[String]:
 	var categories: Array[String] = []
 	for setting: Dictionary in _settings:
-		var category := str(setting.category)
+		var category:= str(setting.category)
 		if category not in categories:
 			categories.append(category)
 	return categories
@@ -131,15 +131,15 @@ func set_values(values: Dictionary, _persist: bool = true) -> bool:
 		return false
 	var changed: Array[String] = []
 	for id: String in values:
-		var live := str(_settings_by_id[id].apply_mode) == "LIVE"
-		if _values_equal(_requested_values[id], candidate[id]) and (not live or _values_equal(_active_values[id], candidate[id])):
+		var live:= str(_settings_by_id[id].apply_mode) == "LIVE"
+		if _values_equal(_requested_values[id], candidate[id]) and ( not live or _values_equal(_active_values[id], candidate[id])):
 			continue
 		changed.append(id)
 		_requested_values[id] = candidate[id]
 		if live:
 			_active_values[id] = candidate[id]
 			_mark_gameplay_tuning_if_needed(id)
-	# Observers see the complete committed bundle, never a partially applied patch.
+
 	for id: String in changed:
 		value_changed.emit(id, _requested_values[id], _active_values[id])
 	return true
@@ -151,10 +151,10 @@ func reset_setting(id: String) -> bool:
 	return set_value(id, _defaults[id])
 
 
-func reset_defaults() -> void:
+func reset_defaults() -> void :
 	var changed: Array[String] = []
 	for setting: Dictionary in _settings:
-		var id := str(setting.id)
+		var id:= str(setting.id)
 		var active: Variant = setting.default if str(setting.apply_mode) == "LIVE" or not _run_active else _active_values[id]
 		if not _values_equal(_requested_values[id], setting.default) or not _values_equal(_active_values[id], active):
 			changed.append(id)
@@ -164,13 +164,13 @@ func reset_defaults() -> void:
 		value_changed.emit(id, _requested_values[id], _active_values[id])
 
 
-func apply_boundary(apply_mode: String) -> void:
+func apply_boundary(apply_mode: String) -> void :
 	if apply_mode not in APPLY_MODES or apply_mode == "LIVE":
 		return
 	for setting: Dictionary in _settings:
 		if str(setting.apply_mode) != apply_mode:
 			continue
-		var id := str(setting.id)
+		var id:= str(setting.id)
 		if _values_equal(_active_values[id], _requested_values[id]):
 			continue
 		_active_values[id] = _requested_values[id]
@@ -178,7 +178,7 @@ func apply_boundary(apply_mode: String) -> void:
 		value_changed.emit(id, _requested_values[id], _active_values[id])
 
 
-func begin_run(tutorial_run: bool = false) -> void:
+func begin_run(tutorial_run: bool = false) -> void :
 	_run_active = true
 	_ranked_eligible = true
 	apply_boundary("NEXT_RUN")
@@ -190,7 +190,7 @@ func begin_run(tutorial_run: bool = false) -> void:
 		_ranked_eligible = false
 
 
-func end_run() -> void:
+func end_run() -> void :
 	_run_active = false
 
 
@@ -199,7 +199,7 @@ func is_ranked_eligible() -> bool:
 
 
 func pending_count() -> int:
-	var count := 0
+	var count:= 0
 	for id: String in _requested_values:
 		if not _values_equal(_requested_values[id], _active_values[id]):
 			count += 1
@@ -209,7 +209,7 @@ func pending_count() -> int:
 func configuration_marker() -> String:
 	var parts: Array[String] = []
 	for setting: Dictionary in _settings:
-		var id := str(setting.id)
+		var id:= str(setting.id)
 		parts.append("%s=%s" % [id, str(_active_values.get(id, setting.default))])
 	return "cfg-%s" % "|".join(parts).sha256_text().left(10)
 
@@ -230,7 +230,7 @@ func _clean_value(id: String, value: Variant) -> Variant:
 		return bool(value) if value is bool else null
 	if not _is_number(value) or not is_finite(float(value)):
 		return null
-	var numeric := float(value)
+	var numeric:= float(value)
 	if numeric < float(setting.min) or numeric > float(setting.max):
 		return null
 	return numeric
@@ -238,18 +238,18 @@ func _clean_value(id: String, value: Variant) -> Variant:
 
 func _validate_bundle(candidate: Dictionary) -> bool:
 	for setting: Dictionary in _settings:
-		var id := str(setting.id)
+		var id:= str(setting.id)
 		if not candidate.has(id) or _clean_value(id, candidate[id]) == null:
 			return false
-	# Cross-field guard: a disabled filter may retain its intensity for later, but audio
-	# gains must always remain at or below unity (0 dB).
+
+
 	for id: String in ["audio.master.volume_db", "audio.music.volume_db", "audio.sfx.volume_db", "audio.ui.volume_db"]:
 		if float(candidate.get(id, 0.0)) > 0.0:
 			return false
 	return true
 
 
-func _mark_gameplay_tuning_if_needed(id: String) -> void:
+func _mark_gameplay_tuning_if_needed(id: String) -> void :
 	if not _run_active:
 		return
 	var setting: Dictionary = _settings_by_id.get(id, {})

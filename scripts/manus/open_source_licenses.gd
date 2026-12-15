@@ -1,15 +1,15 @@
 extends RefCounted
 
-# The title menu owns the entry; the shared Web exporter owns the versioned page.
-static func open(parent: Node) -> void:
+
+static func open(parent: Node) -> void :
 	if OS.has_feature("web"):
 		JavaScriptBridge.eval("window.open(new URL('open-source-licenses.html', window.location.href).href, '_blank', 'noopener');", true)
 		parent.get_viewport().set_input_as_handled()
 		return
-	var dialog := AcceptDialog.new()
+	var dialog:= AcceptDialog.new()
 	dialog.name = "OpenSourceLicensesDialog"
 	dialog.title = "Open Source Licenses"
-	var text := TextEdit.new()
+	var text:= TextEdit.new()
 	text.editable = false
 	text.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
 	text.custom_minimum_size = Vector2(560, 320)

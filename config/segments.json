@@ -1,0 +1,177 @@
+{
+	"schema": 1,
+	"segments": [
+		{
+			"bytes": 1310308,
+			"files": [
+				"res://assets/art/buddy/artist_grumpy.png",
+				"res://assets/art/buddy/artist_happy.png",
+				"res://assets/art/buddy/composer_grumpy.png",
+				"res://assets/art/buddy/composer_happy.png",
+				"res://assets/art/buddy/tester_grumpy.png",
+				"res://assets/art/buddy/tester_happy.png",
+				"res://assets/art/character/dev_celebrate.png",
+				"res://assets/art/character/dev_exhausted.png",
+				"res://assets/art/character/dev_focused.png",
+				"res://assets/art/character/dev_stressed.png",
+				"res://assets/art/icons/act_coffee.png",
+				"res://assets/art/icons/act_nap.png",
+				"res://assets/art/icons/act_playtest.png",
+				"res://assets/art/icons/act_post.png",
+				"res://assets/art/icons/stat_chat.png",
+				"res://assets/art/icons/stat_hype.png",
+				"res://assets/art/icons/tool_drink.png",
+				"res://assets/art/icons/tool_duck.png",
+				"res://assets/art/icons/tool_git.png",
+				"res://assets/art/icons/tool_headphones.png",
+				"res://assets/art/icons/tool_luckycat.png",
+				"res://assets/art/icons/tool_monitor.png",
+				"res://assets/art/icons/tool_tests.png",
+				"res://assets/art/icons/tool_webcam.png",
+				"res://assets/art/rivals/bea.png",
+				"res://assets/art/rivals/gus.png",
+				"res://assets/art/rivals/luna.png",
+				"res://assets/art/rivals/otto.png",
+				"res://assets/art/rivals/pete.png",
+				"res://assets/art/rivals/ronin.png",
+				"res://assets/art/scene/corkboard.jpg",
+				"res://assets/art/scene/workstation_bg.jpg",
+				"res://assets/art/ui/alarm_clock.png",
+				"res://assets/art/ui/bug_critter.png",
+				"res://assets/art/ui/bug_jar.png",
+				"res://assets/art/ui/card_base.png",
+				"res://assets/art/ui/crt_bezel.png",
+				"res://assets/art/ui/gear_slot.png",
+				"res://assets/art/ui/glitch_bug.png",
+				"res://assets/art/ui/heart.png",
+				"res://assets/art/ui/holo_sticker.png",
+				"res://assets/art/ui/keycap_base.png",
+				"res://assets/art/ui/push_pin.png",
+				"res://assets/art/ui/rank_stamp_white.png",
+				"res://assets/art/ui/ship_button.png",
+				"res://assets/art/ui/sticky_note.png",
+				"res://assets/art/ui/tape_strip.png"
+			],
+			"id": "jam_art",
+			"on_demand": false,
+			"sha256": "95c3c1b175fc7b169f773cbefc26fe5e6d58d619541e25d3e0af15b712289139",
+			"source_digest": "a9ba855afa36c4460bc4c60d3fbbbde73b7f9074effbd4277a7e7c9f1b21821a",
+			"url": "/manus-storage/gdg-jam_art-95c3c1b175fc7b16_ca4f0b0b.pck"
+		},
+		{
+			"bytes": 1340544,
+			"files": [
+				"res://assets/audio/music/title.ogg"
+			],
+			"id": "title_audio",
+			"on_demand": false,
+			"sha256": "d1fba1c5a742f0e73c25a3a08cc3e0ba5fd0e86715ed889c23586ed2a312e392",
+			"source_digest": "0116bb1356b951157115d6600a312aabca44d05be8837c0a9df4ce25957e40ae",
+			"url": "/manus-storage/gdg-title_audio-d1fba1c5a742f0e7_cd5b33af.pck"
+		},
+		{
+			"bytes": 2261312,
+			"files": [
+				"res://assets/audio/music/jam.ogg"
+			],
+			"id": "jam_audio",
+			"on_demand": false,
+			"sha256": "b5879c92c499dbaceb1eb7e657d418803a92d0e00c0120efda40d5942ad2e6a7",
+			"source_digest": "f4cb0168288ad814b66cbf79f4362a183dcd171e50560376ef272acd0f2232ff",
+			"url": "/manus-storage/gdg-jam_audio-b5879c92c499dbac_aad8ca31.pck"
+		},
+		{
+			"bytes": 1430156,
+			"files": [
+				"res://assets/art/events/ev_cat.jpg",
+				"res://assets/art/events/ev_crash.jpg",
+				"res://assets/art/events/ev_doom.jpg",
+				"res://assets/art/events/ev_duck.jpg",
+				"res://assets/art/events/ev_flow.jpg",
+				"res://assets/art/events/ev_friend.jpg",
+				"res://assets/art/events/ev_idea.jpg",
+				"res://assets/art/events/ev_merge.jpg",
+				"res://assets/art/events/ev_outage.jpg",
+				"res://assets/art/events/ev_pizza.jpg",
+				"res://assets/art/events/ev_rival.jpg",
+				"res://assets/art/events/ev_sale.jpg",
+				"res://assets/art/events/ev_scope.jpg",
+				"res://assets/art/events/ev_stream.jpg",
+				"res://assets/art/events/ev_update.jpg"
+			],
+			"id": "events",
+			"on_demand": false,
+			"sha256": "336be6380c5ae039de74cade305dea4b4eb5422c76239b9a4fdd2511dee0dd02",
+			"source_digest": "af9afc8fba2b13485986ce8416dbc485e70462d73b1affec9301ab6c33d4e0d2",
+			"url": "/manus-storage/gdg-events-336be6380c5ae039_777b98f0.pck"
+		},
+		{
+			"bytes": 678960,
+			"files": [
+				"res://assets/art/character/artist_exhausted.png",
+				"res://assets/art/character/artist_focused.png",
+				"res://assets/art/character/artist_stressed.png",
+				"res://assets/art/character/designer_exhausted.png",
+				"res://assets/art/character/designer_focused.png",
+				"res://assets/art/character/designer_stressed.png",
+				"res://assets/art/character/hacker_exhausted.png",
+				"res://assets/art/character/hacker_focused.png",
+				"res://assets/art/character/hacker_stressed.png"
+			],
+			"id": "cast",
+			"on_demand": false,
+			"sha256": "7e80daa491481467ad52024404f4d66bae9f1b94d8d7b90b7eebda8e5fd60811",
+			"source_digest": "6f55c53babd98ac38cf327a07f4654ee31bb74a68162340dc817a4f4b04cb338",
+			"url": "/manus-storage/gdg-cast-7e80daa491481467_6bdf60d4.pck"
+		},
+		{
+			"bytes": 1464704,
+			"files": [
+				"res://assets/audio/music/crunch.ogg"
+			],
+			"id": "crunch",
+			"on_demand": false,
+			"sha256": "3ee80e045324a2b0e275fe8c679a2be51a548c05fdedb81fb66ae15510dcf504",
+			"source_digest": "6d4480a72c4b281c4295da6a849fdff7a6118b485260d6b321a07c85122bdff5",
+			"url": "/manus-storage/gdg-crunch-3ee80e045324a2b0_f4e5c3e4.pck"
+		},
+		{
+			"bytes": 2000304,
+			"files": [
+				"res://assets/art/critics/critic_cat.png",
+				"res://assets/art/critics/critic_punk.png",
+				"res://assets/art/critics/critic_robot.png",
+				"res://assets/art/critics/critic_wizard.png",
+				"res://assets/art/scene/results_stage.jpg",
+				"res://assets/art/ui/sign_jam_review.png",
+				"res://assets/art/ui/sign_jam_review_zh.png",
+				"res://assets/audio/gen/critic_reveal.ogg",
+				"res://assets/audio/gen/crowd_aww.ogg",
+				"res://assets/audio/gen/crowd_cheer.ogg",
+				"res://assets/audio/gen/drumroll.ogg",
+				"res://assets/audio/gen/fail_stinger.ogg",
+				"res://assets/audio/gen/mult_hit.ogg",
+				"res://assets/audio/gen/score_tick.ogg",
+				"res://assets/audio/gen/stamp_slam.ogg",
+				"res://assets/audio/gen/win_stinger.ogg",
+				"res://assets/audio/music/results.ogg"
+			],
+			"id": "results",
+			"on_demand": false,
+			"sha256": "bc003abe0dda6c5109484de7bf22f75b8aed71dcaf045bbad31c76b2b161c472",
+			"source_digest": "8527ff0b21f624f1127810cdc46eb9c55e2e4b6460138a5050a286301d3b1382",
+			"url": "/manus-storage/gdg-results-bc003abe0dda6c51_e54b8630.pck"
+		},
+		{
+			"bytes": 1877824,
+			"files": [
+				"res://assets/template/fonts/NotoSansSC-VF.subset.woff2"
+			],
+			"id": "cjk_font",
+			"on_demand": true,
+			"sha256": "58edae1e329e61ffe52faebd3b9d7e743dbd640689d25ae3ee5ac0a546d4a3cb",
+			"source_digest": "1e52294ab591d256f3487709db5cc8eba56a230a69206b953420bfc6e42e2946",
+			"url": "/manus-storage/gdg-cjk_font-58edae1e329e61ff_7352ba1f.pck"
+		}
+	]
+}

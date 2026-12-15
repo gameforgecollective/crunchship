@@ -2,7 +2,7 @@
   "sourceRepository": "manus-ai/manus-sandbox",
   "sourceCommit": "476a77047bc977b3e23dfb11b035c6cc715539d4",
   "sourcePath": "sandbox/templates/web-dev-templates/templates/game-generic",
-  "starterId": "game-generic-v58",
+  "starterId": "game-generic-v56",
   "engineVersion": "4.7.2",
   "adaptations": [
     "Versioned Addon identity; legacy starters unchanged",
@@ -94,7 +94,7 @@
     "tools/verify_exported_pack.gd": "4d7bb1b589a76de005031e5c80c9fa8467b8d627",
     "tools/verify_exported_pack.gd.uid": "da1eb24aff4da704f73c864031593b0d247e6f96"
   },
-  "parentStarterId": "game-generic-v57",
+  "parentStarterId": "game-generic-v55",
   "maintenanceRepository": "manus-ai/manus-addon-webdev",
   "fontProvenance": {
     "family": "Template OFL faces + Noto Sans SC",
