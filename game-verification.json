@@ -9,8 +9,8 @@
     },
     {
       "kind": "script",
-      "path": "res://tools/verify_exported_pack.gd",
-      "expect": "[exported-pack] PASS:",
+      "path": "res://tools/verify_game_pack.gd",
+      "expect": "[game-pack] PASS:",
       "profile": "pack"
     }
   ]

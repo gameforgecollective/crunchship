@@ -46,7 +46,7 @@
       "size": 79916,
       "assetType": "image",
       "groupId": "art",
-      "used": false
+      "used": true
     },
     "assets/art/buddy/composer_grumpy.png": {
       "path": "/manus-storage/public/game/sha256/dc9947a5efbc4694e51184df95f8149648b04e12bbe24d3b8814403aa2ca8eba.png",
@@ -662,7 +662,7 @@
       "size": 26842,
       "assetType": "image",
       "groupId": "art",
-      "used": false
+      "used": true
     },
     "assets/art/ui/bug_jar.png": {
       "path": "/manus-storage/public/game/sha256/be6d38b60c9db2a925be0651c58c0762c3f7e1f402c11edcdb7343d8169c2033.png",

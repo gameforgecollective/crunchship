@@ -3,7 +3,7 @@
   "engineVersion": "4.7.2.stable.official.ed1daf0bf",
   "inputs": {
     "objectFormat": "sha1",
-    "tree": "98078c9e4a2ef3b60d03d627aea82dea3f26e309",
+    "tree": "9ca88ba209584078ba1dfbf6a44ab1b875312e51",
     "entries": [
       {
         "path": ".gitignore",
@@ -33,7 +33,7 @@
         "path": "assets.lock.json",
         "type": "file",
         "mode": "100644",
-        "object": "16f3b5a25fc7e2336b8a55b13d5b68ee4849adf0"
+        "object": "7b22712a3b6b56d4197417240d7535849a120798"
       },
       {
         "path": "assets/art/buddy/artist_grumpy.png",
@@ -2282,7 +2282,7 @@
         "path": "game-verification.json",
         "type": "file",
         "mode": "100644",
-        "object": "2ce004c3f39d1501e2fd23f1a18bcb4c3bb8d820"
+        "object": "c30a98e8de3660c14c6fa8c2c98740f07be4499a"
       },
       {
         "path": "localization/en.json",
@@ -2891,6 +2891,18 @@
         "object": "da1eb24aff4da704f73c864031593b0d247e6f96"
       },
       {
+        "path": "tools/verify_game_pack.gd",
+        "type": "file",
+        "mode": "100644",
+        "object": "3de8c9c65e00305690c031ed5d67548bf324feea"
+      },
+      {
+        "path": "tools/verify_game_pack.gd.uid",
+        "type": "file",
+        "mode": "100644",
+        "object": "08bfb4225c59c5f97b232ca695774ef998c41dc4"
+      },
+      {
         "path": "web/loader-cjk.json",
         "type": "file",
         "mode": "100644",
@@ -2905,7 +2917,7 @@
     ]
   },
   "build": {
-    "snapshotId": "sha256:ddb132ffb4d5c5dd9e810a333bc210f0020fbf9c9ae854b33caacc4c855c1f97",
+    "snapshotId": "sha256:91435d69a8d3f6ed0b3e8e49258b4a36ddbd888421fccf0c4d3fcd9107bff7ae",
     "toolchain": {
       "engineVersion": "4.7.2.stable.official.ed1daf0bf",
       "engineDigest": "sha256:3fcb80f4fe794e3859360eb641d8c41d8ffe2c2e54ba1981e55a76851d5ed1f4",
@@ -2918,21 +2930,21 @@
     "profile": "release",
     "export": {
       "profile": "release",
-      "snapshotId": "sha256:ddb132ffb4d5c5dd9e810a333bc210f0020fbf9c9ae854b33caacc4c855c1f97",
+      "snapshotId": "sha256:91435d69a8d3f6ed0b3e8e49258b4a36ddbd888421fccf0c4d3fcd9107bff7ae",
       "files": {
         "THIRD_PARTY_NOTICES.txt": "sha256:c729a77bf07eb9745b2d89c3ce4ead3357438366f41743d2755ae35f98509cf9",
         "index.apple-touch-icon.png": "sha256:9d05b6e52072dbfcbf5fe204d7dc87950dc0326c0c7a8f5f6478e346fccf5d2f",
         "index.audio.position.worklet.js": "sha256:be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
         "index.audio.worklet.js": "sha256:5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-        "index.html": "sha256:8a3e0d985526a805f76838483143de210c2364cab432992c82882265fd262b94",
+        "index.html": "sha256:6846a8090fcb1b9eafa107a8726a4190b30697f286e8fd1bfdd3e01dd9cedd90",
         "index.icon.png": "sha256:f9011f1f043641d49505a2ddabc4675b31550f3f09f113e10a8454f4fb92e089",
         "index.js": "sha256:cb28c2d8ffd8981888823f1b6d98cdec4e3e11adf209ad556c22878e6d51c63a",
-        "index.pck": "sha256:20d728c3acd0ec830b6152980f037352ae726dbb455fc894be16c7d61f72d084",
+        "index.pck": "sha256:5aa2fa2b6691770e39cc50d0e96a6a562b5f32c6541780adc756bf7ac6a96d1e",
         "index.png": "sha256:3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e",
         "index.wasm": "sha256:fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0",
         "open-source-licenses.html": "sha256:9215f5fdd50039a9b6f3d8f0271cbc21bbdf64b917fb118dd29c8a16b9974e00"
       },
-      "digest": "sha256:416a776b3c010df5dc793e7c2e0cf1465e2d2165b6ecf2650bdcd517962753a7"
+      "digest": "sha256:c2e2ce0388f0764c0856d81e01685c8ebec573bf7eaf922a20603b167aeb1813"
     }
   },
   "artifacts": {
@@ -2941,8 +2953,8 @@
       "sha256": "sha256:fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0"
     },
     "pck": {
-      "path": "/manus-storage/public/game/sha256/20d728c3acd0ec830b6152980f037352ae726dbb455fc894be16c7d61f72d084.pck",
-      "sha256": "sha256:20d728c3acd0ec830b6152980f037352ae726dbb455fc894be16c7d61f72d084"
+      "path": "/manus-storage/public/game/sha256/5aa2fa2b6691770e39cc50d0e96a6a562b5f32c6541780adc756bf7ac6a96d1e.pck",
+      "sha256": "sha256:5aa2fa2b6691770e39cc50d0e96a6a562b5f32c6541780adc756bf7ac6a96d1e"
     }
   },
   "files": {
@@ -2951,7 +2963,7 @@
     "index.apple-touch-icon.png": "sha256:9d05b6e52072dbfcbf5fe204d7dc87950dc0326c0c7a8f5f6478e346fccf5d2f",
     "index.audio.position.worklet.js": "sha256:be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
     "index.audio.worklet.js": "sha256:5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
-    "index.html": "sha256:263b819e21994799036d3f42e308c5eab724c28733f58a5e1e9338c47097ec79",
+    "index.html": "sha256:cef1eca8a3bb1c472509684975b1ff01c230dd6581b8159aff2ced6ffc341fc7",
     "index.icon.png": "sha256:f9011f1f043641d49505a2ddabc4675b31550f3f09f113e10a8454f4fb92e089",
     "index.js": "sha256:cb28c2d8ffd8981888823f1b6d98cdec4e3e11adf209ad556c22878e6d51c63a",
     "index.png": "sha256:3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e",
